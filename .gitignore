@@ -28,3 +28,10 @@
 *.exe
 *.out
 *.app
+
+/third-party/
+/build/
+/buildDev/
+/build-incus/
+/MINLPLib/
+/.vscode/

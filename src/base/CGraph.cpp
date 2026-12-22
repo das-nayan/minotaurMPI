@@ -1097,8 +1097,16 @@ void CGraph::grad_(int *error)
   }
 
   oNode_->setG(1.0);
+  // for (CNodeQ::reverse_iterator it = dq_.rbegin(); it != dq_.rend(); ++it) {
+  //   (*it)->grad(error);
+  // }
   for (CNodeQ::reverse_iterator it = dq_.rbegin(); it != dq_.rend(); ++it) {
     (*it)->grad(error);
+    if (*error != 0) {
+      std::cerr << "CGraph::grad_ failed: error=" << *error
+              << std::endl;
+      break;
+    }
   }
 }
 

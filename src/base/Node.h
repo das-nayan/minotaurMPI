@@ -156,7 +156,7 @@ namespace Minotaur {
      * Return the vector of pseudocosts of down-branchings upto this node in
      * the parental chain (direct ancestors only).
      */
-    //DoubleVector getPCDown() const { return pseudoDown_; }
+    // DoubleVector getPCDown() const { return pseudoDown_; }
     DoubleVector getPCDown() { return pseudoDown_; }
 
     /**

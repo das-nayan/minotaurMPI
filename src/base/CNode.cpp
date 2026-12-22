@@ -1046,6 +1046,8 @@ void CNode::grad(int *error)
     if (fabs(val_) > DIV_BY_ZERO_TOL) {
       l_->g_ += g_ * 0.5 / val_;  // same as l_->g += g_*0.5/sqrt(l_->val_).
     } else {
+      std::cerr << "CNode::grad: OpSqrt, argument="
+            << l_->val_ << ", result=" << val_ << std::endl;
       *error = 1;
     }
     break;

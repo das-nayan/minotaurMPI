@@ -267,7 +267,7 @@ IpoptEngine::IpoptEngine(EnvPtr env)
   stats_->strIters = 0;
 
 #else
-  assert(!"ipopt engine can only be called when compiled with ipopt!")
+  assert(!"ipopt engine can only be called when compiled with ipopt!");
 #endif
 }
 

@@ -1,0 +1,7 @@
+1. /home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPITag.h
+2. /home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIEnvionment.h
+3. /home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPICommunicator.h
+4. /home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPINodeSerializer.h
+5. /home/nayan/Desktop/minotaurMPI/minotaur/src/solvers/BnbParMPI.cpp
+6. /home/nayan/Desktop/minotaurMPI/minotaur/src/solvers/BnbParMPI.h
+7. /home/nayan/Desktop/minotaurMPI/minotaur/src/solvers/BnbParMPIMain.cpp

@@ -10,6 +10,12 @@ configure_file (
   "${PROJECT_BINARY_DIR}/src/base/Version.h"
   )
 
+# Find MPI
+find_package(MPI REQUIRED)
+
+# MPI include directories
+include_directories(${MPI_CXX_INCLUDE_DIRS})
+
 # add the binary tree to the search path for include files
 # so that we will find TutorialConfig.h
 include_directories("${PROJECT_BINARY_DIR}/src/base")
@@ -68,7 +74,14 @@ set (MINOTAUR_SOURCES
      base/MaxVioBrancher.cpp
      base/MINLPDiving.cpp
      #base/MultiSolHeur.cpp
-     base/MsProcessor.cpp	
+     base/MsProcessor.cpp
+     base/MPIEnvironment.cpp
+     base/MPICommunicator.cpp
+     base/MPIEnvironment.cpp
+     base/MPINodeSerializer.cpp
+     base/MPITestSerializer.cpp
+     base/MPIWorker.cpp
+     base/MPILoadCoordinator.cpp	
      base/MultilinearTermsHandler.cpp
      base/NLPRelaxation.cpp 
      base/NlPresHandler.cpp
@@ -212,6 +225,15 @@ set (MINOTAUR_HEADERS
      base/MINLPDiving.h
      #base/MultiSolHeur.h
      base/Modification.h
+     base/MPIEnvironment.h
+     base/MPITag.h
+     base/MPICommunicatorInterface.h
+     base/MPICommunicator.h
+     base/MPINodeSerializer.h
+     base/MPIWorker.h
+     base/MPILoadCoordinator.h
+     base/MPIWorkerResult.h
+     base/MPISubtreeSolver.h
      base/MsProcessor.h
      base/MultilinearTermsHandler.h
      base/NLPEngine.h
@@ -476,6 +498,7 @@ if (IFACE_SOURCES)
     solvers/QG.cpp 
     solvers/QGPar.cpp 
     solvers/BnbPar.cpp 
+    solvers/BnbParMPI.cpp
   )
   set (SOLVER_HEADERS
     solvers/Solver.h
@@ -485,11 +508,13 @@ if (IFACE_SOURCES)
     solvers/SolCheck.h 
     solvers/QG.h 
     solvers/QGPar.h 
-    solvers/BnbPar.h 
+    solvers/BnbPar.h
+    solvers/BnbParMPI.h 
   )
 endif()
 
 add_library(minotaur ${MINOTAUR_SOURCES} ${ENGFAC_SOURCES} ${IFACE_SOURCES} ${SOLVER_SOURCES})
+target_link_libraries(minotaur PUBLIC MPI::MPI_CXX)
 if (BUILD_SHARED_LIBS)
   install(TARGETS minotaur 
           LIBRARY 
@@ -501,6 +526,18 @@ else (BUILD_SHARED_LIBS)
 endif (BUILD_SHARED_LIBS)
 
 if (IFACE_SOURCES)
+  # Build the MPI Serialization Round-Trip Test
+  add_executable(mpi_roundtrip_test base/MPITestSerializer.cpp base/MPINodeSerializer.cpp)
+  target_link_libraries(mpi_roundtrip_test ${ALL_EXEC_LIBS})
+
+  # Optional: Match Minotaur's RPATH settings so shared libraries are found at runtime
+  set_target_properties(mpi_roundtrip_test PROPERTIES INSTALL_RPATH "${MNTR_INSTALL_RPATH}")
+
+  add_executable(mbnbparmpi solvers/BnbParMPIMain.cpp)
+  target_link_libraries(mbnbparmpi ${ALL_EXEC_LIBS})
+  install(TARGETS mbnbparmpi RUNTIME DESTINATION bin)
+  set_target_properties(mbnbparmpi PROPERTIES INSTALL_RPATH "${MNTR_INSTALL_RPATH}")
+
   add_executable(mbnb solvers/BnbMain.cpp)
   target_link_libraries(mbnb ${ALL_EXEC_LIBS})
   install(TARGETS mbnb RUNTIME DESTINATION bin)

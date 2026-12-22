@@ -615,6 +615,14 @@ int BnbPar::solve(ProblemPtr p)
     //}
   //}
 
+  // Print per-worker brancher statistics
+  for (UInt i = 0; i < numThreads; ++i) {
+    env_->getLogger()->msgStream(LogInfo)
+        << "Worker " << i << " brancher stats:" << std::endl;
+    nodePrcssr[i]->getBrancher()->writeStats(
+        env_->getLogger()->msgStream(LogInfo));
+  }
+
   writeParBnbStatus_(parbab, wallTimeStart, clockTimeStart);
 
 
