@@ -128,6 +128,27 @@ namespace Minotaur {
             return -1;
         }
 
+        // number after the last '=' on the first line containing `key`; -1 if not found
+        static double statValue(const std::string& text, const std::string& key) {
+            std::istringstream in(text);
+            std::string line;
+            while (std::getline(in, line)) {
+                if (line.find(key) == std::string::npos) continue;
+                size_t e = line.rfind('=');
+                if (e != std::string::npos) return atof(line.c_str() + e + 1);
+            }
+            return -1.0;
+        }
+
+        // Limit imported counts to `cap`, scaling the sums so the averages stay the same.
+        static void capCounts(UIntVector& cnt, DoubleVector& sum, UInt cap) {
+            for (size_t i = 0; i < cnt.size(); ++i) {
+                if (cnt[i] <= cap) continue;
+                sum[i] *= (double)cap / cnt[i];
+                cnt[i] = cap;
+            }
+        }
+
         // Builds and runs a BranchAndBound exactly like Bnb::getBab_() + Bnb::solve()
         SubResult MPIWorker::solveSubproblem_(ProblemPtr p, EnvPtr env,
                                       const Subproblem& sub, const Incumbent& inc) {
@@ -191,18 +212,37 @@ namespace Minotaur {
             else
                 nproc = (NodeProcessorPtr) new SyncBndProcessor(env, engine, handlers, &sync_);
 
-            static const UIntVector eU; static const DoubleVector eD;
-            bool reuse = !getenv("MPI_NO_PC_REUSE");
+            UInt thresh = (p->getSize()->ints + p->getSize()->bins) / 10;
+            thresh = std::min(std::max(thresh, (UInt)2), (UInt)4);
+
+            // E1: pseudocosts from this worker's earlier tasks. These copies must
+            // outlive the solve, because the brancher keeps pointers to them.
+            UIntVector impTU, impTD;
+            DoubleVector impSU, impSD;
+            if (!getenv("MPI_NO_PC_REUSE")) {
+                impTU = peerTU_; impTD = peerTD_;
+                impSU = peerSU_; impSD = peerSD_;
+                const char* capEnv = getenv("MPI_PC_CAP");   // on by default, 0 = uncapped
+                if (!capEnv || std::string(capEnv) != "0") {
+                    // below the threshold: a variable still needs one local
+                    // observation per direction before it counts as reliable
+                    capCounts(impTU, impSU, thresh - 1);
+                    capCounts(impTD, impSD, thresh - 1);
+                }
+            }
+            UInt impReliable = 0;     // variables that start the task as reliable
+            for (size_t i = 0; i < impTU.size(); ++i)
+                if (impTU[i] >= thresh && impTD[i] >= thresh) ++impReliable;
+
             MPIReliabilityBrancher* br = new MPIReliabilityBrancher(env, handlers,
-                reuse ? &peerTU_ : &eU, reuse ? &peerTD_ : &eU,
-                reuse ? &peerSU_ : &eD, reuse ? &peerSD_ : &eD);
-            br->setEngine(engine);  // + setThresh / setMaxDepth / setIterLim as before (check they exist on Par)
-            UInt t = (p->getSize()->ints + p->getSize()->bins) / 10;
-            t = std::min(std::max(t, (UInt)2), (UInt)4);
-            br->setThresh(t);
-            t = (UInt)p->getSize()->ints + p->getSize()->bins / 20 + 2;
-            t = std::min(t, (UInt)10);
-            br->setMaxDepth(t);
+                &impTU, &impTD, &impSU, &impSD);
+            br->setEngine(engine);
+            br->setThresh(thresh);
+            // ParReliabilityBrancher stores nodesProc + 1 as the last strong-branching
+            // node, so 49 here gives the same cooldown as 50 in ReliabilityBrancher.
+            br->setMinNodeDist(49);
+            UInt depth = (UInt)p->getSize()->ints + p->getSize()->bins / 20 + 2;
+            br->setMaxDepth(std::min(depth, (UInt)10));
             if (engine->getName() == "filter-sqp") br->setIterLim(5);
             nproc->setBrancher(br);
 
@@ -292,6 +332,14 @@ namespace Minotaur {
             if (getenv("MPI_DUMP_STATS"))
                 std::cout << "[Worker " << rank_ << "] stats dump:\n" << stats.str();
             r.engineProblems = statCount(stats.str(), "problem");   // -1 = not parsed
+
+            std::ostringstream brStats;
+            br->writeStats(brStats);
+            std::cout << "[Worker " << rank_ << "] task " << sub.id << " brancher: calls="
+                    << (long)statValue(brStats.str(), "times called")
+                    << " strBrCalls=" << (long)statValue(brStats.str(), "times relaxation solved")
+                    << " strTime=" << statValue(brStats.str(), "time in solving relaxations")
+                    << " importedReliable=" << impReliable << "\n";
 
             r.improved = sync_.ownFound ? 1 : 0;
             // read the solution BEFORE bab/drv (which own the pool) are deleted

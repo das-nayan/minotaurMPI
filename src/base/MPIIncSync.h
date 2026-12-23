@@ -21,11 +21,26 @@ struct IncSync {
     std::vector<double> knownX;
     int received, published;         // per-task counters
     bool ownFound, injected, enabled;
+    bool hasPeers;                   // false with one worker: nobody can send updates
+    double interval, lastCheck;      // seconds between receive checks; time of the last one
 
     explicit IncSync(int r)
         : rank(r), nvars(0), known(INFINITY), received(0), published(0),
           ownFound(false), injected(false),
-          enabled(getenv("MPI_NO_SYNC") == 0) {}   // MPI_NO_SYNC=1 -> Phase A behaviour
+          enabled(getenv("MPI_NO_SYNC") == 0),     // MPI_NO_SYNC=1 -> Phase A behaviour
+          hasPeers(true), interval(0.5), lastCheck(-INFINITY) {
+        int size = 0;
+        MPI_Comm_size(MPI_COMM_WORLD, &size);
+        hasPeers = size > 2;                       // rank 0 is the master
+        // MPI_SYNC_INTERVAL: seconds between receive checks, 0 = every node
+        if (const char* e = getenv("MPI_SYNC_INTERVAL")) {
+            char* end = 0;
+            double v = strtod(e, &end);
+            if (end != e && *end == '\0' && v >= 0) interval = v;
+            else std::cerr << "[Worker " << rank << "] ignoring invalid MPI_SYNC_INTERVAL='"
+                           << e << "', using " << interval << " s\n";
+        }
+    }
 
     // m = [value, x...]
     void absorb(const std::vector<double>& m) {
@@ -46,8 +61,15 @@ struct IncSync {
         received = published = 0;
     }
 
-    void drain() {                   // pull all pending updates from the master
-        if (!enabled) return;
+    // Pull all pending updates from the master, at most once per `interval` seconds.
+    // Only receiving is throttled; publish() still sends immediately.
+    void drain() {
+        if (!enabled || !hasPeers) return;
+        if (interval > 0) {
+            const double now = MPI_Wtime();
+            if (now - lastCheck < interval) return;
+            lastCheck = now;
+        }
         while (true) {
             int flag = 0; MPI_Status st;
             MPI_Iprobe(0, toInt(MPITag::UPDATE_INCUMBENT), MPI_COMM_WORLD, &flag, &st);
