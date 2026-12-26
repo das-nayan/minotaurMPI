@@ -1,29 +1,33 @@
 #!/usr/bin/env python3
-"""Compare mbnb (serial), mbnbpar (OpenMP) and mbnbparmpi (MPI) on the same 8 P-cores.
+"""Pilot benchmark: mbnb (serial) against mbnbparmpi (MPI) on the 8 P-cores.
 
   scripts/bench_pilot.py run --list bench/pilot_instances.txt --time-limit 3600 --out bench/pilot_X
-  scripts/bench_pilot.py summary bench/pilot_X        # also done at the end of "run"
+  scripts/bench_pilot.py summary bench/pilot_X        # also done after every run
+
+mbnbpar (OpenMP) is left out: Ipopt lets only one thread at a time into MUMPS, so its
+threads cannot solve NLPs in parallel. A comparison needs a thread-safe linear solver
+(HSL). Commit fa44d92 has a version of this script that runs mbnbpar too.
 
 Writes results.csv (one row per run), settings.json, logs/ and summary.md, plus a performance
 profile (PNG) if matplotlib is installed.
 
-Cores: one logical CPU on each of the P-cores in --cpus. mbnb gets the first one, mbnbpar one
-thread per core (OMP_PROC_BIND=true, OMP_PLACES), mbnbparmpi one rank per core: 1 master and
-7 workers. The binding of every run is read back from /proc while it runs (column "pinned").
+Cores: one logical CPU on each of the P-cores in --cpus. mbnb gets the first one, mbnbparmpi
+one rank per core: 1 master and 7 workers. The binding of every run is read back from /proc while it runs (column "pinned").
 
 Time: "wall" is measured here, around the whole process, for every solver. A run is solved
 only if it gave an answer and wall <= --time-limit. "solver_wall" is what the solver printed.
 
-Runs are done one at a time, all solvers of repetition 1 first. Runs already in results.csv
+Runs are done one at a time: mbnbparmpi repetition 1 on all instances, then mbnb (one run,
+it is deterministic), then the other repetitions. Runs already in results.csv
 are skipped, so a stopped batch continues with the same command. The script refuses to
-continue if the limit, tolerance, cores, solvers (checksum) or MPI_* switches have changed.
+continue if the limit, repetitions, tolerance, cores, solvers (checksum) or MPI_* switches have changed.
 "other_cores" is the average number of cores used by other programs during the run.
 
 Verdict per run, with the library checks, tolerance and hang limits of bench_mpi.py:
   MATCH         solved, and agrees with MINLPLib
   INCONCLUSIVE  not solved within the limit, and nothing contradicts MINLPLib
-  ERROR         mbnbparmpi is wrong, or any solver crashed or reported an error
-  SOLVER_ERROR  mbnb or mbnbpar is wrong
+  ERROR         mbnbparmpi is wrong, or either solver crashed or reported an error
+  SOLVER_ERROR  mbnb is wrong
   ENGINE_ERROR  mbnbparmpi gave up a task because the engine failed twice
   HANG          the run had to be aborted or killed
 """
@@ -34,7 +38,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import bench_mpi as bm
 
-SOLVERS = ("mbnb", "mbnbpar", "mbnbparmpi")
+SOLVERS = ("mbnb", "mbnbparmpi")
 COLUMNS = ["instance", "class", "solver", "rep", "status", "solved", "verdict", "wall", "solver_wall",
            "obj", "bound", "gap", "nodes", "tasks", "task_retries", "tasks_given_up", "lib_obj",
            "rel_diff", "cpu_s", "other_cores", "pinned", "exit_code", "started", "commit", "build",
@@ -74,13 +78,10 @@ def threads_of(root, name):
 def binding(solver, threads, cpus):
     """The CPUs used if the threads are bound as intended, else ''."""
     want = [str(c) for c in (cpus[:1] if solver == "mbnb" else cpus)]
-    if solver == "mbnbparmpi":                    # one CPU per rank, helper threads included
-        ranks = {}
-        for (p, _), c in threads.items():
-            ranks.setdefault(p, set()).add(c)
-        got = [c for s in ranks.values() for c in s]
-    else:
-        got = list(threads.values())
+    processes = {}                                # one CPU per process, helper threads included
+    for (p, _), c in threads.items():
+        processes.setdefault(p, set()).add(c)
+    got = [c for s in processes.values() for c in s]
     return " ".join(want) if sorted(got) == sorted(want) else ""
 
 
@@ -89,7 +90,7 @@ def busy_seconds():
     return (sum(f) - f[3] - f[4]) / os.sysconf("SC_CLK_TCK")          # without idle and iowait
 
 
-def execute(cmd, env, log, hard_limit, solver, cpus):
+def execute(cmd, log, hard_limit, solver, cpus):
     """Run cmd. Returns exit code (None if killed), wall, CPU seconds, other load, binding."""
     seen = {"ok": "", "last": {}}
     done = threading.Event()
@@ -116,7 +117,7 @@ def execute(cmd, env, log, hard_limit, solver, cpus):
         f.flush()
         before, busy, start = os.times(), busy_seconds(), time.monotonic()
         p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                             env=env, start_new_session=True)
+                             start_new_session=True)
         w = threading.Thread(target=watch, args=(p.pid,), daemon=True)
         w.start()
         try:
@@ -139,23 +140,10 @@ def execute(cmd, env, log, hard_limit, solver, cpus):
 
 
 def command(solver, nl, a, wrapper):
-    if solver == "mbnbparmpi":
-        a.mpirun_args = f"--bind-to none {bm.shlex.quote(str(wrapper))}"
-        return bm.mpi_cmd(nl, a)
-    cmd = bm.mbnb_cmd(nl, a)
     if solver == "mbnb":
-        return ["taskset", "-c", str(a.cpus[0])] + cmd
-    # log_level 4 adds the node count to the log (a few hundred lines in total)
-    return ["taskset", "-c", ",".join(map(str, a.cpus)), str(a.bin / "mbnbpar"), "--threads",
-            str(len(a.cpus)), "--log_level", "4"] + cmd[1:]
-
-
-def environment(solver, a):
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("OMP_", "GOMP_"))}
-    if solver == "mbnbpar":
-        env.update(OMP_PROC_BIND="true", OMP_NUM_THREADS=str(len(a.cpus)),
-                   OMP_PLACES=",".join(f"{{{c}}}" for c in a.cpus))
-    return env
+        return ["taskset", "-c", str(a.cpus[0])] + bm.mbnb_cmd(nl, a)
+    a.mpirun_args = f"--bind-to none {bm.shlex.quote(str(wrapper))}"
+    return bm.mpi_cmd(nl, a)
 
 
 def verdict_of(solver, r, ref, tol):
@@ -185,14 +173,12 @@ def gap_percent(obj, bound):
 def one_run(solver, nl, cls, rep, a, wrapper):
     log = a.out / "logs" / f"{nl.stem}.{solver}.{rep}.log"
     started = time.strftime("%Y-%m-%d %H:%M:%S")
-    rc, wall, cpu, other, pinned = execute(command(solver, nl, a, wrapper), environment(solver, a),
-                                           log, a.time_limit + a.grace + bm.KILL_MARGIN, solver, a.cpus)
+    rc, wall, cpu, other, pinned = execute(command(solver, nl, a, wrapper), log,
+                                           a.time_limit + a.grace + bm.KILL_MARGIN, solver, a.cpus)
     if solver == "mbnbparmpi":
         r, note = bm.read_mpi(rc, wall, log, a)
     else:
-        r, note = bm.read_mbnb(rc, wall, log, a, solver, "BnbPar" if solver == "mbnbpar" else "mbnb")
-        if solver == "mbnbpar" and "nodes processed" not in log.read_text(errors="replace"):
-            r["nodes"] = ""
+        r, note = bm.read_mbnb(rc, wall, log, a)
     text = log.read_text(errors="replace")
     ref = a.library[nl.stem]
     verdict, why = verdict_of(solver, r, ref, a.tol)
@@ -221,12 +207,12 @@ def output_of(*cmd):
 def settings_of(a):
     """What must not change within one batch, and what is only recorded."""
     files = [a.bin / s for s in SOLVERS] + sorted((a.bin.parent / "lib").glob("libminotaur*.so"))
-    fixed = dict(time_limit=a.time_limit, grace=a.grace, tol=a.tol, cpus=a.cpus, build=a.build,
+    fixed = dict(time_limit=a.time_limit, reps=a.reps, grace=a.grace, tol=a.tol, cpus=a.cpus, build=a.build,
                  mpi_env=a.mpi_env, engine=a.nlp_engine,
                  sha256={f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:16] for f in files})
     cpu = re.search(r"model name\s*:\s*(.*)", Path("/proc/cpuinfo").read_text()).group(1)
     governor = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor")
-    info = dict(commit=a.commit, cpu=cpu, kernel=os.uname().release,
+    info = dict(excluded=a.excluded, commit=a.commit, cpu=cpu, kernel=os.uname().release,
                 governor=governor.read_text().strip() if governor.is_file() else "",
                 open_mpi=output_of("mpirun", "--version").split("\n")[0])
     return fixed, info
@@ -234,10 +220,13 @@ def settings_of(a):
 
 def find(a):
     """[(path, class)] from the list file, checked against the selection rule we can check."""
-    out = []
+    out, a.excluded = [], {}
     for line in Path(a.list).read_text().splitlines():
         name, _, cls = line.partition("#")
         if not name.strip() or (a.only and name.strip() not in a.only):
+            continue
+        if cls.strip().startswith("excluded:"):
+            a.excluded[name.strip()] = cls.partition(":")[2].strip()
             continue
         nl = a.nl_dir / f"{name.strip()}.nl"
         if not nl.is_file():
@@ -290,8 +279,8 @@ def run_batch(a):
     wrapper.chmod(0o755)
     results = a.out / "results.csv"
     done = {(r["instance"], r["solver"], int(r["rep"])) for r in load(results)} if results.is_file() else set()
-    todo = [(s, nl, cls, rep) for rep in range(1, a.reps + 1) for nl, cls in instances for s in SOLVERS
-            if (rep == 1 or s != "mbnb") and (nl.stem, s, rep) not in done]
+    order = [("mbnbparmpi", 1), ("mbnb", 1)] + [("mbnbparmpi", k) for k in range(2, a.reps + 1)]
+    todo = [(s, nl, cls, rep) for s, rep in order for nl, cls in instances if (nl.stem, s, rep) not in done]
     print(f"{len(todo)} runs to do, {len(done)} already in {results}", flush=True)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit("stopped"))
     with open(results, "a", newline="") as f:
@@ -306,7 +295,11 @@ def run_batch(a):
             print(f"[{i}/{len(todo)}] {nl.stem:<24} {s:<11} #{rep} {r['status']:<11} {r['wall']:>8} s "
                   f"obj {r['obj']} nodes {r['nodes']} {r['verdict']} pinned: {r['pinned']} "
                   f"other load {r['other_cores']}" + (f" ({r['note']})" if r["note"] else ""), flush=True)
-    summarize(a.out)
+            try:
+                summarize(a.out)
+            except Exception as e:                # never lose the batch over a report
+                print(f"summary failed: {e!r}", flush=True)
+    print(f"batch finished, see {a.out / 'summary.md'}", flush=True)
 
 
 # ---------------------------------------------------------------- summary
@@ -339,7 +332,8 @@ def collect(rows, limit):
             nodes = [int(r["nodes"]) for r in runs if r["nodes"] and r["solved"] == "1"]
             k = sum(r["solved"] == "1" for r in runs)
             d[s] = dict(runs=runs, k=k, n=len(runs), solved=2 * k > len(runs), time=statistics.median(times),
-                        lo=min(times), hi=max(times), nodes=statistics.median(nodes) if nodes else None,
+                        lo=min(times), hi=max(times), verdicts=", ".join(sorted({r["verdict"] for r in runs})),
+                        tasks=[int(r["tasks"]) for r in runs if r["tasks"]], nodes=statistics.median(nodes) if nodes else None,
                         gap=statistics.median([float(r["gap"]) for r in runs]))
     return data
 
@@ -348,29 +342,39 @@ def averages(data, names):
     """Rows (label, count, one value per solver) of the shifted geometric means."""
     solved = [i for i in names if all(data[i][s]["solved"] for s in SOLVERS)]
     out = []
-    for label, sel in (("all instances", names), (f"all without {OUTLIER}", [i for i in names if i != OUTLIER]),
-                       ("solved by all three", solved),
-                       (f"solved by all, without {OUTLIER}", [i for i in solved if i != OUTLIER])):
+    for label, sel in (("all instances", names), (f"all, without {OUTLIER}", [i for i in names if i != OUTLIER]),
+                       ("solved by both", solved),
+                       (f"solved by both, without {OUTLIER}", [i for i in solved if i != OUTLIER])):
         if sel:
             out.append([label, len(sel)] + [f"{shifted_geomean([data[i][s]['time'] for i in sel]):.1f}" for s in SOLVERS])
     return out
 
 
+def seconds(x, limit):
+    return f"{x['time']:.1f}" if x["solved"] else f"> {limit:g}"
+
+
+def node_ratio(d):
+    """Nodes of mbnbparmpi / nodes of mbnb, or None unless both solved the instance."""
+    s, m = d["mbnb"], d["mbnbparmpi"]
+    return m["nodes"] / s["nodes"] if s["solved"] and m["solved"] and s["nodes"] else None
+
+
+HEAD = ["instance", "class", "mbnb (s)", "mpi median (s)", "mpi min - max (s)", "mpi runs solved", "speedup",
+        "node ratio", "tasks (median)", "gap at timeout, mbnb", "gap at timeout, mpi", "verdict mbnb", "verdict mpi"]
+
+
 def instance_rows(data, names, limit):
     rows = []
     for i in names:
-        d, base = data[i], data[i]["mbnb"]
-        for s in SOLVERS:
-            x = d[s]
-            speed = ratio = "-"
-            if s != "mbnb" and x["solved"]:
-                speed = ("" if base["solved"] else ">= ") + f"{base['time'] / x['time']:.2f}"
-                if base["solved"] and base["nodes"] and x["nodes"]:
-                    ratio = f"{x['nodes'] / base['nodes']:.2f}"
-            rows.append([i if s == "mbnb" else "", d["class"] if s == "mbnb" else "", s, f"{x['k']}/{x['n']}",
-                         f"{x['time']:.1f}" if x["solved"] else f"> {limit:g}",
-                         f"{x['lo']:.1f} - {x['hi']:.1f}" if x["n"] > 1 else "-", speed, ratio,
-                         "-" if x["solved"] else f"{x['gap']:.2f}%"])
+        s, m, ratio = data[i]["mbnb"], data[i]["mbnbparmpi"], node_ratio(data[i])
+        speed = f"{s['time'] / m['time']:.2f}" if s["solved"] or m["solved"] else "-"
+        speed = (">= " if not s["solved"] else "<= " if not m["solved"] else "") + speed if speed != "-" else speed
+        rows.append([i, data[i]["class"], seconds(s, limit), seconds(m, limit),
+                     f"{m['lo']:.1f} - {m['hi']:.1f}" if m["n"] > 1 else "-", f"{m['k']}/{m['n']}", speed,
+                     f"{ratio:.2f}" if ratio is not None else "-",
+                     f"{statistics.median(m['tasks']):g}" if m["tasks"] else "-",
+                     *("-" if x["solved"] else f"{x['gap']:.2f}%" for x in (s, m)), s["verdicts"], m["verdicts"]])
     return rows
 
 
@@ -391,7 +395,7 @@ def profile_plot(data, names, path):
     top = max([2.0] + [r for v in ratios.values() for r in v]) * 1.15
     fig, ax = plt.subplots(figsize=(7.5, 4.5), dpi=160)
     ends = {}                                     # height at the right end: solvers
-    for s, color, style in zip(SOLVERS, ("#257de0", "#f47230", "#00b894"), ("-", "--", "-.")):
+    for s, color, style in zip(SOLVERS, ("#257de0", "#f47230"), ("-", "--")):
         v = sorted(ratios[s])
         y = [sum(r <= x for r in v) / len(names) for x in [1.0, *v, top]]
         ax.step([1.0, *v, top], y, where="post", color=color, lw=2, ls=style, label=s)
@@ -411,7 +415,7 @@ def profile_plot(data, names, path):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
         ax.spines[side].set_color("#c2c2c2")
-    ax.legend(frameon=False, loc="lower right", fontsize=9)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=9)
     fig.savefig(path, bbox_inches="tight", facecolor="#ffffff")
     plt.close(fig)
     return True
@@ -426,7 +430,7 @@ def summarize(out):
     names = [i for i in ready if data[i]["class"] != "reference"]
     refs = [i for i in ready if data[i]["class"] == "reference"]
     commits = sorted({r["commit"] for r in rows})
-    text = [f"# Pilot benchmark: mbnb, mbnbpar, mbnbparmpi\n\n{len(names)} instances in the aggregates, "
+    text = [f"# Pilot benchmark: mbnb against mbnbparmpi\n\n{len(names)} instances in the aggregates, "
             f"time limit {limit:g} s, {len(rows)} runs. Commit {', '.join(commits)}, {fixed['build']} build, "
             f"{info['cpu']}, {info['open_mpi']}, MPI_* switches: {fixed['mpi_env']}, CPUs {fixed['cpus']}.\n\n"
             "Times are wall times measured around the whole process. Repetitions are summarised by their median; "
@@ -435,22 +439,25 @@ def summarize(out):
     if len(ready) < len(data):
         text.append(f"\n**Incomplete:** {', '.join(i for i in data if i not in ready)} left out, no result yet for every solver.\n")
     if names:
+        ratios = [q for q in (node_ratio(data[i]) for i in names) if q is not None]
         text += ["\n## Solved instances\n\n", table(["", *SOLVERS], [
             ["instances solved", *(f"{sum(data[i][s]['solved'] for i in names)} of {len(names)}" for s in SOLVERS)],
             ["runs solved", *(f"{sum(data[i][s]['k'] for i in names)} of {sum(data[i][s]['n'] for i in names)}" for s in SOLVERS)]]),
             f"\n## Wall time, shifted geometric mean (s, shift {SHIFT:g} s)\n\n",
-            table(["", "instances", *SOLVERS], averages(data, names)), "\n## Performance profile\n\n"]
+            table(["", "instances", *SOLVERS], averages(data, names)),
+            f"\n## Node ratio (mbnbparmpi / mbnb)\n\nOf the {len(ratios)} instances solved by both, "
+            f"{sum(q < 0.5 for q in ratios)} have a ratio below 0.5 and {sum(q < 1 for q in ratios)} below 1. A ratio "
+            "far below 1 means that a smaller tree, not only parallel work, gave the speedup.\n",
+            "\n## Performance profile\n\n"]
         text.append("![performance profile](profile.png)\n" if profile_plot(data, names, out / "profile.png")
                     else "Not drawn: matplotlib is not installed.\n")
-    head = ["instance", "class", "solver", "runs solved", "median time (s)", "min - max (s)", "speedup vs mbnb",
-            "nodes / mbnb nodes", "gap at timeout"]
-    note = ("\nSpeedups marked >= are lower limits, because mbnb timed out. Node ratios are given only if both "
-            "solvers finished. Gap = |objective - bound| / |objective|, median of the repetitions.\n")
+    note = ("\nmpi = mbnbparmpi. Speedup = mbnb time / mpi median time; >= or <= if one of them timed out. Gap = "
+            "|objective - bound| / |objective|, median of the repetitions; inf = no solution or no bound yet.\n")
     if names:
-        text += ["\n## Per instance\n\n", table(head, instance_rows(data, names, limit)), note]
+        text += ["\n## Per instance\n\n", table(HEAD, instance_rows(data, names, limit)), note]
     if refs:
-        text += ["\n## Reference instance, not in any aggregate\n\nLinear after presolve: all solvers use the LP engine, not Ipopt.\n\n",
-                 table(head, instance_rows(data, refs, limit))]
+        text += ["\n## Reference instance, not in any aggregate\n\nLinear after presolve: both solvers use the LP engine, not Ipopt.\n\n",
+                 table(HEAD, instance_rows(data, refs, limit))]
     other = [r for r in rows if r["verdict"] != "MATCH"]
     text += ["\n## Runs that are not MATCH\n\n",
              table(["instance", "solver", "rep", "status", "verdict", "gap", "task retries", "reason"],
@@ -462,10 +469,11 @@ def summarize(out):
                                                                          for r in retried]) if retried else "None.\n"]
     odd = [f"- {r['instance']} {r['solver']} #{r['rep']}: pinned {r['pinned']}, other programs used {r['other_cores']} cores\n"
            for r in rows if not r["pinned"][:1].isdigit() or float(r["other_cores"]) > 0.5]
+    if info["excluded"]:
+        text += ["\n## Excluded instances\n\n", table(["instance", "reason"], info["excluded"].items())]
     text += ["\n## Runs with a doubtful setting\n\nBinding not confirmed, or other programs used more than 0.5 cores.\n\n",
              *(odd or ["None.\n"])]
     (out / "summary.md").write_text("".join(text))
-    print(f"summary: {out / 'summary.md'}")
 
 
 def main():
@@ -475,7 +483,7 @@ def main():
     r.add_argument("--list", required=True, help="instance names, with the class after #")
     r.add_argument("--only", nargs="+", help="use only these instances of the list")
     r.add_argument("--time-limit", type=float, required=True, help="seconds, the same for every solver")
-    r.add_argument("--reps", type=int, default=3, help="runs of mbnbpar and mbnbparmpi; mbnb has 1 (default 3)")
+    r.add_argument("--reps", type=int, default=3, help="runs of mbnbparmpi; mbnb has 1 (default 3)")
     r.add_argument("--out", type=Path, required=True)
     r.add_argument("--cpus", type=lambda s: [int(x) for x in s.split(",")], default=list(range(0, 16, 2)),
                    help="one logical CPU per core (default 0,2,...,14: the 8 P-cores)")
@@ -488,6 +496,7 @@ def main():
     a = p.parse_args()
     if a.what == "summary":
         summarize(a.out)
+        print(a.out / "summary.md")
     else:
         run_batch(a)
 
