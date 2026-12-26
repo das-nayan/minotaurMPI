@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include <vector>
 #include <cmath>
 #include "Types.h"
@@ -28,13 +29,13 @@ public:
     MPISubtreeSolver(EnvPtr env, ProblemPtr p, NodeProcessorPtr np, NodeRelaxerPtr nr)
         : env_(env), p_(p), np_(np), nr_(nr), tm_(0), pool_(0),
           status_(NotStarted), nodesProc_(0), created_(0),
-          lb_(-INFINITY), ub_(INFINITY), dfsThresh_(30000)
+          lb_(-INFINITY), ub_(INFINITY), openLeft_(0), deadline_(INFINITY),
+          dfsThresh_(30000)
     {
         OptionDBPtr o = env->getOptions();
         nodeLimit_   = o->findInt("node_limit")->getValue();
         perGapLimit_ = o->findDouble("obj_gap_percent")->getValue();
         solLimit_    = o->findInt("sol_limit")->getValue();
-        timeLimit_   = o->findDouble("time_limit")->getValue();
         if (o->findInt("dfsthresh")) dfsThresh_ = o->findInt("dfsthresh")->getValue();
     }
     ~MPISubtreeSolver() {
@@ -44,7 +45,12 @@ public:
 
     void addPreRootHeur(HeurPtr h) { heurs_.push_back(h); }
     SolveStatus getStatus() const  { return status_; }
+    /// Smallest bound among the nodes left unsolved, INFINITY if there are none.
     double getLb() const           { return lb_; }
+    /// Number of nodes left unsolved.
+    UInt   openLeft() const        { return openLeft_; }
+    /// Stop at the first node boundary after this time (wall clock, env->getWTime()).
+    void   setDeadline(double t)   { deadline_ = t; }
     double getUb() const           { return ub_; }
     UInt   numProcNodes() const    { return nodesProc_; }
     UInt   treeSize() const        { return created_; }
@@ -144,10 +150,9 @@ public:
         }
 
         // record results BEFORE the tree goes away
-        lb_ = tm_->getLb();
         ub_ = tm_->getUb();
         created_ = tm_->getSize();
-        release_(cur, dived_prev);
+        release_(cur, dived_prev);              // also sets lb_ and openLeft_
     }
 
     // Call only from the hook. Returns how many nodes were donated.
@@ -175,7 +180,8 @@ private:
     std::vector<HeurPtr> heurs_;
     SolveStatus status_; UInt nodesProc_, created_;
     double lb_, ub_;
-    UInt nodeLimit_, solLimit_; double perGapLimit_, timeLimit_; int dfsThresh_;
+    UInt openLeft_; double deadline_;
+    UInt nodeLimit_, solLimit_; double perGapLimit_; int dfsThresh_;
     std::function<void(MPISubtreeSolver&)> hook_;
     std::vector<BoundChange> base_;
     bool dived_ = false, dirty_ = false;
@@ -201,21 +207,30 @@ private:
     }
 
     bool shouldStop_() {                      // BranchAndBound::shouldStop_
-        const Timer* t = env_->getTimer();
         if (tm_->getPerGap() <= 0.0)               { status_ = SolvedOptimal; return true; }
         if (tm_->getPerGap() <= perGapLimit_)      { status_ = SolvedGapLimit; return true; }
-        if (t->query() > timeLimit_)               { status_ = TimeLimitReached; return true; }
+        if (env_->getWTime() >= deadline_)         { status_ = TimeLimitReached; return true; }
         if (nodesProc_ >= nodeLimit_)              { status_ = IterationLimitReached; return true; }
         if (pool_->getNumSolsFound() >= solLimit_) { status_ = SolLimitReached; return true; }
         return false;
     }
 
+    // Frees the tree and records what was left open in it. While diving, cur is
+    // not in the node store, so it is counted separately.
     void release_(NodePtr cur, bool diving) { // rule R4
-        if (diving && cur) tm_->pruneNode(cur);
+        lb_ = INFINITY;
+        openLeft_ = 0;
+        if (diving && cur) {
+            lb_ = cur->getLb();
+            ++openLeft_;
+            tm_->pruneNode(cur);
+        }
         tm_->getCandidate();                  // resets aNode_
         while (tm_->getActiveNodes() > 0) {
             NodePtr n = tm_->getCandidate();
             if (!n) break;
+            lb_ = std::min(lb_, n->getLb());
+            ++openLeft_;
             tm_->removeActiveNode(n);
             tm_->pruneNode(n);
         }

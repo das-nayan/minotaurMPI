@@ -70,6 +70,21 @@ namespace Minotaur {
       /// Return the lower bound for the optimal value.
       double getLb() { return lb_; }
 
+      /**
+       * Print the one-line, machine-readable summary of the run:
+       *   RESULT instance= np= status= obj= bound= gap= nodes= tasks= wall=
+       * Call on rank 0 only. `status` is passed in because some runs end before
+       * solve() (unreadable file, time limit while reading).
+       */
+      void printResult(const std::string& fname, SolveStatus status) const;
+
+      /// Seconds until the run counts as hung: time_limit + MPI_HANG_GRACE (default 120 s).
+      double hangTimeLeft() const;
+
+      /// True if some workers never answered (rank 0). The caller must MPI_Abort.
+      bool hung() const { return hung_; }
+      void setHung() { hung_ = true; }
+
     private:
       const static std::string me_;
       double objSense_;
@@ -81,6 +96,14 @@ namespace Minotaur {
       // MPI execution state
       int rank_;
       int size_;
+      bool hung_ = false;
+
+      // Totals for the RESULT line (rank 0)
+      long nodes_;   // nodes processed by the workers + ramp-up relaxations
+      long tasks_;   // tasks solved by the workers
+
+      /// Gap in percent, same formula as TreeManager::getPerGap()
+      double perGap_() const;
 
       /// Master-specific execution loop
       void runMaster_(ProblemPtr p);

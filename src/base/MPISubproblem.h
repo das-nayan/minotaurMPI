@@ -9,9 +9,10 @@ struct BoundChange { int var; int isUpper; double value; };
 
 struct Subproblem {
     int id;
+    int tries;                         // how often it has failed on a worker
     double lb;                         // parent's relaxation objective
     std::vector<BoundChange> bounds;   // path from root
-    Subproblem() : id(0), lb(-INFINITY) {}
+    Subproblem() : id(0), tries(0), lb(-INFINITY) {}
 };
 
 struct Incumbent {
@@ -24,18 +25,23 @@ struct Incumbent {
 struct SubResult {
     int taskId, worker, status, nodes, created, engineProblems, improved;
     int hadInc;
-    double lb, ub;
+    int open;                          // nodes left unsolved when the task was stopped
+    double lb, ub;                     // lb: smallest bound among them, INFINITY if none
     Incumbent inc;
 
     SubResult() : taskId(0), worker(0), status(0), nodes(0), created(0),
-                  engineProblems(0), improved(0), hadInc(0),
+                  engineProblems(0), improved(0), hadInc(0), open(0),
                   lb(0), ub(INFINITY) {}
 };
 
-// task: [id, nB, (var,isUpper,value)*nB, incValue, hasInc, x...]
-inline std::vector<double> packTask(const Subproblem& s, const Incumbent& inc) {
+// task: [id, tries, timeLeft, nB, (var,isUpper,value)*nB, incValue, hasInc, x...]
+// timeLeft is in seconds, not a clock time: clocks on different nodes do not agree.
+inline std::vector<double> packTask(const Subproblem& s, const Incumbent& inc,
+                                    double timeLeft) {
     std::vector<double> m;
     m.push_back(s.id);
+    m.push_back(s.tries);
+    m.push_back(timeLeft);
     m.push_back((double)s.bounds.size());
     for (const auto& b : s.bounds) {
         m.push_back(b.var); m.push_back(b.isUpper); m.push_back(b.value);
@@ -46,9 +52,12 @@ inline std::vector<double> packTask(const Subproblem& s, const Incumbent& inc) {
     return m;
 }
 
-inline void unpackTask(const std::vector<double>& m, Subproblem& s, Incumbent& inc) {
+inline void unpackTask(const std::vector<double>& m, Subproblem& s, Incumbent& inc,
+                       double& timeLeft) {
     size_t k = 0;
     s.id = (int)m[k++];
+    s.tries = (int)m[k++];
+    timeLeft = m[k++];
     size_t nB = (size_t)m[k++];
     s.bounds.clear();
     for (size_t i = 0; i < nB; ++i) {
@@ -62,12 +71,12 @@ inline void unpackTask(const std::vector<double>& m, Subproblem& s, Incumbent& i
     if (has) inc.x.assign(m.begin() + k, m.end());
 }
 
-// result: [id,status,lb,ub,nodes,created,engineProblems,improved,hasSol,x...]
+// result: [id,status,lb,ub,nodes,created,engineProblems,improved,hadInc,open,hasSol,x...]
 inline std::vector<double> packResult(const SubResult& r) {
     std::vector<double> m = {
         (double)r.taskId, (double)r.status, r.lb, r.ub,
         (double)r.nodes, (double)r.created, (double)r.engineProblems,
-        (double)r.improved, (double)r.hadInc,
+        (double)r.improved, (double)r.hadInc, (double)r.open,
         r.inc.has() ? 1.0 : 0.0
     };
 
@@ -90,12 +99,35 @@ inline SubResult unpackResult(const std::vector<double>& m) {
     r.improved = (int)m[7];
     r.hadInc = (int)m[8];
 
-    if (m[9] != 0.0) {
-        r.inc.x.assign(m.begin() + 10, m.end());
+    r.open = (int)m[9];
+
+    if (m[10] != 0.0) {
+        r.inc.x.assign(m.begin() + 11, m.end());
         r.inc.value = r.ub;
     }
 
     return r;
+}
+
+// failed task: [id, tries before this one, nB, (var,isUpper,value)*nB]
+inline std::vector<double> packFailed(const Subproblem& s) {
+    std::vector<double> m = {(double)s.id, (double)s.tries, (double)s.bounds.size()};
+    for (const auto& b : s.bounds) {
+        m.push_back(b.var); m.push_back(b.isUpper); m.push_back(b.value);
+    }
+    return m;
+}
+
+inline Subproblem unpackFailed(const std::vector<double>& m) {
+    Subproblem s;
+    size_t k = 0;
+    s.id = (int)m[k++];
+    s.tries = (int)m[k++];
+    s.bounds.resize((size_t)m[k++]);
+    for (auto& b : s.bounds) {
+        b.var = (int)m[k++]; b.isUpper = (int)m[k++]; b.value = m[k++];
+    }
+    return s;
 }
 
 // donation: [count, then per subproblem: lb, nB, (var,isUpper,value)*nB]

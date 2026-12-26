@@ -3,16 +3,32 @@
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
+#include <stdexcept>
 #include <mpi.h>
 #include "MPITag.h"
 #include "MPISubproblem.h"
+#include "MPIOutbox.h"
 #include "BndProcessor.h"
+#include "Engine.h"
+#include "Node.h"
 #include "PCBProcessor.h"
 #include "Solution.h"
 #include "SolutionPool.h"
 
 namespace Minotaur {
 namespace MPI {
+
+// Thrown when a task cannot be solved. The worker reports it with TASK_FAILED.
+struct TaskFailure : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
+
+// Minotaur prunes a node as infeasible if the engine reports an error there, which
+// can lose solutions. Treat that as a failure of the task instead.
+inline void checkEngine(NodePtr n, EnginePtr e) {
+    if (n->getStatus() == NodeInfeasible && e->getStatus() == EngineError)
+        throw TaskFailure("engine error in a node");
+}
 
 // Per-worker incumbent state. Persists across tasks.
 struct IncSync {
@@ -24,11 +40,13 @@ struct IncSync {
     bool hasPeers;                   // false with one worker: nobody can send updates
     double interval, lastCheck;      // seconds between receive checks; time of the last one
 
-    explicit IncSync(int r)
+    MPIOutbox* outbox;               // the worker's
+
+    IncSync(int r, MPIOutbox* o)
         : rank(r), nvars(0), known(INFINITY), received(0), published(0),
           ownFound(false), injected(false),
           enabled(getenv("MPI_NO_SYNC") == 0),     // MPI_NO_SYNC=1 -> Phase A behaviour
-          hasPeers(true), interval(0.5), lastCheck(-INFINITY) {
+          hasPeers(true), interval(0.5), lastCheck(-INFINITY), outbox(o) {
         int size = 0;
         MPI_Comm_size(MPI_COMM_WORLD, &size);
         hasPeers = size > 2;                       // rank 0 is the master
@@ -64,6 +82,7 @@ struct IncSync {
     // Pull all pending updates from the master, at most once per `interval` seconds.
     // Only receiving is throttled; publish() still sends immediately.
     void drain() {
+        outbox->progress();              // every node, also when receiving is off
         if (!enabled || !hasPeers) return;
         if (interval > 0) {
             const double now = MPI_Wtime();
@@ -102,8 +121,7 @@ struct IncSync {
             if (!enabled) return;
             std::vector<double> m(1, v);
             m.insert(m.end(), knownX.begin(), knownX.end());
-            MPI_Send(m.data(), (int)m.size(), MPI_DOUBLE, 0,
-                     toInt(MPITag::UPDATE_INCUMBENT), MPI_COMM_WORLD);
+            outbox->send(0, std::move(m), MPITag::UPDATE_INCUMBENT);
             ++published;
             std::cout << "[Worker " << rank << "] found incumbent " << v << "\n";
         }
@@ -113,34 +131,38 @@ struct IncSync {
 class SyncPCBProcessor : public PCBProcessor {
 public:
     SyncPCBProcessor(EnvPtr env, EnginePtr e, HandlerVector h, ProblemPtr orig, IncSync* s)
-        : PCBProcessor(env, e, h, orig), sync_(s) {}
+        : PCBProcessor(env, e, h, orig), eng_(e), sync_(s) {}
     void process(NodePtr n, RelaxationPtr r, SolutionPoolPtr sp) override {
         sync_->drain();
         sync_->inject(sp);
         PCBProcessor::process(n, r, sp);
+        checkEngine(n, eng_);
         sync_->publish(sp);
     }
     bool foundNewSolution() override {
         return sync_->injected || PCBProcessor::foundNewSolution();
     }
 private:
+    EnginePtr eng_;
     IncSync* sync_;
 };
 
 class SyncBndProcessor : public BndProcessor {
 public:
     SyncBndProcessor(EnvPtr env, EnginePtr e, HandlerVector h, IncSync* s)
-        : BndProcessor(env, e, h), sync_(s) {}
+        : BndProcessor(env, e, h), eng_(e), sync_(s) {}
     void process(NodePtr n, RelaxationPtr r, SolutionPoolPtr sp) override {
         sync_->drain();
         sync_->inject(sp);
         BndProcessor::process(n, r, sp);
+        checkEngine(n, eng_);
         sync_->publish(sp);
     }
     bool foundNewSolution() override {
         return sync_->injected || BndProcessor::foundNewSolution();
     }
 private:
+    EnginePtr eng_;
     IncSync* sync_;
 };
 

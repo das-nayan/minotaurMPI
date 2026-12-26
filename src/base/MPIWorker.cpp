@@ -8,7 +8,7 @@
 #include "EngineFactory.h"
 #include "IntVarHandler.h"
 #include "LinearHandler.h"
-#include "NlPresHandler.h"
+#include "MPINlPresHandler.h"
 #include "NodeIncRelaxer.h"
 #include "Option.h"
 #include "PCBProcessor.h"
@@ -53,17 +53,33 @@ namespace Minotaur {
             return true;
         }
 
+        // Non-negative number from the environment, or the default.
+        static double envNumber(const char* name, double def) {
+            const char* e = getenv(name);
+            if (!e) return def;
+            char* end = 0;
+            double v = strtod(e, &end);
+            if (end != e && *end == '\0' && v >= 0) return v;
+            std::ostringstream o;                    // one piece: other ranks share the output
+            o << "ignoring invalid " << name << "='" << e << "', using " << def << "\n";
+            std::cerr << o.str();
+            return def;
+        }
+
+        void MPIWorker::readSwitches_() {
+            donateMin_      = (int)envNumber("MPI_DONATE_MIN", 10);
+            donateInterval_ = envNumber("MPI_DONATE_INTERVAL", 0.2);
+            donateBatch_    = (int)envNumber("MPI_DONATE_BATCH", 16);
+        }
+
         void MPIWorker::sendDonation_(const std::vector<Subproblem>& v) {
-            std::vector<double> m = packSubproblems(v);
-            MPI_Send(m.data(), (int)m.size(), MPI_DOUBLE, 0,
-                    toInt(MPITag::DONATE), MPI_COMM_WORLD);
+            outbox_.send(0, packSubproblems(v), MPITag::DONATE);
         }
 
         void MPIWorker::run(ProblemPtr p, EnvPtr env) {
             std::cout << "[Worker " << rank_ << "] ready\n";
             while (true) {
-                double req = rank_;
-                MPI_Send(&req, 1, MPI_DOUBLE, 0, toInt(MPITag::REQ_WORK), MPI_COMM_WORLD);
+                outbox_.send(0, std::vector<double>(1, rank_), MPITag::REQ_WORK);
 
                 std::vector<double> buf;
                 int tag;
@@ -84,27 +100,47 @@ namespace Minotaur {
                 }
 
                 if (tag == toInt(MPITag::TERMINATE)) {
+                    outbox_.waitAll();       // the master has received everything by now
                     std::cout << "[Worker " << rank_ << "] terminating, donated "
-                            << donatedTotal_ << " nodes in total\n";
+                            << donatedTotal_ << " nodes in total, at most "
+                            << outbox_.peak() << " sends pending\n";
                     break;
                 }
 
                 Subproblem sub; Incumbent inc;
-                unpackTask(buf, sub, inc);
+                double timeLeft = INFINITY;
+                unpackTask(buf, sub, inc, timeLeft);
+                deadline_ = env->getWTime() + timeLeft;
                 sync_.beginTask(inc, p->getNumVars());
                 std::cout << "[Worker " << rank_ << "] task " << sub.id << " ("
                         << sub.bounds.size() << " bounds, UB=" << sync_.known << ")\n";
 
-                SubResult r = solveSubproblem_(p, env, sub, inc);
+                SubResult r;
+                std::string failure;
+                try {
+                    r = solveSubproblem_(p, env, sub, inc);
+                } catch (const std::exception& e) {
+                    failure = e.what();
+                } catch (...) {
+                    failure = "unknown exception";
+                }
+                if (!failure.empty()) {
+                    std::cerr << "[Worker " + std::to_string(rank_) + "] task " +
+                                 std::to_string(sub.id) + " failed: " + failure + "\n" << std::flush;
+                    outbox_.send(0, packFailed(sub), MPITag::TASK_FAILED);
+                    if (donateReq_) {
+                        sendDonation_(std::vector<Subproblem>());
+                        donateReq_ = false;
+                    }
+                    continue;
+                }
 
                 std::cout << "[Worker " << rank_ << "] task " << sub.id << " done: nodes="
                         << r.nodes << " hadInc=" << r.hadInc << " finalUB="
                         << r.ub << " updates received=" << sync_.received
                         << " published=" << sync_.published << "\n";
 
-                std::vector<double> out = packResult(r);
-                MPI_Send(out.data(), (int)out.size(), MPI_DOUBLE, 0,
-                        toInt(MPITag::RETURN_RESULT), MPI_COMM_WORLD);
+                outbox_.send(0, packResult(r), MPITag::RETURN_RESULT);
 
                 // NEW: a request that arrived during the task but never hit a safe point
                 if (donateReq_) {
@@ -154,13 +190,24 @@ namespace Minotaur {
                                       const Subproblem& sub, const Incumbent& inc) {
             OptionDBPtr options = env->getOptions();
 
-            // 1. apply the branching bound to the local problem copy
+            // 1. apply the branching bound to the local problem copy. The guard restores
+            // it at the end, also if the task fails. After a failure, the solver objects
+            // are leaked on purpose: their state is unknown.
             std::vector<double> oldVals(sub.bounds.size());
+            struct Restore {
+                ProblemPtr p; const std::vector<BoundChange>& b; const std::vector<double>& old;
+                size_t n;                               // changes applied so far
+                ~Restore() {
+                    while (n-- > 0)
+                        p->changeBound(p->getVariable(b[n].var), b[n].isUpper ? Upper : Lower, old[n]);
+                }
+            } restore = {p, sub.bounds, oldVals, 0};
             for (size_t i = 0; i < sub.bounds.size(); ++i) {
                 const BoundChange& b = sub.bounds[i];
                 VariablePtr v = p->getVariable(b.var);
                 oldVals[i] = b.isUpper ? v->getUb() : v->getLb();
                 p->changeBound(v, b.isUpper ? Upper : Lower, b.value);
+                restore.n = i + 1;
             }
             p->calculateSize();
 
@@ -169,6 +216,7 @@ namespace Minotaur {
             EnginePtr engine = 0;
             if (p->isLinear()) engine = efac.getLPEngine();
             if (!engine)       engine = efac.getNLPEngine();
+            if (!engine) throw TaskFailure("no engine available");
 
             // 3. handlers (as in Bnb::getBab_)
             HandlerVector handlers;
@@ -200,7 +248,7 @@ namespace Minotaur {
             if (!p->isLinear() && options->findBool("presolve")->getValue() &&
                 options->findBool("use_native_cgraph")->getValue() &&
                 options->findBool("nl_presolve")->getValue()) {
-                NlPresHandlerPtr nlh = (NlPresHandlerPtr) new NlPresHandler(env, p);
+                NlPresHandlerPtr nlh = (NlPresHandlerPtr) new MPINlPresHandler(env, p);
                 nlh->setModFlags(false, true);
                 handlers.push_back(nlh);
                 }
@@ -264,11 +312,13 @@ namespace Minotaur {
             // 6. solve the whole sub-tree
             // hadInc must describe the initial incumbent, not one received during solving.
             const bool hadIncAtStart = inc.has();
-            const bool useDriver = getenv("MPI_USE_DRIVER") != 0;
+            // MPI_USE_DRIVER=0 falls back to BranchAndBound, which cannot donate nodes.
+            const char* drvEnv = getenv("MPI_USE_DRIVER");
+            const bool useDriver = !(drvEnv && std::string(drvEnv) == "0");
 
             SolveStatus st = NotStarted;
             double lb = 0, ub = INFINITY;
-            UInt nodes = 0, created = 0;
+            UInt nodes = 0, created = 0, open = 0;
             SolutionPtr sol = 0;
             BranchAndBound* bab = 0;
             MPISubtreeSolver* drv = 0;
@@ -276,16 +326,22 @@ namespace Minotaur {
             if (useDriver) {
                 drv = new MPISubtreeSolver(env, p, nproc, nr);
                 drv->setBase(sub.bounds);
+                drv->setDeadline(deadline_);
                 drv->setHook([this](MPISubtreeSolver& d) {
                     if (!donateReq_) donateReq_ = pollDonateReq_();
                     if (!donateReq_ || !d.canDonate()) return;           // wait for a safe point
+                    // Keep the request until there is enough to give and the last
+                    // donation is old enough. If the task ends first, the reply is empty.
+                    if ((int)d.openNodes() < donateMin_) return;
+                    if (donateInterval_ > 0 && MPI_Wtime() - lastDonation_ < donateInterval_) return;
                     std::vector<Subproblem> out;
-                    // was: size_t k = std::max<size_t>(1, d.openNodes() / 2);
-                    size_t want = std::max<size_t>(1, (size_t)(2 * donateHint_));      // ~2 per parked worker
+                    // at least 2 per parked worker, at most half of the open nodes
+                    size_t want = std::max<size_t>(std::max(1, donateBatch_), (size_t)(2 * donateHint_));
                     size_t k    = std::min(want, std::max<size_t>(1, d.openNodes() / 2));
                     if (d.donate(k, out) > 0) {
                         sendDonation_(out);
                         donateReq_ = false;
+                        lastDonation_ = MPI_Wtime();
                         donatedTotal_ += (long)out.size();
                         std::cout << "[Worker " << rank_ << "] donated " << out.size()
                             << " nodes, " << d.openNodes() << " open left\n";
@@ -297,11 +353,16 @@ namespace Minotaur {
                 drv->solve();
                 st = drv->getStatus();
                 lb = drv->getLb();
+                open = drv->openLeft();
                 ub = drv->getUb();
                 nodes = drv->numProcNodes();
                 created = drv->treeSize();
                 sol = drv->getSolution();
             } else {
+                // BranchAndBound compares time_limit with this process's CPU time.
+                // Rewrite it for each task so that the limit follows wall time.
+                options->findDouble("time_limit")->setValue(
+                    env->getTime() + deadline_ - env->getWTime());
                 bab = new BranchAndBound(env, p);
                 bab->setNodeProcessor(nproc);
                 bab->setNodeRelaxer(nr);
@@ -311,11 +372,15 @@ namespace Minotaur {
                 bab->solve();
                 st = bab->getStatus();
                 lb = bab->getLb();
+                open = bab->getTreeManager()->getActiveNodes();   // without a node being dived into
                 ub = bab->getUb();
                 nodes = bab->numProcNodes();
                 created = bab->getTreeManager()->getSize();
                 sol = bab->getSolution();
             }
+
+            if (st == SolveError || st == NotStarted)
+                throw TaskFailure("tree search ended with an error");
 
             SubResult r;
             r.hadInc  = hadIncAtStart ? 1 : 0;
@@ -326,11 +391,10 @@ namespace Minotaur {
             r.ub      = ub;
             r.nodes   = (int)nodes;
             r.created = (int)created;
+            r.open    = (int)open;
 
             std::ostringstream stats;
             nproc->writeStats(stats);                       // node-processor counters
-            if (getenv("MPI_DUMP_STATS"))
-                std::cout << "[Worker " << rank_ << "] stats dump:\n" << stats.str();
             r.engineProblems = statCount(stats.str(), "problem");   // -1 = not parsed
 
             std::ostringstream brStats;
@@ -368,13 +432,7 @@ namespace Minotaur {
             delete nproc;
             if (bab) delete bab;
             if (drv) delete drv;
-
-            // 8. restore the bound so the next task starts from the original problem
-            for (int i = (int)sub.bounds.size() - 1; i >= 0; --i) {
-                const BoundChange& b = sub.bounds[i];
-                p->changeBound(p->getVariable(b.var), b.isUpper ? Upper : Lower, oldVals[i]);
-            }
-            return r;
+            return r;            // `restore` resets the bounds for the next task
         }
 
     } // MPI

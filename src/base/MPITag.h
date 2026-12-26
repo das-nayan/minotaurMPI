@@ -15,6 +15,7 @@ enum class MPITag : int {
     // RETURN_NODES = 101,  // Worker finished evaluating and is sending new branches back
     RETURN_RESULT = 101,    // replaces RETURN_NODES — sends UB/LB/status back
     DONATE     = 102,       // Worker -> Master: list of donated subproblems (may be empty)
+    TASK_FAILED = 103,      // Worker -> Master: instead of RETURN_RESULT, the task to retry
 
     // Master to Worker Messages
     SEND_NODE = 200,    // Master sending a serialized node for the worker to process

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
+#include <sstream>
 
 namespace Minotaur {
 namespace MPI {
@@ -13,23 +14,10 @@ MPILoadCoordinator::MPILoadCoordinator(int n)
       parkedSince_(n + 1, 0.0), idleTime_(n + 1, 0.0),
       pruned_(0), relayed_(0), nextId_(1000000), rr_(0),
       reqSent_(0), emptyReplies_(0), donations_(0), nodesDonated_(0),
-      donateOn_(getenv("MPI_NO_DONATE") == 0) {}
-      
+      donateOn_(getenv("MPI_NO_DONATE") == 0),
+      deadline_(INFINITY), hangTime_(INFINITY), hung_(false),
+      terminated_(n + 1, 0), taskId_(n + 1, 0), sentAt_(n + 1, 0.0), timedOut_(false), taskLb_(n + 1, -INFINITY) {}
 
-void MPILoadCoordinator::isend_(int w, Buf msg, int tag) {
-    MPI_Request r;
-    MPI_Isend(msg->data(), (int)msg->size(), MPI_DOUBLE, w, tag, MPI_COMM_WORLD, &r);
-    outbox_.push_back(std::make_pair(r, msg));      // buffer stays alive until sent
-}
-
-void MPILoadCoordinator::progress_() {              // drop completed sends
-    for (size_t i = 0; i < outbox_.size(); ) {
-        int done = 0;
-        MPI_Test(&outbox_[i].first, &done, MPI_STATUS_IGNORE);
-        if (done) { outbox_[i] = outbox_.back(); outbox_.pop_back(); }
-        else ++i;
-    }
-}
 
 int MPILoadCoordinator::countBusy_() const {
     int c = 0;
@@ -47,6 +35,7 @@ bool MPILoadCoordinator::takeTask_(Subproblem& s) {
         auto it = std::min_element(pool_.begin(), pool_.end(),
             [](const Subproblem& a, const Subproblem& b){ return a.lb < b.lb; });
         if (it->lb >= inc_.value - 1e-6) { pool_.erase(it); ++pruned_; continue; }
+        if (pastDeadline_()) { timedOut_ = true; return false; }   // stays in the pool
         s = *it;
         pool_.erase(it);
         return true;
@@ -55,10 +44,11 @@ bool MPILoadCoordinator::takeTask_(Subproblem& s) {
 }
 
 void MPILoadCoordinator::sendTask_(int w, const Subproblem& s) {
-    std::vector<double> msg = packTask(s, inc_);
-    isend_(w, std::make_shared<std::vector<double>>(packTask(s, inc_)),
-           toInt(MPITag::SEND_NODE));
+    outbox_.send(w, packTask(s, inc_, timeLeft_()), MPITag::SEND_NODE);
     busy_[w] = 1;
+    taskLb_[w] = s.lb;
+    taskId_[w] = s.id;
+    sentAt_[w] = MPI_Wtime();
     std::cout << "[Master] Task " << s.id << " (lb=" << s.lb << ", "
               << s.bounds.size() << " bounds, UB sent=" << inc_.value
               << ") -> worker " << w << "\n";
@@ -75,15 +65,14 @@ void MPILoadCoordinator::unparkTime_(int w) {
 
 // at most one outstanding request per parked worker, one per busy worker
 void MPILoadCoordinator::requestDonation_() {
-    if (!donateOn_) return;
+    if (!donateOn_ || pastDeadline_()) return;
     if (countPending_() >= (int)parked_.size()) return;
     for (int i = 0; i < totalWorkers_; ++i) {
         rr_ = rr_ % totalWorkers_ + 1;
         int w = rr_;
         if (busy_[w] && !pendingReq_[w]) {
-            double hint = (double)parked_.size();
-            isend_(w, std::make_shared<std::vector<double>>(1, (double)parked_.size()),
-            toInt(MPITag::REQ_DONATE));
+            outbox_.send(w, std::vector<double>(1, (double)parked_.size()),
+                         MPITag::REQ_DONATE);
             pendingReq_[w] = 1;
             ++reqSent_;
             std::cout << "[Master] REQ_DONATE -> worker " << w
@@ -104,14 +93,25 @@ void MPILoadCoordinator::serveParked_() {
 }
 
 void MPILoadCoordinator::maybeFinish_() {
-    if (!pool_.empty() || countBusy_() > 0 || countPending_() > 0) return;
+    if ((!pool_.empty() && !timedOut_) || countBusy_() > 0 || countPending_() > 0) return;
     while (!parked_.empty()) {
         int w = parked_.front();
         parked_.pop_front();
         unparkTime_(w);
-        double d = 0;
-        isend_(w, std::make_shared<std::vector<double>>(1, 0.0), toInt(MPITag::TERMINATE));
+        outbox_.send(w, std::vector<double>(1, 0.0), MPITag::TERMINATE);
+        terminated_[w] = 1;
         --numWorkers_;
+    }
+}
+
+// Wait for the next message. A blocking MPI_Probe would wait forever for a worker
+// that hangs, so poll instead. False: the hang time has passed.
+bool MPILoadCoordinator::waitMessage_(MPI_Status& st) {
+    int flag = 0;
+    while (true) {
+        MPI_Iprobe(MPI_ANY_SOURCE, MPI_ANY_TAG, MPI_COMM_WORLD, &flag, &st);
+        if (flag) return true;
+        if (MPI_Wtime() >= hangTime_) return false;
     }
 }
 
@@ -121,9 +121,24 @@ void MPILoadCoordinator::run() {
               << (donateOn_ ? ", donation ON" : ", donation OFF") << "\n";
 
     while (numWorkers_ > 0) {
-        progress_();
+        outbox_.progress();
         MPI_Status st;
-        MPI_Probe(MPI_ANY_SOURCE, MPI_ANY_TAG, MPI_COMM_WORLD, &st);
+        if (!waitMessage_(st)) {
+            hung_ = true;
+            for (int w = 1; w <= totalWorkers_; ++w) {
+                if (terminated_[w] ||
+                    std::find(parked_.begin(), parked_.end(), w) != parked_.end()) continue;
+                std::ostringstream o;             // one piece: other ranks share the output
+                o << "[Master] HANG: no answer from worker " << w;
+                if (busy_[w]) o << " (task " << taskId_[w] << ", sent "
+                                << MPI_Wtime() - sentAt_[w] << " s ago)";
+                else          o << " (no task)";
+                o << "\n";
+                std::cerr << o.str() << std::flush;
+            }
+            outbox_.abandon();
+            return;
+        }
         int cnt;
         MPI_Get_count(&st, MPI_DOUBLE, &cnt);
         std::vector<double> buf(cnt);
@@ -145,6 +160,7 @@ void MPILoadCoordinator::run() {
             busy_[src] = 0;
             SubResult r = unpackResult(buf);
             r.worker = src;
+            r.lb = std::max(r.lb, taskLb_[src]);    // never weaker than the parent's bound
             results_.push_back(r);
             std::cout << "[Master] Result task " << r.taskId << " from worker "
                       << src << ": UB=" << r.ub << " nodes=" << r.nodes << "\n";
@@ -152,6 +168,25 @@ void MPILoadCoordinator::run() {
                 inc_ = r.inc;
                 std::cout << "[Master] New incumbent " << inc_.value << "\n";
             }
+            maybeFinish_();
+
+        } else if (tag == toInt(MPITag::TASK_FAILED)) {
+            busy_[src] = 0;
+            Subproblem s = unpackFailed(buf);
+            s.lb = taskLb_[src];
+            ++s.tries;
+            // Nodes it donated before failing are solved twice, which is harmless.
+            if (s.tries < 2) {
+                ++retries_;
+                pool_.push_back(s);
+            } else {
+                failed_.push_back(s);
+            }
+            std::ostringstream o;                 // one piece: other ranks share the output
+            o << "[Master] TASK FAILED: task " << s.id << " on worker " << src
+              << (s.tries < 2 ? ", will be retried" : " again, given up") << "\n";
+            std::cerr << o.str() << std::flush;
+            serveParked_();
             maybeFinish_();
 
         } else if (tag == toInt(MPITag::DONATE)) {
@@ -176,28 +211,80 @@ void MPILoadCoordinator::run() {
                 inc_.x.assign(buf.begin() + 1, buf.end());
                 std::cout << "[Master] Incumbent update " << inc_.value
                           << " from worker " << src << ", relaying\n";
-                Buf msg = std::make_shared<std::vector<double>>(buf);
+                MPIOutbox::Buf msg = std::make_shared<std::vector<double>>(buf);
                 for (int w = 1; w <= totalWorkers_; ++w) {
                     if (w == src || !busy_[w]) continue;
-                    isend_(w, msg, toInt(MPITag::UPDATE_INCUMBENT));
+                    outbox_.send(w, msg, MPITag::UPDATE_INCUMBENT);
                     ++relayed_;
                 }
             }
         }
     }
 
-    for (auto& o : outbox_) MPI_Wait(&o.first, MPI_STATUS_IGNORE);
-    outbox_.clear();
+    outbox_.waitAll();
+}
+
+// True if the task's subtree was not fully explored.
+static bool stoppedEarly(const SubResult& r) {
+    return r.status != SolvedOptimal && r.status != SolvedInfeasible &&
+           r.status != SolvedUnbounded;
+}
+
+double MPILoadCoordinator::lowerBound() const {
+    double lb = inc_.value;
+    for (const auto& s : pool_) lb = std::min(lb, s.lb);
+    for (const auto& s : failed_) lb = std::min(lb, s.lb);
+    for (int w = 1; w <= totalWorkers_; ++w)         // only after a hang
+        if (busy_[w]) lb = std::min(lb, taskLb_[w]);
+    for (const auto& r : results_) {
+        if (r.status == SolvedUnbounded) return -INFINITY;
+        if (stoppedEarly(r)) lb = std::min(lb, r.lb);
+    }
+    return lb;
+}
+
+SolveStatus MPILoadCoordinator::status() const {
+    if (hung_) return TimeLimitReached;
+    bool time = timedOut_, gap = false;
+    int other = -1;                              // node limit, solution limit, ...
+    for (const auto& r : results_) {
+        if (r.status == SolvedUnbounded) return SolvedUnbounded;
+        if (r.status == TimeLimitReached)    time = true;
+        else if (r.status == SolvedGapLimit) gap = true;
+        else if (stoppedEarly(r))            other = r.status;
+    }
+    // Whatever was left open cannot beat the incumbent (same tolerance as takeTask_).
+    if (inc_.value < INFINITY && lowerBound() >= inc_.value - 1e-6) return SolvedOptimal;
+    if (!failed_.empty()) return SolveError;
+    if (time)       return TimeLimitReached;
+    if (other >= 0) return (SolveStatus)other;
+    if (gap)        return SolvedGapLimit;
+    return SolvedInfeasible;
 }
 
 void MPILoadCoordinator::printStats() const {
+    double poolLb = INFINITY, taskLb = INFINITY;
+    int stopped = 0; long open = 0;
+    for (const auto& s : pool_) poolLb = std::min(poolLb, s.lb);
+    for (const auto& r : results_) {
+        if (!stoppedEarly(r)) continue;
+        ++stopped;
+        open += r.open;
+        taskLb = std::min(taskLb, r.lb);
+    }
+    if (stopped > 0 || !pool_.empty())
+        std::cout << "[Master] Left unsolved: " << pool_.size()
+                  << " tasks in the pool (min bound " << poolLb << "), " << stopped
+                  << " tasks stopped early with " << open << " open nodes (min bound "
+                  << taskLb << ")\n";
     std::cout << "\n========== LOAD BALANCING ==========\n"
               << "Donation requests sent : " << reqSent_ << "\n"
               << "Empty replies          : " << emptyReplies_ << "\n"
               << "Donations received     : " << donations_ << "\n"
               << "Nodes donated          : " << nodesDonated_ << "\n"
               << "Pruned at dispatch     : " << pruned_ << "\n"
-              << "Incumbent relays       : " << relayed_ << "\n";
+              << "Incumbent relays       : " << relayed_ << "\n"
+              << "Tasks retried / failed : " << retries_ << " / " << failed_.size() << "\n";
     for (int w = 1; w <= totalWorkers_; ++w)
         std::cout << "Worker " << w << " idle (parked) s : " << idleTime_[w] << "\n";
     std::cout << "====================================\n";

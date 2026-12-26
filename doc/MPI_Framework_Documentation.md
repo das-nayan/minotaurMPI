@@ -1,8 +1,8 @@
 # Distributed-Memory Parallel Branch-and-Bound for MINLPs Using MPI
 
-> **Status Snapshot (2026-12-22):** Stage 1 of the Minotaur MPI thesis work (`mbnbparmpi`). Committed baseline at `b5d793a` on `master` (pushed to `origin` = `https://github.com/das-nayan/minotaurMPI.git`; `upstream` = `https://github.com/coin-or/minotaur.git` with push disabled). Unstaged active work: **E1** (cross-task pseudocost reuse, `setMinNodeDist(49)` cooldown alignment, `MPI_PC_CAP` count capping, and per-task brancher telemetry) in [MPIWorker.cpp](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIWorker.cpp) and [CLAUDE.md](file:///home/nayan/Desktop/minotaurMPI/minotaur/CLAUDE.md).
+> **Status Snapshot (2026-12-23, `v0.1`):** Stage 1 of the Minotaur MPI thesis work (`mbnbparmpi`). Tagged at `v0.1` (`f7d665e` on `master`, pushed to `origin` = `https://github.com/das-nayan/minotaurMPI.git`; `upstream` = `https://github.com/coin-or/minotaur.git` with push disabled). Includes **E1** (default-on capped cross-task pseudocost reuse, `setMinNodeDist(49)` cooldown alignment, and per-task brancher telemetry), throttled incumbent sync (`MPI_SYNC_INTERVAL`, `hasPeers` skip at `w = 1`), and the E3 `w = 8` capped-reuse baseline.
 >
-> **Scope:** Comprehensive technical documentation of the `mbnbparmpi` framework, runtime protocols, Minotaur integration, experimental validation (C1–C4, E1), known limitations, and roadmap. Structured for direct translation to LaTeX (`\section`, `booktabs` tables, TikZ/`pgf-umlsd` figures, and algorithms).
+> **Scope:** Comprehensive technical documentation of the `mbnbparmpi` framework, runtime protocols, Minotaur integration, experimental validation (C1–C4, E1, sync throttling, E3 baseline), known limitations, and roadmap. Structured for direct translation to LaTeX (`\section`, `booktabs` tables, TikZ/`pgf-umlsd` figures, and algorithms).
 
 ---
 
@@ -16,7 +16,7 @@
 4. **Stateless Subproblem Representation:** Subproblems are transmitted as flat `std::vector<double>` arrays encoding the root-to-node path of variable-bound changes (`VarBoundMod` / `VarBoundMod2`), avoiding pointer-heavy C++ `Node` graph serialization.
 5. **Pull-Based Dynamic Work Donation:** With `MPI_USE_DRIVER=1` (donation enabled by default), parked idle workers trigger `REQ_DONATE` requests to busy workers, which donate open subtree nodes at safe points.
 6. **Asynchronous Incumbent Synchronization:** Workers non-blockingly drain incoming `UPDATE_INCUMBENT` messages and publish improvements via `SyncPCBProcessor` / `SyncBndProcessor`.
-7. **Worker-Local Pseudocost Reuse (E1):** Workers accumulate pseudocost counts and weighted sums (`peerTU_`, `peerTD_`, `peerSU_`, `peerSD_`) across sequential tasks and feed them into `MPIReliabilityBrancher`, with optional capping (`MPI_PC_CAP=1`) and aligned strong-branching cooldown (`setMinNodeDist(49)`).
+7. **Worker-Local Pseudocost Reuse (E1):** Workers accumulate pseudocost counts and weighted sums (`peerTU_`, `peerTD_`, `peerSU_`, `peerSD_`) across sequential tasks and feed them into `MPIReliabilityBrancher`, with count capping enabled by default (`MPI_PC_CAP=0` disables capping) and aligned strong-branching cooldown (`setMinNodeDist(49)`).
 
 > [!IMPORTANT]
 > **Current problem scope:** Convex MINLPs only. Any objective mismatch against serial `mbnb` is treated as a correctness bug. Early smoke tests on nonconvex instances (`tln4`, `tls2`) verified plumbing but are not correctness proofs. All commands require at least 2 MPI ranks (`1` master + `≥ 1` worker); on the 20-thread development machine, keep `-np ≤ 11`.
@@ -51,8 +51,8 @@ flowchart TB
     subgraph RK["Ranks 1..N-1 (Worker Processes)"]
         W_MAIN["BnbParMPIMain / BnbParMPI"]
         W_LOOP["MPIWorker"]
-        W_SYNC["IncSync (MPI_Iprobe / drain / publish)"]
-        W_PC["Pseudocost History (E1)\npeerTU_, peerTD_, peerSU_, peerSD_\n+ optional capCounts(thresh - 1)"]
+        W_SYNC["IncSync (throttled drain via\nMPI_SYNC_INTERVAL / skip if w=1)"]
+        W_PC["Pseudocost History (E1)\npeerTU_, peerTD_, peerSU_, peerSD_\n+ default capCounts(thresh - 1)"]
         W_DRV["MPISubtreeSolver (MPI_USE_DRIVER=1)\nor BranchAndBound (default)"]
         W_PROC["SyncPCBProcessor / SyncBndProcessor\n+ MPIReliabilityBrancher (minNodeDist=49)"]
         W_MAIN --> W_LOOP
@@ -78,9 +78,9 @@ flowchart TB
 | [MPITag.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPITag.h) | `src/base/` | Strongly typed `enum class MPITag` message tags, `MPIWorkerStatus`, and `toInt()` cast helpers. |
 | [MPISubproblem.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPISubproblem.h) | `src/base/` | Core DTOs (`BoundChange`, `Subproblem`, `Incumbent`, `SubResult`) and flat `MPI_DOUBLE` pack/unpack helpers. |
 | [MPILoadCoordinator.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPILoadCoordinator.h), [MPILoadCoordinator.cpp](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPILoadCoordinator.cpp) | `src/base/` | Master event loop: best-bound dispatch, dispatch-time pruning, `parked_` queue, `REQ_DONATE` throttling, incumbent relay, non-blocking `outbox_`, termination check, and load-balancing metrics. |
-| [MPIWorker.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIWorker.h), [MPIWorker.cpp](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIWorker.cpp) | `src/base/` | Worker event loop, `IncumbentHeur`, bound apply/restore, engine/handler/relaxer assembly, subtree execution, `capCounts()` & `MPI_PC_CAP`, `setMinNodeDist(49)`, brancher telemetry (`statValue()`), and pseudocost accumulation. *(Unstaged modifications present.)* |
+| [MPIWorker.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIWorker.h), [MPIWorker.cpp](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIWorker.cpp) | `src/base/` | Worker event loop, `IncumbentHeur`, bound apply/restore, engine/handler/relaxer assembly, subtree execution, default-on `capCounts()` (`MPI_PC_CAP=0` disables), `setMinNodeDist(49)`, brancher telemetry (`statValue()`), and pseudocost accumulation. |
 | [MPISubtreeSolver.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPISubtreeSolver.h) | `src/base/` | MPI-free copy of Minotaur's `BranchAndBound::solve()` + `processRoot_` loop with C2 donation hook, `canDonate()`, `donate(k, out)`, `toSub_()` path extraction, and safe `release_()` teardown. |
-| [MPIIncSync.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIIncSync.h) | `src/base/` | `IncSync` persistent incumbent tracker plus `SyncPCBProcessor` / `SyncBndProcessor` wrappers for per-node `drain()`, `inject()`, and `publish()`. |
+| [MPIIncSync.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIIncSync.h) | `src/base/` | `IncSync` persistent incumbent tracker (with `hasPeers` skip at `w = 1` and `MPI_SYNC_INTERVAL` receive throttling) plus `SyncPCBProcessor` / `SyncBndProcessor` wrappers for `drain()`, `inject()`, and `publish()`. |
 | [MPIReliabilityBrancher.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIReliabilityBrancher.h) | `src/base/` | E1 subclass of `ParReliabilityBrancher` overriding the 6-arg `findBranches()` stub to forward zero-padded peer counts/weighted sums and a monotonic `nodes_` counter to the 11-arg overload. |
 
 #### Scaffolding, Legacy & Test Files
@@ -97,10 +97,10 @@ flowchart TB
 
 | Item | Current State |
 |---|---|
-| `origin` remote | `https://github.com/das-nayan/minotaurMPI.git` (`master` tracks `origin/master` at `b5d793a`). |
+| `origin` remote | `https://github.com/das-nayan/minotaurMPI.git` (`master` tracks `origin/master` at `f7d665e`, tag `v0.1`). |
 | `upstream` remote | `https://github.com/coin-or/minotaur.git` (fetch only; push URL set to `no_push`). |
-| Unstaged local edits | [MPIWorker.cpp](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIWorker.cpp) (E1 fix/capping/stats) and [CLAUDE.md](file:///home/nayan/Desktop/minotaurMPI/minotaur/CLAUDE.md). |
-| Git-ignored experiment dir | `buildDev/` (Debug build `-g`, benchmark script `test.sh`, C4 logs, and `e1_1222/` scripts/logs). |
+| Build note | Use `make install -j$(nproc)` in `buildDev/`; plain `make` does not refresh `buildDev/bin` or `lib`. |
+| Git-ignored experiment dir | `buildDev/` (Debug build `-g`, `test.sh`, C4 logs, `e1_1222/`, `tests_1222/`, and `baseline_1222/`). |
 
 ### 2.3 Minotaur Integration Class Hierarchy
 
@@ -277,7 +277,7 @@ For each dispatched `Subproblem`, `MPIWorker::solveSubproblem_()` executes:
 1. **Apply path bounds:** Applies `sub.bounds` via `p->changeBound()`, saves `oldVals`, and calls `p->calculateSize()`.
 2. **Build Minotaur stack:** Engine (`EngineFactory`), handlers (`SOS1`, `RC`, `SOS2`, `IntVar`, `Linear`, `NlPres`), `SyncPCBProcessor` (if `handlers.size() > 1`) or `SyncBndProcessor`, `MPIReliabilityBrancher`, `NodeIncRelaxer`, and `Relaxation`.
    - Sets `thresh = clamp((ints + bins) / 10, 2, 4)`, `maxDepth = min(ints + bins / 20 + 2, 10)`, `setMinNodeDist(49)`, and `setIterLim(5)` for `filter-sqp`.
-3. **Prepare imported pseudocosts (E1):** Copies `peerTU_/peerTD_/peerSU_/peerSD_` into task-local vectors (`impTU`, `impTD`, `impSU`, `impSD`) that outlive the solve (since the brancher retains raw pointers). Leaves them empty if `MPI_NO_PC_REUSE` is set; caps counts at `thresh - 1` via `capCounts()` if `MPI_PC_CAP` is set. Counts `impReliable` (variables starting with both imported counts `≥ thresh`).
+3. **Prepare imported pseudocosts (E1):** Copies `peerTU_/peerTD_/peerSU_/peerSD_` into task-local vectors (`impTU`, `impTD`, `impSU`, `impSD`) that outlive the solve (since the brancher retains raw pointers). Leaves them empty if `MPI_NO_PC_REUSE` is set; caps counts at `thresh - 1` via `capCounts()` **by default** unless `MPI_PC_CAP=0`. Counts `impReliable` (variables starting with both imported counts `≥ thresh`).
 4. **Solve subtree:**
    - **Default (`MPI_USE_DRIVER` unset):** Minotaur's `BranchAndBound` (`shouldCreateRoot(false)`). Donation is inactive.
    - **Driver mode (`MPI_USE_DRIVER` set):** `MPISubtreeSolver`, enabling dynamic donation through `setHook(...)`.
@@ -326,9 +326,9 @@ flowchart TD
 | Method | Trigger | Action |
 |---|---|---|
 | `beginTask(inc, n)` | Start of task | Records `nvars`, resets per-task flags/counters, absorbs master's dispatched incumbent if present. |
-| `drain()` | Before each node solve | Loops `MPI_Iprobe` + `MPI_Recv` on `UPDATE_INCUMBENT` from Rank `0`; keeps strictly better value (`m[0] < known - 1e-9`). |
+| `drain()` | Before each node solve | Returns immediately if `!enabled \|\| !hasPeers` (`size <= 2`, single worker). Otherwise, if `interval > 0` (default `0.5` s via `MPI_SYNC_INTERVAL`), checks `MPI_Wtime() - lastCheck >= interval` before looping `MPI_Iprobe` + `MPI_Recv` on `UPDATE_INCUMBENT` from Rank `0`; keeps strictly better value (`m[0] < known - 1e-9`). |
 | `inject(sp)` | Before each node solve | If `known < sp->getBestSolutionValue() - 1e-9`, adds `knownX` to local `SolutionPool` and sets `injected = true`. |
-| `publish(sp)` | After each node solve | If local pool improves `known` by `> 1e-9`, updates `known`/`knownX`, sets `ownFound = true`, and sends `UPDATE_INCUMBENT` to Rank `0`. |
+| `publish(sp)` | After each node solve | **Never throttled.** If local pool improves `known` by `> 1e-9`, updates `known`/`knownX`, sets `ownFound = true`, and sends `UPDATE_INCUMBENT` to Rank `0` immediately. |
 
 Both `SyncPCBProcessor` and `SyncBndProcessor` override `foundNewSolution()` to return `sync_->injected || Base::foundNewSolution()`, ensuring `TreeManager::setUb()` updates immediately even for peer-discovered incumbents.
 
@@ -339,9 +339,9 @@ flowchart LR
     PREV["Earlier tasks on\nthis worker rank"] --> PEER["peerTU_, peerTD_\npeerSU_, peerSD_\n(counts & weighted sums)"]
     PEER --> SW{"MPI_NO_PC_REUSE?"}
     SW -- Set --> EMPTY["Empty vectors\n(cold start)"]
-    SW -- Unset --> CAPSW{"MPI_PC_CAP?"}
-    CAPSW -- Unset --> IMP["Task-local copies\nimpTU, impTD, impSU, impSD"]
-    CAPSW -- Set --> CAP["capCounts(thresh - 1)\nscale sum by cap / cnt\n(keeps avg; forces ≥ 1 local obs)"] --> IMP
+    SW -- Unset --> CAPSW{"MPI_PC_CAP == 0?"}
+    CAPSW -- Yes --> IMP["Task-local copies\nimpTU, impTD, impSU, impSD"]
+    CAPSW -- "No (default)" --> CAP["capCounts(thresh - 1)\nscale sum by cap / cnt\n(keeps avg; forces ≥ 1 local obs)"] --> IMP
     EMPTY --> BR["MPIReliabilityBrancher\nsetMinNodeDist(49)"]
     IMP --> BR
     BR --> PAR["ParReliabilityBrancher::findBranches\n(11-arg overload: weighted merge\n& monotonic nodes_ counter)"]
@@ -367,8 +367,9 @@ Pass via `mpirun -x VAR=VAL`:
 | `MPI_USE_DRIVER` | unset (off) | Uses `MPISubtreeSolver` instead of `BranchAndBound`, enabling dynamic work donation. |
 | `MPI_NO_DONATE` | unset (on) | Disables `REQ_DONATE` scheduling in `MPILoadCoordinator`. |
 | `MPI_NO_SYNC` | unset (on) | Disables `drain()`, `inject()`, and `publish()` in `IncSync` (Phase A behavior). |
+| `MPI_SYNC_INTERVAL` | `0.5` | Seconds between `MPI_Iprobe` receive checks in `IncSync::drain()` (`0` = every node; invalid values warn and fall back to `0.5` s). `publish()` is never throttled; skipped entirely when `size <= 2` (1 worker). |
 | `MPI_NO_PC_REUSE` | unset (on) | Passes empty peer vectors to `MPIReliabilityBrancher` (no cross-task reuse). |
-| `MPI_PC_CAP` | unset (off) | Caps imported pseudocost counts at `thresh - 1` (averages preserved). |
+| `MPI_PC_CAP` | unset (capped) | Default is **on** (caps imported pseudocost counts at `thresh - 1`, averages preserved); set `MPI_PC_CAP=0` for uncapped counts. Ignored when `MPI_NO_PC_REUSE` is set. |
 | `MPI_DUMP_STATS` | unset (off) | Prints full `nproc->writeStats()` output per task on workers. |
 
 ### 8.2 Per-Task Outcome Classification (`BnbParMPI::classify`)
@@ -456,9 +457,9 @@ xychart-beta
 | Old `ReliabilityBrancher` (`1216_1519`) | 540,288 | 156,881 | 697,169 | 4389.77 | Baseline (`MPI_USE_DRIVER=1`, `ipopt`) |
 | `MPIReliabilityBrancher`, no reuse (`mpi_w1_no_reuse.log`) | 881,697 | 156,881 | 1,038,578 | 6555.15 | +49% total (cooldown off-by-one) |
 | `MPIReliabilityBrancher`, reuse (`mpi_w1_reuse.log`) | 881,697 | 256,641 | 1,138,338 | 7238.07 | Task 2 +64% (single noisy run) |
-| `MPIReliabilityBrancher` + **`setMinNodeDist(49)`**, no reuse (`pedigree_w1_noreuse_fix49.log`) | **540,288** | *(incomplete)* | — | — | `calls=270664`, `strBrCalls=1218`, `strTime=3.60`, `published=52` — exact Task 1 match |
+| `MPIReliabilityBrancher` + **`setMinNodeDist(49)`**, no reuse (`pedigree_w1_noreuse_fix49.log`) | **540,288** | **156,881** | **697,169** | 5750.89 | Exact Task 1 & 2 node parity (`Task 1`: `calls=270664`, `strBrCalls=1218`, `strTime=3.60`, `published=52`) |
 
-The +49% node regression after swapping to `MPIReliabilityBrancher` was completely isolated to Task 1 and traced to the 1-node cooldown mismatch in `ParReliabilityBrancher`. Adding `br->setMinNodeDist(49)` reproduced Task 1's exact `540,288` nodes (`pedigree_w1_noreuse_fix49.log`); Task 2 has not yet finished in that log.
+The +49% node regression after swapping to `MPIReliabilityBrancher` was completely isolated to Task 1 and traced to the 1-node cooldown mismatch in `ParReliabilityBrancher`. Adding `br->setMinNodeDist(49)` reproduced the old `ReliabilityBrancher`'s exact **540,288 / 156,881** (`697,169` total) node counts in `pedigree_w1_noreuse_fix49.log`.
 
 ### 9.4 E1 — 10-Instance Cross-Task Pseudocost Comparison (`buildDev/e1_1222/cmp/`)
 
@@ -506,7 +507,26 @@ xychart-beta
 ```
 *First bar per instance: `reuse` (uncapped). Second bar: `cap` (counts clamped to `thresh - 1`).*
 
-**E1 takeaway:** Across the 10-instance suite, both `reuse` and `cap` cut strong-branching calls decisively (`0.519×` and `0.836×`, zero regressions across 30 configurations) and reduce total work (`nodes + strBr`) even after excluding the `clay0304m` outlier (`0.932×` and `0.950×`, both 95% CIs `< 1.0`). Raw node counts alone are nearly neutral without `clay0304m` (`0.995×` for `reuse`, `0.964×` for `cap`), and `cap` offers a lower worst-case node variance (`19` better / `4` worse vs `15` / `8`). Release-build runs with repetitions are needed before finalizing wall-time claims.
+**E1 takeaway:** Across the 10-instance suite, both `reuse` and `cap` cut strong-branching calls decisively (`0.519×` and `0.836×`, zero regressions across 30 configurations) and reduce total work (`nodes + strBr`) even after excluding the `clay0304m` outlier (`0.932×` and `0.950×`, both 95% CIs `< 1.0`). Raw node counts alone are nearly neutral without `clay0304m` (`0.995×` for `reuse`, `0.964×` for `cap`), and `cap` offers a lower worst-case node variance (`19` better / `4` worse vs `15` / `8`). Capped reuse (`MPI_PC_CAP` default-on) is therefore the default as of 2026-12-22. Release-build runs with repetitions are needed before finalizing wall-time claims.
+
+### 9.5 Post-Throttle Verification & E3 Baseline (`tests_1222/` & `baseline_1222/`)
+
+After adding `hasPeers` and `MPI_SYNC_INTERVAL=0.5` in [MPIIncSync.h](file:///home/nayan/Desktop/minotaurMPI/minotaur/src/base/MPIIncSync.h) and making capped reuse the default (`2026-12-22`, Ipopt, driver on, Debug build):
+
+- **Smoke tests (`buildDev/tests_1222/summary.txt`):** **12/12 PASS** (`ex1223`, `tls2`, `tln4`; `-np 3` and `-np 9`; driver on and default).
+- **Single-worker sync overhead eliminated (`baseline_1222/w1_single.log`):** `w = 1`, single task, sync ON gave `3243.26 s` / `510,447` nodes / `1,124` strBr (matching sync OFF `3253 s` and serial `3173.62 s`), because `drain()` is skipped when `size <= 2`.
+- **`w = 8` comparison (`tests_1222/` & `baseline_1222/`, all optimal `-23003.3100`):**
+
+| Run | Wall (s) | Nodes | Tasks | Strong-Branching Solves | Max Idle (s) |
+|---|---:|---:|---:|---:|---:|
+| `w = 8`, no reuse (`tests_1222/pedigree_w8_noreuse.log`) | 991.47 | 703,778 | — | 158,602 | 22.76 |
+| `w = 8`, capped reuse run 0 (`tests_1222/pedigree_w8_cap.log`) | 694.32 | 510,587 | 9,402 | 18,492 | 13.98 |
+| `w = 8`, capped reuse run 1 (`baseline_1222/w8_cap_1.log`) | 1110.79 | 533,036 | 30,849 | 419,004 | 106.55 |
+| `w = 8`, capped reuse run 2 (`baseline_1222/w8_cap_2.log`) | 859.60 | 562,748 | 12,329 | 109,488 | 26.61 |
+| `w = 8`, capped reuse run 3 (`baseline_1222/w8_cap_3.log`) | 715.63 | 491,680 | 10,352 | 38,532 | 20.52 |
+| *Mean of runs 1–3 (SD)* | *895 (200)* | *529,155 (35,700)* | — | — | — |
+
+**Key finding — tiny-task donation flood:** All four capped-reuse runs reduced node counts (`491k–563k`) below every no-reuse run (`654k–704k`). However, wall time showed wide spread (`694–1111 s`) because donation floods the pool with tiny tasks (~99% have `≤ 20` nodes, median `1`), causing sharp spikes in strong-branching solves (`18.5k–419k`) and idle time (`14–107 s`).
 
 ---
 
@@ -538,21 +558,21 @@ flowchart LR
     P1["Phase A / B\nBasic Master-Worker\n+ IncSync (Done)"]
     P2["C1 - C3\nDriver, Donation,\nProtocol 16/16 (Done)"]
     P3["C4\npedigree Scaling\n4.33x MPI (Done)"]
-    P4["E1 (Current)\nLocal PC Reuse,\nfix49 + 90-run Eval"]
+    P4["E1 (Done)\nCapped PC Reuse,\nfix49 + 90-run Eval"]
+    P4B["Sync Throttle +\nE3 Baseline (v0.1)"]
     P5["E2\nCross-Rank PC Delta\nExchange via Master"]
     P6["E3\nMaster Ramp-Up w/\nReliabilityBrancher"]
     P7["E4\nExplain mbnbpar\n1.79x 1-Thread Gap"]
     P8["F\nRobustness: Non-block\nWorker, Limits, Status"]
     P9["G\nRelease-Build Eval\nvs mbnb/omp/ParaSCIP"]
 
-    P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8 --> P9
+    P1 --> P2 --> P3 --> P4 --> P4B --> P5 --> P6 --> P7 --> P8 --> P9
 ```
 
 **Immediate next actions:**
-1. Finish validating Task 2 of `pedigree_w1_noreuse_fix49.log` (confirming `156,881` nodes to close the full-run parity check with old `ReliabilityBrancher`).
-2. Commit the unstaged `MPIWorker.cpp` (`setMinNodeDist(49)`, `MPI_PC_CAP`, telemetry) and `CLAUDE.md` updates once verified.
-3. Advance to **E2** (pseudocost delta exchange through Rank `0`, sent with every task/donation as count-weighted sums), noting E1's positive `work` and `strBr` results.
-4. Longer-term thesis milestones after **G**: UG-like solver-agnostic abstraction, topology-aware (NUMA/hierarchical) load balancing, RL-guided load-balancing decisions, communication optimization, and hybrid MPI+OpenMP.
+1. Decide whether to suppress tiny donations (median `1` node, ~99% `≤ 20` nodes) before starting **E3**, since they dominate `w = 8` wall-time and strong-branching variance.
+2. Advance to **E2** (pseudocost delta exchange through Rank `0`, sent with every task/donation as count-weighted sums) and **E3** (master ramp-up with `ReliabilityBrancher` via `MPISubtreeSolver`).
+3. Longer-term thesis milestones after **G**: UG-like solver-agnostic abstraction, topology-aware (NUMA/hierarchical) load balancing, RL-guided load-balancing decisions, communication optimization, and hybrid MPI+OpenMP.
 
 ---
 
