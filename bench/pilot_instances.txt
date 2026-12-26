@@ -1,0 +1,25 @@
+# Pilot benchmark, selected 2026-12-26. Convex, nonlinear, integer, value in minlplib.solu.
+# After #: class by serial time (easy < 1 min, medium 1-30 min, hard > 30 min).
+# "reference" is run like the others but reported separately, outside all aggregates:
+# pedigree turns linear in presolve, so every solver uses the LP engine there, not Ipopt.
+smallinvDAXr3b200-220  # easy
+enpro56pb              # easy
+portfol_classical050_1 # easy
+syn30m03m              # easy
+squfl025-025           # easy
+slay10m                # easy
+batchs201210m          # medium
+p_ball_10b_5p_3d_m     # medium
+clay0205m              # medium
+stockcycle             # medium
+clay0304m              # medium
+flay05m                # medium
+procurement2mot        # medium
+m6                     # medium
+netmod_dol2            # medium
+unitcommit1            # hard
+sssd16-07              # hard
+rsyn0805m02m           # hard
+tls4                   # hard
+fo7_ar3_1              # hard
+pedigree_sp_top4_350tr # reference

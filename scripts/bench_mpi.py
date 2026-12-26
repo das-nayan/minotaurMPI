@@ -50,8 +50,14 @@ Convex instances are checked against the library at any node count. On other ins
 a wrong answer counts only if it came from presolve alone (0 nodes): presolve uses no
 local NLP solutions, so nonconvexity is no excuse.
 
+Tolerance: two values v and w agree if |v - w| <= max(1e-4, tol * max(|v|, |w|)), with
+--tol 1e-4 by default. This is the usual relative gap of MINLP benchmarks. Minotaur itself
+stops at gap 0, but Ipopt accepts small constraint violations, so an objective can lie
+slightly below the true optimum (p_ball_15b_5p_2d_m: by 1.7e-4). Use a smaller --tol to look
+for small engine errors.
+
 "Wrong" means: worse than the best known objective or better than the library's dual
-bound (beyond --tol), or a status that contradicts them. A time-limited run is wrong
+bound (beyond the tolerance), or a status that contradicts them. A time-limited run is wrong
 only if its objective or bound is impossible. Instances that are not in MINLPLib, such
 as hand-written .nl files, are compared with mbnb and flagged if the two disagree.
 
@@ -118,14 +124,17 @@ def only_engine_errors(text, given_up):
     return all(w and set(w) == {"engine error in a node"} for w in why)
 
 
-def run_mpi(nl, log, a):
+def mpi_cmd(nl, a):
     env_flags = [x for v in sorted(os.environ) if v.startswith("MPI_") and v != "MPI_HANG_GRACE"
                  for x in ("-x", v)] + ["-x", f"MPI_HANG_GRACE={a.grace:g}"]
     bind = ["--bind-to", "none"] if a.jobs > 1 else []    # else jobs share the same cores
-    cmd = (["mpirun", "-np", str(a.np)] + bind + env_flags + shlex.split(a.mpirun_args) +
+    return (["mpirun", "-np", str(a.np)] + bind + env_flags + shlex.split(a.mpirun_args) +
            [str(a.bin / "mbnbparmpi"), "--time_limit", str(a.time_limit)] +
            engine_opts(a) + shlex.split(a.opts) + [str(nl)])
-    rc, secs = run(cmd, log, a.time_limit + a.grace + KILL_MARGIN)
+
+
+def read_mpi(rc, secs, log, a):
+    """Result of an mbnbparmpi run from its log. Returns (result, note)."""
     line = last(r"RESULT (instance=.*)", log.read_text(errors="replace"))
     r = dict(f.split("=", 1) for f in line.split() if "=" in f) if line else {}
     note = ""
@@ -148,10 +157,14 @@ def run_mpi(nl, log, a):
     return r, note
 
 
-def run_mbnb(nl, log, a):
-    cmd = ([str(a.bin / "mbnb"), "--time_limit", str(a.time_limit)] +
-           engine_opts(a) + shlex.split(a.opts) + [str(nl)])
-    rc, secs = run(cmd, log, a.time_limit + a.grace + KILL_MARGIN)
+def mbnb_cmd(nl, a):
+    return ([str(a.bin / "mbnb"), "--time_limit", str(a.time_limit)] +
+            engine_opts(a) + shlex.split(a.opts) + [str(nl)])
+
+
+def read_mbnb(rc, secs, log, a, solver="mbnb", me="mbnb"):
+    """Result of an mbnb run from its log. Returns (result, note). mbnbpar prints the same
+    lines, with me = "BnbPar" as prefix."""
     text = log.read_text(errors="replace")
     sense = -1.0 if "objective sense: maximize" in text else 1.0
     status = last(r"status of (?:branch-and-bound|presolve)\s*[=:]\s*(.*\S)", text)
@@ -160,13 +173,13 @@ def run_mbnb(nl, log, a):
              wall=last(r"wall time used \(s\) = (\S+)", text, f"{secs:.2f}"), sense=sense)
     note = ""
     if rc is None:
-        return dict(r, status="HANG", wall=f"{secs:.2f}"), f"mbnb: {exit_note(rc)}"
+        return dict(r, status="HANG", wall=f"{secs:.2f}"), f"{solver}: {exit_note(rc)}"
     if status is None and rc == 0 and secs >= a.time_limit:
         r["status"] = "TIME_LIMIT"       # mbnb stops silently if the limit hits in presolve
     elif r["status"] == "ERROR" or rc != 0:
         r["status"] = "ERROR"
-        note = f"mbnb: {status or 'no status'}, {exit_note(rc)}"
-    obj = last(r"mbnb: best solution value = (\S+)", text)
+        note = f"{solver}: {status or 'no status'}, {exit_note(rc)}"
+    obj = last(rf"{me}: best solution value = (\S+)", text)
     if obj is not None:
         r["obj"] = obj
         r["bound"] = last(r"best bound estimate from remaining nodes = (\S+)", text, "nan")
@@ -311,8 +324,10 @@ def judge(m, s, ref, tol):
 
 def solve_one(nl, a):
     name = nl.stem
-    m, note_m = run_mpi(nl, a.out / f"{name}.mpi.log", a)
-    s, note_s = run_mbnb(nl, a.out / f"{name}.mbnb.log", a)
+    hard_limit = a.time_limit + a.grace + KILL_MARGIN
+    log_m, log_s = a.out / f"{name}.mpi.log", a.out / f"{name}.mbnb.log"
+    m, note_m = read_mpi(*run(mpi_cmd(nl, a), log_m, hard_limit), log_m, a)
+    s, note_s = read_mbnb(*run(mbnb_cmd(nl, a), log_s, hard_limit), log_s, a)
     ref = a.library.get(name) if nl.parent == a.nl_dir.resolve() else None
     if ref and s["status"] != "ERROR" and s["sense"] != ref["sense"]:
         # The .nl file states the problem with the other sign: no usable library value.
@@ -384,8 +399,8 @@ def main():
     p.add_argument("--mpirun-args", default="", help="extra mpirun arguments")
     p.add_argument("--jobs", type=int, default=1,
                    help="instances at a time (default 1; more makes the timings unreliable)")
-    p.add_argument("--tol", type=float, default=1e-5,
-                   help="relative objective tolerance (at least 1e-4 absolute, "
+    p.add_argument("--tol", type=float, default=1e-4,
+                   help="relative objective tolerance (default 1e-4; at least 1e-4 absolute, "
                         "since mbnb prints 4 decimals)")
     p.add_argument("--grace", type=float, default=120,
                    help="a run is hung this many seconds after the time limit; must be longer "
