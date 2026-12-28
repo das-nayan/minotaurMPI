@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <cmath>
+#include "MPIPseudocosts.h"
 
 namespace Minotaur {
 namespace MPI {
@@ -34,10 +35,12 @@ struct SubResult {
                   lb(0), ub(INFINITY) {}
 };
 
-// task: [id, tries, timeLeft, nB, (var,isUpper,value)*nB, incValue, hasInc, x...]
+// task: [id, tries, timeLeft, nB, (var,isUpper,value)*nB, nPC, (var,tu,td,su,sd)*nPC,
+//        incValue, hasInc, x...]
+// The pseudocosts are the master's from ramp-up; variables without any are left out.
 // timeLeft is in seconds, not a clock time: clocks on different nodes do not agree.
 inline std::vector<double> packTask(const Subproblem& s, const Incumbent& inc,
-                                    double timeLeft) {
+                                    double timeLeft, const Pseudocosts& pc) {
     std::vector<double> m;
     m.push_back(s.id);
     m.push_back(s.tries);
@@ -46,6 +49,13 @@ inline std::vector<double> packTask(const Subproblem& s, const Incumbent& inc,
     for (const auto& b : s.bounds) {
         m.push_back(b.var); m.push_back(b.isUpper); m.push_back(b.value);
     }
+    m.push_back((double)pc.known());
+    for (size_t i = 0; i < pc.tu.size(); ++i) {
+        if (!pc.tu[i] && !pc.td[i]) continue;
+        m.push_back((double)i);
+        m.push_back(pc.tu[i]); m.push_back(pc.td[i]);
+        m.push_back(pc.su[i]); m.push_back(pc.sd[i]);
+    }
     m.push_back(inc.value);
     m.push_back(inc.has() ? 1.0 : 0.0);
     if (inc.has()) m.insert(m.end(), inc.x.begin(), inc.x.end());
@@ -53,7 +63,7 @@ inline std::vector<double> packTask(const Subproblem& s, const Incumbent& inc,
 }
 
 inline void unpackTask(const std::vector<double>& m, Subproblem& s, Incumbent& inc,
-                       double& timeLeft) {
+                       double& timeLeft, Pseudocosts& pc) {
     size_t k = 0;
     s.id = (int)m[k++];
     s.tries = (int)m[k++];
@@ -64,6 +74,13 @@ inline void unpackTask(const std::vector<double>& m, Subproblem& s, Incumbent& i
         BoundChange b;
         b.var = (int)m[k++]; b.isUpper = (int)m[k++]; b.value = m[k++];
         s.bounds.push_back(b);
+    }
+    pc = Pseudocosts();
+    for (size_t nPC = (size_t)m[k++]; nPC > 0; --nPC) {
+        const size_t i = (size_t)m[k++];       // ascending
+        pc.grow(i + 1);
+        pc.tu[i] = (UInt)m[k++]; pc.td[i] = (UInt)m[k++];
+        pc.su[i] = m[k++];       pc.sd[i] = m[k++];
     }
     inc.value = m[k++];
     bool has = (m[k++] != 0.0);

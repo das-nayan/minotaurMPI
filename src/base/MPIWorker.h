@@ -5,6 +5,7 @@
 #include "MPISubproblem.h"
 #include "MPIIncSync.h"
 #include "MPIOutbox.h"
+#include "MPIPseudocosts.h"
 
 namespace Minotaur {
 namespace MPI {
@@ -29,10 +30,8 @@ private:
     void readSwitches_();
     bool pollDonateReq_();
     void sendDonation_(const std::vector<Subproblem>& v);
-    // E1: pseudocost history kept across this worker's tasks
-    // counts, and weighted sums (sum of avg*count), indexed by variable
-    UIntVector   peerTU_, peerTD_;
-    DoubleVector peerSU_, peerSD_;
+    Pseudocosts peer_;             // E1: learned in this worker's earlier tasks
+    Pseudocosts masterPC_;         // E3: learned in the master's ramp-up, from the last task
 };
 
 } // MPI

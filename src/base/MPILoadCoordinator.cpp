@@ -44,7 +44,7 @@ bool MPILoadCoordinator::takeTask_(Subproblem& s) {
 }
 
 void MPILoadCoordinator::sendTask_(int w, const Subproblem& s) {
-    outbox_.send(w, packTask(s, inc_, timeLeft_()), MPITag::SEND_NODE);
+    outbox_.send(w, packTask(s, inc_, timeLeft_(), pc_), MPITag::SEND_NODE);
     busy_[w] = 1;
     taskLb_[w] = s.lb;
     taskId_[w] = s.id;

@@ -57,7 +57,9 @@ mpirun -np 5 ./bin/mbnbparmpi --nlp_engine ipopt $NL/<inst>.nl        # ours: 1 
 | `MPI_DONATE_BATCH=k` | F8: nodes per donation (default 16); at least 2 per parked worker, at most half of the open nodes. `2 / 0 / 1` for the three gives the old behaviour. |
 | `MPI_HANG_GRACE=s` | F5: rank 0 aborts the run this many seconds after `--time_limit` if a worker doesn't answer (default 120). Must be longer than the slowest node. `bench_mpi.py` sets it from `--grace`. |
 | `MPI_TIMING=1` | Each worker prints a `timing:` line at the end (setup, NLP solves, strong branching, idle, communication; `MPITiming.h`). Off by default. |
-| `MPI_NO_PC_REUSE=1` | E1: pass empty peer pseudocosts. |
+| `MPI_RAMPUP=mostfrac` | E3, ablation only: the old ramp-up, which branches on the most fractional variable. |
+| `MPI_NO_MASTER_PC=1` | E3, ablation only: the master's pseudocosts are not sent with the tasks. |
+| `MPI_NO_PC_REUSE=1` | E1: pass empty peer pseudocosts (also ignores the master's). |
 | `MPI_PC_CAP=0` | E1: use imported counts uncapped. By default they are capped at `thresh_-1` (averages kept). Ignored with `MPI_NO_PC_REUSE`. |
 
 ## Files and classes (ours)
@@ -70,11 +72,13 @@ Locations: MPI files in `src/base/`, solver files (`BnbParMPI*`) in `src/solvers
 | `MPITag.h` | `enum class MPITag`: `REQ_WORK=100`, `RETURN_RESULT=101`, `DONATE=102`, `TASK_FAILED=103`, `SEND_NODE=200`, `NO_WORK=201`, `REQ_DONATE=202`, `UPDATE_INCUMBENT=300`, `TERMINATE=302` (+ `toInt`). |
 | `MPISubproblem.h` | `BoundChange{var,isUpper,value}`, `Subproblem{id,lb,bounds}`, `Incumbent{value,x}`, `SubResult`, and `pack`/`unpack` to `double` arrays (tasks, results, donation lists). |
 | `MPILoadCoordinator` | Master event loop on `MPI_Probe(ANY_SOURCE)`. Owns the pool (best-bound), `busy_`, the parked workers, the incumbent, and the outbox. **All sends go through `MPIOutbox` (MPI_Isend)**; this fixed a real deadlock. |
-| `MPIWorker` | `run()` loop, `solveSubproblem_()`, `pollDonateReq_()`, `sendDonation_()`, `sync_` (`IncSync`), `donateHint_`, and the E1 members `peerTU_, peerTD_` (`UIntVector`, counts) and `peerSU_, peerSD_` (`DoubleVector`, weighted sums). |
+| `MPIWorker` | `run()` loop, `solveSubproblem_()`, `pollDonateReq_()`, `sendDonation_()`, `sync_` (`IncSync`), `donateHint_`, `peer_` (E1, own pseudocosts of earlier tasks) and `masterPC_` (E3, the master's). |
 | `MPIOutbox.h` | Non-blocking sends for the master and the workers (F6): keeps each buffer until its send is done (`send`, `progress`, `waitAll`; `abandon` before `MPI_Abort`). |
 | `MPIIncSync.h` | `IncSync` (`absorb`, `beginTask`, `drain`, `inject`, `publish`), plus `SyncPCBProcessor` / `SyncBndProcessor`, which override `process()` to drain and publish incumbents at every node. |
 | `IncumbentHeur` (in `MPIWorker.cpp`) | A `Heuristic` that adds the known incumbent to the pool before the root (via `addPreRootHeur`). |
 | `MPISubtreeSolver.h` | Our copy of the `BranchAndBound::solve()` + `processRoot_` loop, with a per-node hook, `canDonate()`, `donate(k, out)`, `toSub_()` (bound path), and safe teardown. |
+| `MPISubtreeSetup.h` | Engine, handlers, node processor, brancher and relaxer for one tree search, like `Bnb::getBab_()`. Used by the worker for each task and by the master's ramp-up. |
+| `MPIPseudocosts.h` | `Pseudocosts`: counts and weighted sums per variable (`add`, `cap`, `learnedBy(brancher)`). |
 | `MPIReliabilityBrancher.h` | E1: subclass of `ParReliabilityBrancher`. Overrides the 6-arg `findBranches` and forwards to the 11-arg one with zero-padded peer arrays and a monotonic `nodes_` counter. |
 | `MPINlPresHandler.h` | Subclass of `NlPresHandler` used in the workers. Overrides `simplePresolve` to subtract the objective constant from the incumbent value (see "Core bugs"). |
 | `MPINodeSerializer` (+ `mpi_roundtrip_test`) | Full `Node` to bytes and back. Round-trip and Valgrind clean. **Unused** in the current flow; kept for pseudocost transfer later. |
@@ -82,7 +86,11 @@ Locations: MPI files in `src/base/`, solver files (`BnbParMPI*`) in `src/solvers
 
 ## Control flow
 1. **All ranks:** read the `.nl` file, set the Jacobian and Hessian, run an identical presolve. Every rank then has the same problem, so variable indices agree and only (index, bound, value) data is ever sent.
-2. **Master ramp-up (`runMaster_`):** best-first over raw engine NLP solves. The root is always solved here, even when the target is one task (see F3). Branch on the most fractional integer variable, prune, record incumbents, and stop at the tasks-per-worker target. No real brancher is used, so the master has no pseudocosts.
+2. **Master ramp-up (`runMaster_`, `rampUp_`; new in E3):** solve the root relaxation separately first (infeasible, unbounded, integral, or only one task wanted: no tree needed). Then run the workers' own tree loop and reliability brancher from the root, best-first, until the tasks-per-worker target is open (`MPISubtreeSolver::setRampUp`). So the root is solved twice, and both solves count as nodes.
+   - The open nodes become tasks, smallest bound first and in creation order on ties. **The order on ties matters:** siblings have equal bounds, the brancher creates the preferred child first, and Minotaur's heap returns the newest first. With the wrong order, slay05m took 294 nodes instead of 62.
+   - If a node fails in ramp-up, ramp-up stops and the open nodes, the failed one included, go to the workers.
+   - The master's pseudocosts go out with every task. A worker adds them to a copy of its own history, then applies the cap; they are never stored in its history, so they are not counted twice.
+   - Tasks carry only branching bounds. Fixings that presolve and strong branching found at the ancestors are not sent (`bounds not sent=` in the log); same as for donations.
 3. **Coordinator loop:**
    - `REQ_WORK`: send the best-bound task with the incumbent. If the pool is empty, park the worker and send `REQ_DONATE` (hint = number parked) to one busy worker.
    - `RETURN_RESULT`: record it, and adopt the solution if better.

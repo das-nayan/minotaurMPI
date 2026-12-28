@@ -1,22 +1,12 @@
 #include "MPIWorker.h"
 #include "MPITag.h"
+#include "MPISubtreeSetup.h"
 #include "MPISubtreeSolver.h"
 #include "mpi.h"
 
-#include "BndProcessor.h"
 #include "BranchAndBound.h"
-#include "EngineFactory.h"
-#include "IntVarHandler.h"
-#include "LinearHandler.h"
-#include "MPINlPresHandler.h"
-#include "NodeIncRelaxer.h"
 #include "Option.h"
-#include "PCBProcessor.h"
-#include "RCHandler.h"
 #include "Relaxation.h"
-#include "MPIReliabilityBrancher.h"
-#include "SOS1Handler.h"
-#include "SOS2Handler.h"
 #include "Variable.h"
 #include "Heuristic.h"
 #include "SolutionPool.h"
@@ -115,7 +105,7 @@ namespace Minotaur {
 
                 Subproblem sub; Incumbent inc;
                 double timeLeft = INFINITY;
-                unpackTask(buf, sub, inc, timeLeft);
+                unpackTask(buf, sub, inc, timeLeft, masterPC_);
                 deadline_ = env->getWTime() + timeLeft;
                 sync_.beginTask(inc, p->getNumVars());
                 std::cout << "[Worker " << rank_ << "] task " << sub.id << " ("
@@ -165,41 +155,6 @@ namespace Minotaur {
             }
         }
 
-        // last integer on the first line containing `key`; -1 if not found
-        static int statCount(const std::string& text, const std::string& key) {
-            std::istringstream in(text);
-            std::string line;
-            while (std::getline(in, line)) {
-                if (line.find(key) == std::string::npos) continue;
-                size_t e = line.find_last_of("0123456789");
-                if (e == std::string::npos) continue;
-                size_t b = line.find_last_not_of("0123456789", e);
-                return atoi(line.substr(b == std::string::npos ? 0 : b + 1).c_str());
-            }
-            return -1;
-        }
-
-        // number after the last '=' on the first line containing `key`; -1 if not found
-        static double statValue(const std::string& text, const std::string& key) {
-            std::istringstream in(text);
-            std::string line;
-            while (std::getline(in, line)) {
-                if (line.find(key) == std::string::npos) continue;
-                size_t e = line.rfind('=');
-                if (e != std::string::npos) return atof(line.c_str() + e + 1);
-            }
-            return -1.0;
-        }
-
-        // Limit imported counts to `cap`, scaling the sums so the averages stay the same.
-        static void capCounts(UIntVector& cnt, DoubleVector& sum, UInt cap) {
-            for (size_t i = 0; i < cnt.size(); ++i) {
-                if (cnt[i] <= cap) continue;
-                sum[i] *= (double)cap / cnt[i];
-                cnt[i] = cap;
-            }
-        }
-
         // Builds and runs a BranchAndBound exactly like Bnb::getBab_() + Bnb::solve()
         SubResult MPIWorker::solveSubproblem_(ProblemPtr p, EnvPtr env,
                                       const Subproblem& sub, const Incumbent& inc) {
@@ -228,103 +183,16 @@ namespace Minotaur {
             }
             p->calculateSize();
 
-            // 2. engine
-            EngineFactory efac(env);
-            EnginePtr engine = 0;
-            if (p->isLinear()) engine = efac.getLPEngine();
-            if (!engine)       engine = efac.getNLPEngine();
-            if (!engine) throw TaskFailure("no engine available");
-
-            // 3. handlers (as in Bnb::getBab_)
-            HandlerVector handlers;
-            SOS1HandlerPtr s1 = (SOS1HandlerPtr) new SOS1Handler(env, p);
-            if (s1->isNeeded()) { s1->setModFlags(false, true); handlers.push_back(s1); }
-            else delete s1;
-
-            if (options->findBool("rc_fix")->getValue()) {
-                RCHandlerPtr rc = (RCHandlerPtr) new RCHandler(env);
-                rc->setModFlags(false, true);
-                handlers.push_back(rc);
-            }
-
-            SOS2HandlerPtr s2 = (SOS2HandlerPtr) new SOS2Handler(env, p);
-            if (s2->isNeeded()) { s2->setModFlags(false, true); handlers.push_back(s2); }
-            else delete s2;
-
-            IntVarHandlerPtr vh = (IntVarHandlerPtr) new IntVarHandler(env, p);
-            handlers.push_back(vh);
-
-            LinearHandlerPtr lh = (LinearHandlerPtr) new LinearHandler(env, p);
-            if (options->findBool("presolve")->getValue()) {
-                lh->setModFlags(false, true);
-                handlers.push_back(lh);
-            } else {
-                delete lh;
-            }
-
-            if (!p->isLinear() && options->findBool("presolve")->getValue() &&
-                options->findBool("use_native_cgraph")->getValue() &&
-                options->findBool("nl_presolve")->getValue()) {
-                NlPresHandlerPtr nlh = (NlPresHandlerPtr) new MPINlPresHandler(env, p);
-                nlh->setModFlags(false, true);
-                handlers.push_back(nlh);
-                }
-
-            // 4. node processor + brancher
-            NodeProcessorPtr nproc = 0;
-            if (handlers.size() > 1)
-                nproc = (NodeProcessorPtr) new SyncPCBProcessor(env, engine, handlers, p, &sync_);
-            else
-                nproc = (NodeProcessorPtr) new SyncBndProcessor(env, engine, handlers, &sync_);
-
-            UInt thresh = (p->getSize()->ints + p->getSize()->bins) / 10;
-            thresh = std::min(std::max(thresh, (UInt)2), (UInt)4);
-
-            // E1: pseudocosts from this worker's earlier tasks. These copies must
-            // outlive the solve, because the brancher keeps pointers to them.
-            UIntVector impTU, impTD;
-            DoubleVector impSU, impSD;
-            if (!getenv("MPI_NO_PC_REUSE")) {
-                impTU = peerTU_; impTD = peerTD_;
-                impSU = peerSU_; impSD = peerSD_;
-                const char* capEnv = getenv("MPI_PC_CAP");   // on by default, 0 = uncapped
-                if (!capEnv || std::string(capEnv) != "0") {
-                    // below the threshold: a variable still needs one local
-                    // observation per direction before it counts as reliable
-                    capCounts(impTU, impSU, thresh - 1);
-                    capCounts(impTD, impSD, thresh - 1);
-                }
-            }
-            UInt impReliable = 0;     // variables that start the task as reliable
-            for (size_t i = 0; i < impTU.size(); ++i)
-                if (impTU[i] >= thresh && impTD[i] >= thresh) ++impReliable;
-
-            MPIReliabilityBrancher* br = new MPIReliabilityBrancher(env, handlers,
-                &impTU, &impTD, &impSU, &impSD, &timing);
-            br->setEngine(engine);
-            br->setThresh(thresh);
-            // ParReliabilityBrancher stores nodesProc + 1 as the last strong-branching
-            // node, so 49 here gives the same cooldown as 50 in ReliabilityBrancher.
-            br->setMinNodeDist(49);
-            UInt depth = (UInt)p->getSize()->ints + p->getSize()->bins / 20 + 2;
-            br->setMaxDepth(std::min(depth, (UInt)10));
-            if (engine->getName() == "filter-sqp") br->setIterLim(5);
-            nproc->setBrancher(br);
-
-            // 5. node relaxer + relaxation
-            NodeIncRelaxerPtr nr = (NodeIncRelaxerPtr) new NodeIncRelaxer(env, handlers);
-            nr->setModFlag(false);
-            RelaxationPtr rel = (RelaxationPtr) new Relaxation(p, env);
-            rel->calculateSize();
-            if (options->findBool("use_native_cgraph")->getValue() ||
-                rel->isQP() || rel->isQuadratic()) {
-                rel->setNativeDer();
-            } else {
-                rel->setJacobian(p->getJacobian());
-                rel->setHessian(p->getHessian());
-            }
-            nr->setRelaxation(rel);
-            nr->setEngine(engine);
+            // 2.-5. engine, handlers, node processor, brancher, relaxation.
+            // The brancher starts with this worker's own history (E1) plus what the master
+            // learned in ramp-up (E3). The master's part comes with every task, so it must
+            // not be added to `peer_` itself.
+            Pseudocosts start;
+            if (!getenv("MPI_NO_PC_REUSE")) { start = peer_; start.add(masterPC_); }
+            SubtreeSetup& s = *new SubtreeSetup(env, p, &sync_, start);   // leaked if the task fails
+            EnginePtr engine = s.engine;
+            NodeProcessorPtr nproc = s.nproc;
+            NodeIncRelaxerPtr nr = s.nr;
 
             if (timing.on) timing.setup += Timing::now() - setupStart;
 
@@ -420,13 +288,8 @@ namespace Minotaur {
             nproc->writeStats(stats);                       // node-processor counters
             r.engineProblems = statCount(stats.str(), "problem");   // -1 = not parsed
 
-            std::ostringstream brStats;
-            br->writeStats(brStats);
-            std::cout << "[Worker " << rank_ << "] task " << sub.id << " brancher: calls="
-                    << (long)statValue(brStats.str(), "times called")
-                    << " strBrCalls=" << (long)statValue(brStats.str(), "times relaxation solved")
-                    << " strTime=" << statValue(brStats.str(), "time in solving relaxations")
-                    << " importedReliable=" << impReliable << "\n";
+            std::cout << "[Worker " << rank_ << "] task " << sub.id << " " << s.brancherStats()
+                    << " importedReliable=" << s.impReliable << "\n";
 
             if (timing.on) {                                // engine statistics, as printed by Ipopt
                 std::ostringstream es;
@@ -448,23 +311,11 @@ namespace Minotaur {
                 r.inc.value = r.ub;
             }
 
-            UIntVector tu = br->getTimesUp(), td = br->getTimesDown();
-            DoubleVector pu = br->getPCUp(), pd = br->getPCDown();
-            if (!tu.empty()) {
-                if (peerTU_.size() < tu.size()) { peerTU_.resize(tu.size(),0); peerTD_.resize(tu.size(),0);
-                                                    peerSU_.resize(tu.size(),0.); peerSD_.resize(tu.size(),0.); }
-                for (size_t i = 0; i < tu.size(); ++i) {
-                    peerSU_[i] += pu[i]*tu[i]; peerTU_[i] += tu[i];
-                    peerSD_[i] += pd[i]*td[i]; peerTD_[i] += td[i];
-                }
-            }
+            peer_.add(Pseudocosts::learnedBy(*s.br));
 
             // 7. cleanup in the same order as Bnb::solve()
-            for (HandlerVector::iterator it = handlers.begin(); it != handlers.end(); ++it)
-                delete (*it);
-            delete engine;
-            delete nr;
-            delete nproc;
+            s.destroy();
+            delete &s;
             if (bab) delete bab;
             if (drv) delete drv;
             return r;            // `restore` resets the bounds for the next task

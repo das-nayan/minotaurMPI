@@ -233,6 +233,8 @@ set (MINOTAUR_HEADERS
      base/MPIWorker.h
      base/MPILoadCoordinator.h
      base/MPIWorkerResult.h
+     base/MPIPseudocosts.h
+     base/MPISubtreeSetup.h
      base/MPISubtreeSolver.h
      base/MsProcessor.h
      base/MultilinearTermsHandler.h

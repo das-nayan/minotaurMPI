@@ -14,6 +14,8 @@ public:
     explicit MPILoadCoordinator(int numWorkers);
     void addSubproblem(const Subproblem& s) { pool_.push_back(s); }
     void setIncumbent(const Incumbent& i) { inc_ = i; }
+    /// Sent along with every task (E3): what the master learned in ramp-up.
+    void setPseudocosts(const Pseudocosts& pc) { pc_ = pc; }
     /// No task is handed out after this time (on the MPI_Wtime clock).
     void setDeadline(double t) { deadline_ = t; }
     /// Give up waiting for workers at this time (on the MPI_Wtime clock).
@@ -47,6 +49,7 @@ private:
     std::vector<Subproblem> failed_;     // failed twice: given up
     int retries_ = 0;
     Incumbent inc_;
+    Pseudocosts pc_;
     int pruned_, relayed_, nextId_, rr_;
     int reqSent_, emptyReplies_, donations_, nodesDonated_;
     bool donateOn_;

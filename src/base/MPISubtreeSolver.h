@@ -15,6 +15,7 @@
 #include "TreeManager.h"
 #include "Timer.h"
 #include <functional>
+#include <string>
 #include "MPISubproblem.h"
 #include "VarBoundMod.h"
 #include "Modification.h"
@@ -60,10 +61,26 @@ public:
     UInt openNodes() const { return tm_ ? tm_->getActiveNodes() : 0; }
     bool canDonate() const { return tm_ && !dived_ && tm_->getActiveNodes() >= 2; }
 
+    /// Ramp-up (E3): search best-first and stop as soon as `target` nodes are open or
+    /// `maxNodes` nodes were processed. Whatever is left open when solve() ends, for any
+    /// reason, is then in openTasks(), smallest bound first. Siblings have equal bounds; the
+    /// one that the brancher prefers comes first.
+    void setRampUp(UInt target, UInt maxNodes) { rampTarget_ = target; rampMax_ = maxNodes; }
+    const std::vector<Subproblem>& openTasks() const { return openTasks_; }
+    /// False if some open node could not be written as bound changes.
+    bool openTasksComplete() const { return openComplete_; }
+    /// Why ramp-up ended early, empty if it did not. The node where it happened is one of
+    /// the open ones, and the solver objects are in an unknown state.
+    const std::string& failure() const { return failure_; }
+    /// Bound changes of the open nodes' ancestors that were found by presolve and strong
+    /// branching. toSub_() leaves them out, so the receiver has to find them again.
+    size_t boundsNotSent() const { return notSent_; }
+
     void solve() {
         bool should_dive = false, dived_prev = false, should_prune = false;
         NodePtr cur = 0, nxt = 0;
         tm_   = new TreeManager(env_);
+        if (rampTarget_) tm_->setSearchType(BestFirst);
         pool_ = (SolutionPoolPtr) new SolutionPool(env_, p_, 1);
         p_->calculateSize();
 
@@ -80,7 +97,7 @@ public:
         tm_->insertRoot(cur);
         rel = nr_->getRelaxation();
         tm_->setUb(pool_->getBestSolutionValue());
-        np_->processRootNode(cur, rel, pool_);
+        if (!process_(cur, rel, true)) { release_(cur, false); return; }
         ++nodesProc_;
         if (np_->foundNewSolution()) tm_->setUb(pool_->getBestSolutionValue());
         should_prune = nodePrunable_(cur);
@@ -104,11 +121,11 @@ public:
         tm_->updateLb();
 
         // ---- main loop, as BranchAndBound::solve() ----
-        bool stop = done_(cur);
+        bool stop = done_(cur) || rampFull_();
         while (!stop) {
             should_dive = false;
             rel = nr_->createNodeRelaxation(cur, dived_prev, should_prune);
-            np_->process(cur, rel, pool_);
+            if (!process_(cur, rel, false)) break;       // only in ramp-up, never diving
             ++nodesProc_;
             if (np_->foundNewSolution()) tm_->setUb(pool_->getBestSolutionValue());
 
@@ -146,7 +163,7 @@ public:
                 tm_->getSearchType() != DepthFirst)
                 tm_->setSearchType(DepthFirst);
 
-            stop = done_(cur);
+            stop = done_(cur) || rampFull_();
         }
 
         // record results BEFORE the tree goes away
@@ -162,6 +179,7 @@ public:
             NodePtr n = tm_->getCandidate();     // top of store; may prune others
             if (!n) break;
             Subproblem s;
+            s.id = -1;
             if (!toSub_(n, s)) break;            // unsupported mod: leave n in place
             std::cout << "  donated node lb=" << s.lb << " path bounds="
                 << (s.bounds.size() - base_.size()) << "\n";
@@ -185,6 +203,46 @@ private:
     std::function<void(MPISubtreeSolver&)> hook_;
     std::vector<BoundChange> base_;
     bool dived_ = false, dirty_ = false;
+    UInt rampTarget_ = 0, rampMax_ = 0;       // 0 = a normal search
+    std::vector<Subproblem> openTasks_;
+    bool openComplete_ = true;
+    std::string failure_;
+    size_t notSent_ = 0;
+
+    bool rampFull_() {
+        if (!rampTarget_ || (tm_->getActiveNodes() < rampTarget_ && nodesProc_ < rampMax_))
+            return false;
+        status_ = Started;
+        return true;
+    }
+
+    // Process a node. In ramp-up, a failure ends the search with the node still open, so
+    // that a worker gets it. False: that happened.
+    bool process_(NodePtr n, RelaxationPtr rel, bool root) {
+        const double lb = n->getLb();
+        try {
+            if (root) np_->processRootNode(n, rel, pool_);
+            else      np_->process(n, rel, pool_);
+            return true;
+        } catch (const std::exception& e) {
+            if (!rampTarget_) throw;
+            failure_ = e.what();
+        }
+        n->setLb(lb);                         // a failed solve proves nothing
+        ++nodesProc_;
+        status_ = SolveError;
+        ub_ = tm_->getUb();
+        created_ = tm_->getSize();
+        return false;
+    }
+
+    void keepOpen_(NodePtr n) {
+        Subproblem s;
+        s.id = (int)n->getId();               // only for sorting in release_
+        if (toSub_(n, s)) openTasks_.push_back(s); else openComplete_ = false;
+        for (NodePtr x = n->getParent(); x; x = x->getParent())
+            notSent_ += x->modsrEnd() - x->modsrBegin();
+    }
 
     bool nodePrunable_(NodePtr n) {           // BranchAndBound::shouldPrune_
         switch (n->getStatus()) {
@@ -231,9 +289,15 @@ private:
             if (!n) break;
             lb_ = std::min(lb_, n->getLb());
             ++openLeft_;
+            if (rampTarget_) keepOpen_(n);
             tm_->removeActiveNode(n);
             tm_->pruneNode(n);
         }
+        // Among equal bounds the node store returns the newest node first, but the brancher
+        // creates the preferred child first.
+        std::sort(openTasks_.begin(), openTasks_.end(), [](const Subproblem& a, const Subproblem& b) {
+            return a.lb < b.lb || (a.lb == b.lb && a.id < b.id);
+        });
         delete tm_; tm_ = 0;
     }
 
@@ -282,7 +346,6 @@ private:
             for (auto it = x->modsBegin(); it != x->modsEnd(); ++it)   // node's own (e.g. presolve)
                 if (!addMod_(*it, s.bounds)) return false;
         }
-        s.id = -1;
         s.lb = n->getLb();
         return true;
     }

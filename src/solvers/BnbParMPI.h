@@ -24,6 +24,8 @@
 // MPI specific dependencies
 #include <mpi.h>
 #include "MPILoadCoordinator.h"
+#include "MPIPseudocosts.h"
+#include "MPISubproblem.h"
 #include "MPIWorker.h"
 
 namespace Minotaur {
@@ -72,7 +74,8 @@ namespace Minotaur {
 
       /**
        * Print the one-line, machine-readable summary of the run:
-       *   RESULT instance= np= status= obj= bound= gap= nodes= tasks= wall=
+       *   RESULT instance= np= status= obj= bound= gap= nodes= tasks= ramp_nodes=
+       *          ramp_time= wall=
        * Call on rank 0 only. `status` is passed in because some runs end before
        * solve() (unreadable file, time limit while reading).
        */
@@ -101,6 +104,8 @@ namespace Minotaur {
       // Totals for the RESULT line (rank 0)
       long nodes_;   // nodes processed by the workers + ramp-up relaxations
       long tasks_;   // tasks solved by the workers
+      long rampNodes_ = 0;      // the ramp-up part of nodes_
+      double rampTime_ = 0;     // wall time until the first task could be sent
 
       /// Gap in percent, same formula as TreeManager::getPerGap()
       double perGap_() const;
@@ -108,6 +113,12 @@ namespace Minotaur {
       /// Master-specific execution loop
       void runMaster_(ProblemPtr p);
       
+      /// E3: split the root with the real brancher until `target` nodes are open.
+      /// Appends them to `open`, updates `inc`, and returns what the brancher learned.
+      /// Needs a bounded root relaxation with value `rootLb`.
+      MPI::Pseudocosts rampUp_(ProblemPtr p, size_t target, int maxNodes, double rootLb,
+                               std::vector<MPI::Subproblem>& open, MPI::Incumbent& inc);
+
       /// Worker-specific execution loop
       // void runWorker_(ProblemPtr p, HandlerVector &handlers);
 

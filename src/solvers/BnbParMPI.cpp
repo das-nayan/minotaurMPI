@@ -62,6 +62,8 @@
 #include "MPIWorker.h"
 #include "MPILoadCoordinator.h"
 #include "MPISubproblem.h"
+#include "MPISubtreeSetup.h"
+#include "MPISubtreeSolver.h"
 
 // Branchers
 #include "ReliabilityBrancher.h"
@@ -561,7 +563,53 @@ static std::string classify(const Minotaur::MPI::SubResult& r, bool hadIncumbent
     return "INFEASIBLE (no engine problems)";
 }
 
+Pseudocosts BnbParMPI::rampUp_(ProblemPtr p, size_t target, int maxNodes, double rootLb,
+                               std::vector<Subproblem>& open, Incumbent& inc) {
+    // The same objects and tree loop as in a worker. Incumbent messages are switched off:
+    // the workers get the incumbent with their tasks.
+    MPIOutbox outbox;
+    IncSync sync(0, &outbox);
+    sync.enabled = false;
+    sync.beginTask(Incumbent(), p->getNumVars());
+    // Leaked if ramp-up fails, like in MPIWorker::solveSubproblem_.
+    SubtreeSetup& s = *new SubtreeSetup(env_, p, &sync, Pseudocosts());
+    MPISubtreeSolver drv(env_, p, s.nproc, s.nr);
+    drv.setRampUp((UInt)target, (UInt)maxNodes);
+    drv.setDeadline(env_->getOptions()->findDouble("time_limit")->getValue());
+    drv.solve();
+
+    rampNodes_ += drv.numProcNodes();
+    if (drv.getUb() < INFINITY && drv.getSolution()) {
+        const double* px = drv.getSolution()->getPrimal();
+        inc.value = drv.getUb();
+        inc.x.assign(px, px + p->getNumVars());
+    }
+    if (drv.openTasksComplete()) {
+        open = drv.openTasks();
+        for (auto& o : open) o.lb = std::max(o.lb, rootLb);
+    } else {                                     // not seen so far
+        std::cerr << "[Master] WARNING: an open node has modifications that can't be sent; "
+                  << "the whole problem becomes one task\n";
+        open.assign(1, Subproblem());
+        open[0].lb = rootLb;
+    }
+    for (size_t i = 0; i < open.size(); ++i) open[i].id = (int)i + 1;
+
+    Pseudocosts pc = Pseudocosts::learnedBy(*s.br);
+    std::cout << "[Master] ramp-up " << s.brancherStats() << " variables with pseudocosts="
+              << pc.known() << " bounds not sent=" << drv.boundsNotSent() << "\n";
+    if (!drv.failure().empty()) {
+        std::cerr << "[Master] ramp-up stopped early: " + drv.failure() +
+                     ". The node goes to a worker.\n" << std::flush;
+        return pc;
+    }
+    s.destroy();
+    delete &s;
+    return pc;
+}
+
 void BnbParMPI::runMaster_(ProblemPtr p) {
+    const double rampStart = MPI_Wtime();
     std::cout << "[Master] partitioning\n";
     EngineFactory efac(env_);
     p->calculateSize();
@@ -594,6 +642,16 @@ void BnbParMPI::runMaster_(ProblemPtr p) {
     const char* tpw = getenv("MPI_TASKS_PER_WORKER");
     const size_t target = (size_t)numWorkers * (tpw ? atoi(tpw) : 2);
     const int maxRelax   = 50 * (int)target;
+
+    // Ablation switches (E3): MPI_RAMPUP=mostfrac brings back the old ramp-up below, which
+    // branches on the most fractional variable and learns no pseudocosts.
+    const char* ru = getenv("MPI_RAMPUP");
+    const bool mostFrac = ru && std::string(ru) == "mostfrac";
+    if (ru && !mostFrac)
+        std::cerr << me_ << "ignoring invalid MPI_RAMPUP='" << ru << "' (only: mostfrac)\n";
+    const char* noPC = getenv("MPI_NO_MASTER_PC");
+    const bool sendPC = !(noPC && std::string(noPC) != "0");
+    Pseudocosts masterPC;
 
     Incumbent inc;
     std::vector<Subproblem> open(1);          // root: no bounds
@@ -638,6 +696,11 @@ void BnbParMPI::runMaster_(ProblemPtr p) {
             break;
         }
 
+        if (!mostFrac) {                                         // E3, solves the root again
+            masterPC = rampUp_(p, target, maxRelax, obj, open, inc);
+            break;
+        }
+
         double v = x[bi];
         Subproblem lo = s, hi = s;
         lo.id = nextId++; lo.lb = obj; lo.bounds.push_back({bi, 1, std::floor(v)});
@@ -647,12 +710,16 @@ void BnbParMPI::runMaster_(ProblemPtr p) {
     delete engine;
     open.insert(open.end(), unsolved.begin(), unsolved.end());
 
+    nRelax += (int)rampNodes_;
+    rampNodes_ = nRelax;
+    rampTime_  = MPI_Wtime() - rampStart;
     std::cout << "[Master] " << open.size() << " subproblems after " << nRelax
               << " relaxations, incumbent=" << inc.value << "\n";
 
     MPI::MPILoadCoordinator coord(numWorkers);
     for (auto& s : open) coord.addSubproblem(s);
     coord.setIncumbent(inc);
+    if (sendPC) coord.setPseudocosts(masterPC);
     coord.setDeadline(deadline);
     coord.setHangTime(MPI_Wtime() + hangTimeLeft());
     coord.run();
@@ -792,7 +859,7 @@ void BnbParMPI::printResult(const std::string& fname, SolveStatus status) const 
       << " obj=" << objSense_ * ub + 0.0         // + 0.0 turns -0 into 0
       << " bound=" << objSense_ * lb + 0.0
       << " gap=" << gap
-      << " nodes=" << nodes_ << " tasks=" << tasks_
-      << std::fixed << std::setprecision(2) << " wall=" << env_->getWTime() << "\n";
+      << " nodes=" << nodes_ << " tasks=" << tasks_ << " ramp_nodes=" << rampNodes_
+      << std::fixed << std::setprecision(2) << " ramp_time=" << rampTime_ << " wall=" << env_->getWTime() << "\n";
     std::cout << o.str() << std::flush;
 }
