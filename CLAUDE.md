@@ -353,3 +353,12 @@ Release, Ipopt, P-cores, single runs. Tables: `report.md` (from `report.py`), `e
 - **E4:** explain `mbnbpar`'s 1.79× per-node advantage at 1 thread.
 - **F (robustness):** node limit across ranks. Done: task failures (F7), donation switches (F8), non-blocking worker sends (F6), hang protection (F5), time limit with a deadline per task (F4), early-stop status, driver as default, debug switch removed, early-finish paths (F3), library check in the benchmark script. st_test3 fix.
 - **G (evaluation):** 5–10 convex instances with repetitions, Release build, same engine in every solver (see "Engines"), against `mbnb`, `mbnbpar` (not in `bench_mpi.py` yet; time it from outside) and ParaSCIP (built separately with UG for study).
+
+## Cluster (IEOR lab: atreyee + teesta)
+- Never run solvers, tests or large builds on the atreyee login shell; use sbatch/srun.
+- Timed runs: teesta only, `--exclusive --mem=0 --cpu-bind=cores`. mbnb and mbnbparmpi for one instance always on the same node.
+- Single-node runs only for now (1 GbE, firewalld). teesta: 64 cores, 2 sockets x 32.
+- Claude Code runs as mez247593 without sudo. For anything needing root (system packages, /opt/shared installs, modulefiles, firewall, Slurm config), write the exact commands for Nayan to run; don't build $HOME workarounds.
+- Toolchain: system gcc/gfortran/cmake/openmpi (module load openmpi); Ipopt (MUMPS, ASL) in /opt/shared/software/ipopt; Minotaur Release in ~/…/buildCluster. No Gurobi.
+- /scratch is node-local; keep binaries, results and logs in $HOME.
+- Order: verify config -> build -> full test suite on teesta -> pilot + scaling curve -> full benchmark.
