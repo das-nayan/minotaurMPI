@@ -1,0 +1,247 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+No of variables: 1998, integer variables: 462, binary variables: 0, constraints: 3080
+mbnb: objective sense: minimize
+mbnb: time after constraint classification = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+mbnb: time after presolve = 0.67
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     1         1             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+     9         9      -6.5101e-01          inf         inf              1             2      0
+    16        16      -6.5101e-01          inf         inf              2             3      0
+    24        24      -6.5101e-01          inf         inf              3             4      0
+    32        32      -6.5101e-01          inf         inf              4             5      0
+    40        40      -6.5101e-01          inf         inf              5             6      0
+    48        48      -6.5101e-01          inf         inf              6             7      0
+    56        56      -6.5101e-01          inf         inf              7             8      0
+    64        64      -6.5101e-01          inf         inf              8             9      0
+    72        72      -6.5101e-01          inf         inf              9            10      0
+    80        80      -6.5101e-01          inf         inf             10            11      0
+    89        89      -6.5101e-01          inf         inf             11            12      0
+    94        94      -6.5101e-01          inf         inf             36            37      0
+   103       103      -6.5032e-01  -3.2794e-01    9.83e+01             48            47      1
+   111       111      -6.5032e-01  -3.2794e-01    9.83e+01             49            48      1
+   120       120      -6.5032e-01  -3.2794e-01    9.83e+01             50            49      1
+   127       128      -6.5032e-01  -3.2794e-01    9.83e+01             51            50      1
+   136       136      -6.5032e-01  -3.2794e-01    9.83e+01             53            52      1
+   144       144      -6.5032e-01  -3.2794e-01    9.83e+01             54            53      1
+   153       153      -6.5032e-01  -3.2794e-01    9.83e+01             56            55      1
+   161       161      -6.5032e-01  -3.2794e-01    9.83e+01             57            56      1
+   170       170      -6.5032e-01  -4.5949e-01    4.15e+01             66            63      2
+   178       178      -6.5032e-01  -4.5949e-01    4.15e+01             67            64      2
+   187       187      -6.5032e-01  -4.5949e-01    4.15e+01             68            65      2
+   195       195      -6.5032e-01  -4.5949e-01    4.15e+01             69            66      2
+   203       203      -6.5032e-01  -4.5949e-01    4.15e+01             70            67      2
+   212       212      -6.5032e-01  -4.5949e-01    4.15e+01             71            68      2
+   220       220      -6.5032e-01  -4.5949e-01    4.15e+01             72            69      2
+   228       228      -6.5032e-01  -4.5949e-01    4.15e+01             73            70      2
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   239       240      -6.5009e-01  -4.5949e-01    4.15e+01             82            77      2
+   245       245      -6.5009e-01  -4.5949e-01    4.15e+01             84            79      2
+   253       253      -6.5009e-01  -4.5949e-01    4.15e+01             85            80      2
+   261       261      -6.4563e-01  -4.5949e-01    4.05e+01             99            92      2
+   269       270      -6.4563e-01  -4.5949e-01    4.05e+01            102            95      2
+   277       277      -6.4563e-01  -4.5949e-01    4.05e+01            103            96      2
+   284       284      -6.4563e-01  -4.5949e-01    4.05e+01            104            97      2
+   295       295      -6.4135e-01  -4.5949e-01    3.96e+01            117           108      2
+   303       304      -6.4135e-01  -4.5949e-01    3.96e+01            118           109      2
+   312       312      -6.4135e-01  -4.5949e-01    3.96e+01            119           110      2
+   317       318      -6.4135e-01  -4.5949e-01    3.96e+01            120           111      2
+   325       326      -6.4135e-01  -4.5949e-01    3.96e+01            121           112      2
+   333       333      -6.4135e-01  -4.5949e-01    3.96e+01            122           113      2
+   342       342      -6.3762e-01  -4.5949e-01    3.88e+01            129           118      2
+   350       350      -6.3762e-01  -4.5949e-01    3.88e+01            130           119      2
+   359       359      -6.3762e-01  -4.5949e-01    3.88e+01            131           120      2
+   370       370      -6.2971e-01  -4.9441e-01    2.74e+01            141           128      3
+   375       375      -6.2971e-01  -4.9441e-01    2.74e+01            142           129      3
+   380       380      -6.2971e-01  -4.9441e-01    2.74e+01            149           136      3
+   387       387      -6.2933e-01  -4.9441e-01    2.73e+01            153           138      3
+   398       398      -6.2899e-01  -4.9441e-01    2.72e+01            164           147      3
+   406       407      -6.2899e-01  -4.9441e-01    2.72e+01            165           148      3
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   418       418      -6.2118e-01  -4.9441e-01    2.56e+01            181           162      3
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   423       423      -6.1864e-01  -4.9441e-01    2.51e+01            204           181      3
+   434       434      -6.1723e-01  -4.9441e-01    2.48e+01            218           193      3
+   442       442      -6.1723e-01  -4.9441e-01    2.48e+01            219           194      3
+   450       451      -6.1723e-01  -4.9441e-01    2.48e+01            220           195      3
+   458       459      -6.1723e-01  -4.9441e-01    2.48e+01            221           196      3
+   467       467      -6.1723e-01  -4.9441e-01    2.48e+01            222           197      3
+   481       481      -6.1723e-01  -4.9441e-01    2.48e+01            223           198      3
+   486       486      -6.1671e-01  -4.9441e-01    2.47e+01            245           216      3
+   491       491      -6.1614e-01  -4.9441e-01    2.46e+01            267           234      3
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   496       497      -6.1609e-01  -4.9441e-01    2.46e+01            288           249      3
+   506       506      -6.1320e-01  -4.9441e-01    2.40e+01            297           256      3
+   514       514      -6.1320e-01  -4.9441e-01    2.40e+01            298           257      3
+   522       522      -6.1320e-01  -4.9441e-01    2.40e+01            299           258      3
+   529       530      -6.1320e-01  -4.9441e-01    2.40e+01            300           259      3
+   537       537      -6.1320e-01  -4.9441e-01    2.40e+01            301           260      3
+   545       545      -6.1320e-01  -4.9441e-01    2.40e+01            302           261      3
+   551       551      -6.1320e-01  -4.9441e-01    2.40e+01            303           262      3
+   556       556      -6.1284e-01  -4.9441e-01    2.40e+01            319           276      3
+   569       569      -6.1211e-01  -4.9441e-01    2.38e+01            343           296      3
+   577       577      -6.1211e-01  -4.9441e-01    2.38e+01            344           297      3
+   585       585      -6.1211e-01  -4.9441e-01    2.38e+01            345           298      3
+   594       594      -6.1211e-01  -4.9441e-01    2.38e+01            346           299      3
+   602       602      -6.1211e-01  -4.9441e-01    2.38e+01            347           300      3
+   607       608      -6.1211e-01  -4.9441e-01    2.38e+01            370           317      3
+   613       613      -6.1149e-01  -5.1002e-01    1.99e+01            393           336      4
+   618       618      -6.1104e-01  -5.1002e-01    1.98e+01            416           355      4
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   623       623      -6.1064e-01  -5.1002e-01    1.97e+01            441           378      4
+   628       628      -6.0923e-01  -5.1002e-01    1.95e+01            464           395      4
+   636       637      -6.0706e-01  -5.1002e-01    1.90e+01            479           408      4
+   641       642      -6.0706e-01  -5.1002e-01    1.90e+01            483           412      4
+   648       648      -6.0610e-01  -5.1002e-01    1.88e+01            496           421      4
+   659       660      -6.0610e-01  -5.1002e-01    1.88e+01            499           424      4
+   666       666      -6.0606e-01  -5.1002e-01    1.88e+01            502           425      4
+   671       671      -6.0606e-01  -5.1002e-01    1.88e+01            504           427      4
+   683       683      -6.0577e-01  -5.1002e-01    1.88e+01            514           435      4
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   694       694      -6.0577e-01  -5.1002e-01    1.88e+01            517           438      4
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   700       700      -6.0573e-01  -5.1173e-01    1.84e+01            534           453      5
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   707       707      -6.0567e-01  -5.1173e-01    1.84e+01            548           465      5
+   715       715      -6.0567e-01  -5.1173e-01    1.84e+01            549           466      5
+   720       720      -6.0567e-01  -5.1173e-01    1.84e+01            559           474      5
+   725       725      -6.0467e-01  -5.1173e-01    1.82e+01            566           481      5
+   730       731      -6.0416e-01  -5.1173e-01    1.81e+01            586           497      5
+   741       742      -6.0349e-01  -5.1173e-01    1.79e+01            601           510      5
+   749       749      -6.0318e-01  -5.1173e-01    1.79e+01            612           519      5
+   761       761      -6.0314e-01  -5.1173e-01    1.79e+01            626           531      5
+   766       766      -6.0314e-01  -5.1173e-01    1.79e+01            641           546      5
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   777       777      -6.0249e-01  -5.1173e-01    1.77e+01            658           561      5
+   782       782      -6.0193e-01  -5.5056e-01    9.33e+00            684           583      6
+   787       788      -6.0141e-01  -5.5320e-01    8.72e+00            707           596      7
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   792       793      -6.0054e-01  -5.5782e-01    7.66e+00            732           615      8
+   798       799      -5.9894e-01  -5.5782e-01    7.37e+00            753           628      8
+   803       804      -5.9800e-01  -5.5782e-01    7.20e+00            776           639      8
+   814       815      -5.9571e-01  -5.5782e-01    6.79e+00            792           647      8
+   820       820      -5.9468e-01  -5.5782e-01    6.61e+00            814           661      8
+   825       825      -5.9345e-01  -5.5782e-01    6.39e+00            838           677      8
+   830       830      -5.9085e-01  -5.5782e-01    5.92e+00            861           688      8
+   835       835      -5.9062e-01  -5.5782e-01    5.88e+00            884           699      8
+   840       840      -5.8972e-01  -5.5782e-01    5.72e+00            907           712      8
+   845       845      -5.8959e-01  -5.5782e-01    5.69e+00            917           718      8
+   850       850      -5.8880e-01  -5.5782e-01    5.55e+00            937           728      8
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   855       856      -5.8765e-01  -5.5782e-01    5.35e+00            960           733      8
+   860       861      -5.8662e-01  -5.5782e-01    5.16e+00            982           743      8
+   866       866      -5.8575e-01  -5.5782e-01    5.01e+00           1006           755      8
+   871       871      -5.8536e-01  -5.5782e-01    4.94e+00           1025           762      8
+   876       876      -5.8514e-01  -5.5782e-01    4.90e+00           1049           776      8
+   881       881      -5.8401e-01  -5.5782e-01    4.69e+00           1071           782      8
+   886       887      -5.8257e-01  -5.5782e-01    4.44e+00           1094           783      8
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   891       892      -5.8192e-01  -5.5782e-01    4.32e+00           1117           794      8
+   897       897      -5.8026e-01  -5.5782e-01    4.02e+00           1141           800      8
+   902       902      -5.7995e-01  -5.5782e-01    3.97e+00           1164           801      8
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   907       907      -5.7948e-01  -5.5782e-01    3.88e+00           1186           807      8
+   912       912      -5.7924e-01  -5.6001e-01    3.43e+00           1210           817      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   917       917      -5.7889e-01  -5.6001e-01    3.37e+00           1233           822      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   922       922      -5.7833e-01  -5.6001e-01    3.27e+00           1255           820      9
+   927       927      -5.7803e-01  -5.6001e-01    3.22e+00           1276           827      9
+   932       933      -5.7777e-01  -5.6001e-01    3.17e+00           1301           834      9
+   937       938      -5.7753e-01  -5.6001e-01    3.13e+00           1322           837      9
+   942       943      -5.7704e-01  -5.6001e-01    3.04e+00           1344           833      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   947       948      -5.7673e-01  -5.6001e-01    2.99e+00           1368           839      9
+   953       953      -5.7630e-01  -5.6001e-01    2.91e+00           1390           841      9
+   958       958      -5.7575e-01  -5.6001e-01    2.81e+00           1412           837      9
+   963       963      -5.7510e-01  -5.6001e-01    2.70e+00           1434           821      9
+   968       968      -5.7457e-01  -5.6001e-01    2.60e+00           1457           826      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   973       974      -5.7428e-01  -5.6001e-01    2.55e+00           1481           822      9
+   979       980      -5.7386e-01  -5.6001e-01    2.47e+00           1492           823      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+   984       985      -5.7285e-01  -5.6001e-01    2.29e+00           1514           815      9
+   989       990      -5.7233e-01  -5.6001e-01    2.20e+00           1536           811      9
+   996       996      -5.7232e-01  -5.6001e-01    2.20e+00           1540           813      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+  1001      1001      -5.7187e-01  -5.6001e-01    2.12e+00           1563           808      9
+  1006      1007      -5.7081e-01  -5.6001e-01    1.93e+00           1586           789      9
+  1011      1012      -5.7037e-01  -5.6001e-01    1.85e+00           1607           782      9
+  1017      1017      -5.6978e-01  -5.6001e-01    1.75e+00           1630           777      9
+  1022      1022      -5.6911e-01  -5.6001e-01    1.62e+00           1653           774      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+  1027      1027      -5.6880e-01  -5.6001e-01    1.57e+00           1675           780      9
+  1032      1032      -5.6862e-01  -5.6001e-01    1.54e+00           1697           786      9
+  1037      1037      -5.6807e-01  -5.6001e-01    1.44e+00           1719           782      9
+  1042      1042      -5.6777e-01  -5.6001e-01    1.39e+00           1740           775      9
+  1047      1048      -5.6739e-01  -5.6001e-01    1.32e+00           1763           762      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+  1052      1053      -5.6714e-01  -5.6001e-01    1.27e+00           1785           750      9
+  1057      1058      -5.6629e-01  -5.6001e-01    1.12e+00           1807           734      9
+  1063      1063      -5.6563e-01  -5.6001e-01    1.00e+00           1828           721      9
+  1068      1068      -5.6528e-01  -5.6001e-01    9.41e-01           1850           705      9
+  1073      1073      -5.6484e-01  -5.6001e-01    8.63e-01           1872           701      9
+  1078      1078      -5.6464e-01  -5.6001e-01    8.26e-01           1895           692      9
+  1083      1083      -5.6428e-01  -5.6001e-01    7.63e-01           1918           677      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+  1088      1088      -5.6401e-01  -5.6001e-01    7.15e-01           1939           670      9
+  1093      1094      -5.6371e-01  -5.6001e-01    6.61e-01           1961           656      9
+  1098      1099      -5.6355e-01  -5.6001e-01    6.33e-01           1983           646      9
+  1103      1104      -5.6316e-01  -5.6001e-01    5.63e-01           2006           627      9
+  1108      1109      -5.6279e-01  -5.6001e-01    4.97e-01           2028           615      9
+  1113      1114      -5.6245e-01  -5.6001e-01    4.36e-01           2050           605      9
+  1118      1119      -5.6208e-01  -5.6001e-01    3.70e-01           2073           596      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+  1124      1124      -5.6174e-01  -5.6001e-01    3.09e-01           2095           582      9
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+  1129      1129      -5.6146e-01  -5.6001e-01    2.60e-01           2118           561      9
+  1134      1135      -5.6121e-01  -5.6001e-01    2.15e-01           2142           549      9
+  1139      1140      -5.6093e-01  -5.6001e-01    1.65e-01           2163           534      9
+  1144      1145      -5.6063e-01  -5.6001e-01    1.11e-01           2185           516      9
+  1149      1150      -5.6045e-01  -5.6001e-01    7.89e-02           2207           496      9
+  1154      1155      -5.6017e-01  -5.6001e-01    2.83e-02           2228           475      9
+  1158      1158              inf  -5.6001e-01    0.00e+00           2707             0      9
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 2243
+BranchAndBound: nodes created   = 2707
+mbnb: best solution value = -0.5600
+mbnb: best bound estimate from remaining nodes = inf
+mbnb: gap = 0.0000
+mbnb: gap percentage = 0.0000
+mbnb: cpu time used (s) = 1157.70
+mbnb: wall time used (s) = 1158.16
+mbnb: status of branch-and-bound = Optimal solution found

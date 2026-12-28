@@ -1,0 +1,39 @@
+factors: ideal7 * nodeTimeShare ratio * solves/node * iters/solve * us/iter = thr
+flay05m {'nonNLP': 0.973, 'SB': 0.913, 'spn': 0.977, 'it': 0.969, 'us': 0.785} prod 4.624 thr 4.624 mbnb SB share 0.0037 mbnb nlp share 0.9931 log share {'nonNLP': 0.07, 'SB': 0.22, 'spn': 0.06, 'it': 0.08, 'us': 0.58} nodes ratio 1.35 speedup 3.44 failed 0.0
+   pilot: [('mbnbparmpi', '68501', '94.05', 'OPTIMAL'), ('mbnb', '50499', '312.54', 'OPTIMAL'), ('mbnbparmpi', '69493', '98.50', 'OPTIMAL'), ('mbnbparmpi', '70426', '100.68', 'OPTIMAL')]
+procurement2mot {'nonNLP': 0.949, 'SB': 0.8, 'spn': 1.011, 'it': 0.935, 'us': 0.758} prod 3.811 thr 3.811 mbnb SB share 0.0045 mbnb nlp share 0.9951 log share {'nonNLP': 0.09, 'SB': 0.37, 'spn': -0.02, 'it': 0.11, 'us': 0.46} nodes ratio 1.66 speedup 2.29 failed 0.0
+   pilot: [('mbnbparmpi', '15066', '163.98', 'OPTIMAL'), ('mbnb', '9979', '392.90', 'OPTIMAL'), ('mbnbparmpi', '16086', '175.16', 'OPTIMAL'), ('mbnbparmpi', '17519', '190.13', 'OPTIMAL')]
+sssd16-07 {'nonNLP': 0.979, 'SB': 0.953, 'spn': 0.988, 'it': 0.999, 'us': 0.815} prod 5.255 thr 5.255 mbnb SB share 0.0018 mbnb nlp share 0.9937 log share {'nonNLP': 0.07, 'SB': 0.17, 'spn': 0.04, 'it': 0.0, 'us': 0.71} nodes ratio 1.25 speedup 4.22 failed 0.0
+   pilot: [('mbnbparmpi', '392821', '585.69', 'OPTIMAL'), ('mbnb', '341155', '2756.71', 'OPTIMAL'), ('mbnbparmpi', '574608', '830.68', 'OPTIMAL'), ('mbnbparmpi', '387406', '579.57', 'OPTIMAL')]
+unitcommit1 {'nonNLP': 0.981, 'SB': 0.846, 'spn': 0.994, 'it': 0.984, 'us': 0.737} prod 4.187 thr 4.187 mbnb SB share 0.0168 mbnb nlp share 0.991 log share {'nonNLP': 0.04, 'SB': 0.33, 'spn': 0.01, 'it': 0.03, 'us': 0.59} nodes ratio 2.33 speedup 1.8 failed 0.0
+   pilot: [('mbnbparmpi', '126916', '1810.42', 'OPTIMAL'), ('mbnb', '54248', '3254.07', 'OPTIMAL'), ('mbnbparmpi', '131200', '1827.90', 'OPTIMAL'), ('mbnbparmpi', '135361', '1894.34', 'OPTIMAL')]
+w1 us/iter vs mbnb
+netmod_dol2 w1_onetask us/it 8326 mbnb 8366 setup s 0.0 solves 5581 5581 iters 138399 138399 SB 3332 SBtime 653.3 mbnbSBt 656.7
+netmod_dol2 w1_split us/it 8351 mbnb 8366 setup s 0.01 solves 6859 5581 iters 167270 138399 SB 4296 SBtime 843.4 mbnbSBt 656.7
+slay10m w1_onetask us/it 688 mbnb 687 setup s 0.0 solves 5250 5250 iters 82136 82136 SB 360 SBtime 3.8 mbnbSBt 3.8
+slay10m w1_split us/it 675 mbnb 687 setup s 0.0 solves 6208 5250 iters 103758 82136 SB 706 SBtime 7.3 mbnbSBt 3.8
+batchs201210m w1_onetask us/it 2366 mbnb 2386 setup s 0.0 solves 1535 1535 iters 41044 41044 SB 210 SBtime 10.9 mbnbSBt 10.9
+batchs201210m w1_split us/it 2356 mbnb 2386 setup s 0.0 solves 1906 1535 iters 51003 41044 SB 402 SBtime 21.4 mbnbSBt 10.9
+squfl025-025 w1_onetask us/it 1497 mbnb 1487 setup s 0.0 solves 851 851 iters 14736 14736 SB 90 SBtime 2.1 mbnbSBt 2.1
+squfl025-025 w1_split us/it 1508 mbnb 1487 setup s 0.0 solves 1867 851 iters 32861 14736 SB 134 SBtime 3.3 mbnbSBt 2.1
+
+netmod_dol2    w1x14    mbnb=2243 ramp tasks/relax=('14', '13', 'inf') initial tasks=1 nodes=13692 (6.10x) max=13692 | donated tasks=0 nodes=0 (0.00x) one-node=0 | SB initial=2886 donated=0
+netmod_dol2    pilot1   mbnb=2243 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=20671 (9.22x) max=4903 | donated tasks=635 nodes=984 (0.44x) one-node=538 | SB initial=25922 donated=7736
+netmod_dol2    pilot2   mbnb=2243 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=27769 (12.38x) max=9328 | donated tasks=239 nodes=5086 (2.27x) one-node=134 | SB initial=25524 donated=28822
+netmod_dol2    pilot3   mbnb=2243 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=29154 (13.00x) max=9387 | donated tasks=609 nodes=3546 (1.58x) one-node=402 | SB initial=25740 donated=26318
+slay10m        w1x14    mbnb=4890 ramp tasks/relax=('14', '13', 'inf') initial tasks=10 nodes=71806 (14.68x) max=39090 | donated tasks=0 nodes=0 (0.00x) one-node=0 | SB initial=3830 donated=0
+slay10m        pilot1   mbnb=4890 ramp tasks/relax=('14', '13', 'inf') initial tasks=10 nodes=24391 (4.99x) max=4276 | donated tasks=1223 nodes=2333 (0.48x) one-node=1209 | SB initial=4982 donated=5354
+slay10m        pilot2   mbnb=4890 ramp tasks/relax=('14', '13', 'inf') initial tasks=10 nodes=24104 (4.93x) max=4168 | donated tasks=1529 nodes=2553 (0.52x) one-node=1514 | SB initial=5234 donated=4746
+slay10m        pilot3   mbnb=4890 ramp tasks/relax=('14', '13', 'inf') initial tasks=10 nodes=24817 (5.08x) max=4234 | donated tasks=1354 nodes=2128 (0.44x) one-node=1335 | SB initial=5270 donated=5600
+batchs201210m  w1x14    mbnb=1332 ramp tasks/relax=('14', '13', 'inf') initial tasks=12 nodes=2907 (2.18x) max=1045 | donated tasks=0 nodes=0 (0.00x) one-node=0 | SB initial=1468 donated=0
+batchs201210m  pilot1   mbnb=1332 ramp tasks/relax=('14', '13', 'inf') initial tasks=12 nodes=2794 (2.10x) max=745 | donated tasks=190 nodes=690 (0.52x) one-node=166 | SB initial=1648 donated=1396
+batchs201210m  pilot2   mbnb=1332 ramp tasks/relax=('14', '13', 'inf') initial tasks=12 nodes=2857 (2.14x) max=763 | donated tasks=208 nodes=514 (0.39x) one-node=176 | SB initial=1648 donated=1776
+batchs201210m  pilot3   mbnb=1332 ramp tasks/relax=('14', '13', 'inf') initial tasks=12 nodes=2816 (2.11x) max=747 | donated tasks=179 nodes=740 (0.56x) one-node=154 | SB initial=1648 donated=1332
+squfl025-025   w1x14    mbnb=762 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=1880 (2.47x) max=501 | donated tasks=0 nodes=0 (0.00x) one-node=0 | SB initial=628 donated=0
+squfl025-025   pilot1   mbnb=762 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=2499 (3.28x) max=400 | donated tasks=47 nodes=47 (0.06x) one-node=47 | SB initial=842 donated=154
+squfl025-025   pilot2   mbnb=762 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=2440 (3.20x) max=396 | donated tasks=47 nodes=47 (0.06x) one-node=47 | SB initial=844 donated=188
+squfl025-025   pilot3   mbnb=762 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=2474 (3.25x) max=396 | donated tasks=45 nodes=45 (0.06x) one-node=45 | SB initial=844 donated=138
+flay05m        w7       mbnb=50499 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=64965 (1.29x) max=8689 | donated tasks=2238 nodes=2986 (0.06x) one-node=2140 | SB initial=1392 donated=5938
+procurement2motw7       mbnb=9979 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=12820 (1.28x) max=2535 | donated tasks=842 nodes=3745 (0.38x) one-node=527 | SB initial=1966 donated=6362
+sssd16-07      w7       mbnb=341155 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=414599 (1.22x) max=63223 | donated tasks=10234 nodes=10369 (0.03x) one-node=10209 | SB initial=4850 donated=19502
+unitcommit1    w7       mbnb=54248 ramp tasks/relax=('14', '13', 'inf') initial tasks=14 nodes=120642 (2.22x) max=20307 | donated tasks=3896 nodes=5795 (0.11x) one-node=3546 | SB initial=7466 donated=24408

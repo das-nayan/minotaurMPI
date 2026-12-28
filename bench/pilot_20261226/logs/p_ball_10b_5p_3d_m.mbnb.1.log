@@ -1,0 +1,70 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/p_ball_10b_5p_3d_m.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/p_ball_10b_5p_3d_m.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/p_ball_10b_5p_3d_m.nl
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+No of variables: 95, integer variables: 50, binary variables: 0, constraints: 129
+mbnb: objective sense: minimize
+mbnb: time after constraint classification = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+mbnb: time after presolve = 0.00
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+     5         5      -1.8101e-07   7.4092e+01    1.00e+02            319           268      4
+    10        10      -2.9782e-07   6.9393e+01    1.00e+02            871           718      5
+    15        15      -2.9740e-07   5.3813e+01    1.00e+02           1348          1057      6
+    20        20      -2.9910e-07   5.3813e+01    1.00e+02           1816          1345      6
+    25        25      -2.9897e-07   5.3813e+01    1.00e+02           2266          1637      6
+    30        30       6.3924e+00   5.3813e+01    8.81e+01           2639          1838      6
+    35        35       1.0491e+01   5.1664e+01    7.97e+01           3013          1954      8
+    40        40       1.7819e+01   5.1664e+01    6.55e+01           3396          2043      8
+    45        45       1.9763e+01   5.1035e+01    6.13e+01           3796          2163      9
+    50        50       2.1165e+01   4.4004e+01    5.19e+01           4134          2163     10
+    56        56       2.4520e+01   4.4004e+01    4.43e+01           4430          2145     10
+    61        61       2.7568e+01   4.4004e+01    3.74e+01           4736          2073     10
+    66        66       2.9850e+01   4.4004e+01    3.22e+01           4996          1909     10
+    71        71       3.0600e+01   4.4004e+01    3.05e+01           5307          1860     10
+    76        76       3.3690e+01   4.4004e+01    2.34e+01           5579          1726     10
+    81        81       3.4468e+01   4.4004e+01    2.17e+01           5867          1622     10
+    86        86       3.4629e+01   4.4004e+01    2.13e+01           6131          1502     10
+    91        91       3.6450e+01   4.4004e+01    1.72e+01           6370          1331     10
+    96        96       3.8671e+01   4.4004e+01    1.21e+01           6596          1139     10
+   101       101       4.0585e+01   4.4004e+01    7.77e+00           6832           953     10
+   106       106       4.1613e+01   4.4004e+01    5.43e+00           7084           771     10
+   111       111       4.3947e+01   4.4004e+01    1.29e-01           7344           603     10
+   112       112              inf   4.4004e+01    0.00e+00           7959             0     10
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 7364
+BranchAndBound: nodes created   = 7959
+mbnb: best solution value = 44.0042
+mbnb: best bound estimate from remaining nodes = inf
+mbnb: gap = 0.0000
+mbnb: gap percentage = 0.0000
+mbnb: cpu time used (s) = 111.59
+mbnb: wall time used (s) = 111.64
+mbnb: status of branch-and-bound = Optimal solution found

@@ -1,0 +1,142 @@
+# mpirun -np 2 -x MPI_TASKS_PER_WORKER -x MPI_TIMING -x MPI_HANG_GRACE=120 --bind-to none /home/nayan/Desktop/minotaurMPI/minotaur/bench/e3_20261228/pin_rank.sh /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbparmpi --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+[DEBUG] MPI Rank = 0/2, PID = 246898
+[DEBUG] MPI Rank = 1/2, PID = 246899
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+Environment: End of user provided options.
+
+BnbParMPI: Minotaur MPI Distributed Solver (Version 0.4 patch 1 git revision mpiv0.2-3-ge3d4ef0)
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+Environment: End of user provided options.
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+BnbParMPI: Executing on 2 MPI ranks
+Presolver: Presolving ... 
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+[Worker 1] ready
+Presolver: Finished presolving.
+[Master] partitioning
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] ramp-up brancher: calls=13 strBrCalls=360 strTime=4.45586 variables with pseudocosts=180 bounds not sent=10
+[Master] 14 subproblems after 14 relaxations, incumbent=inf
+[Master] 14 subproblems, 1 workers, initial UB=inf, donation ON
+[Master] Task 1 (lb=119090.34, 7 bounds, UB sent=inf) -> worker 1
+[Worker 1] task 1 (7 bounds, UB=inf)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] Incumbent update 165660.61 from worker 1, relaying
+[Worker 1] found incumbent 165660.61
+[Master] Incumbent update 150740.51 from worker 1, relaying
+[Worker 1] found incumbent 150740.51
+[Master] Incumbent update 146441.19 from worker 1, relaying
+[Worker 1] found incumbent 146441.19
+[Master] Incumbent update 141573.02 from worker 1, relaying
+[Worker 1] found incumbent 141573.02
+[Master] Incumbent update 137016.65 from worker 1, relaying
+[Worker 1] found incumbent 137016.65
+[Master] Incumbent update 130650.51 from worker 1, relaying
+[Worker 1] found incumbent 130650.51
+[Master] Incumbent update 130643.15 from worker 1, relaying
+[Worker 1] found incumbent 130643.15
+[Master] Incumbent update 130505.04 from worker 1, relaying
+[Worker 1] found incumbent 130505.04
+[Master] Incumbent update 129877.65 from worker 1, relaying
+[Worker 1] found incumbent 129877.65
+[Master] Incumbent update 129579.88 from worker 1, relaying
+[Worker 1] found incumbent 129579.88
+[Worker 1] task 1 brancher: calls=6270 strBrCalls=1094 strTime=12.4012 importedReliable=0
+[Master] Result task 1 from worker 1: UB=129579.88 nodes=8902
+[Master] Task 2 (lb=119090.34, 7 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 1 done: nodes=8902 hadInc=0 finalUB=129579.88 updates received=0 published=10
+[Worker 1] task 2 (7 bounds, UB=129579.88)
+[Worker 1] task 2 brancher: calls=1 strBrCalls=18 strTime=0.26969 importedReliable=0
+[Worker 1] task 2 done: nodes=1 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Master] Result task 2 from worker 1: UB=129579.88 nodes=1
+[Master] Task 3 (lb=119134.27, 7 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 3 (7 bounds, UB=129579.88)
+[Worker 1] task 3 brancher: calls=754 strBrCalls=340 strTime=3.84843 importedReliable=0
+[Master] Result task 3 from worker 1: UB=129579.88 nodes=1505
+[Master] Task 4 (lb=119134.27, 7 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 3 done: nodes=1505 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 4 (7 bounds, UB=129579.88)
+[Worker 1] task 4 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Master] Result task 4 from worker 1: UB=129579.88 nodes=1
+[Master] Task 5 (lb=120928.03, 4 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 4 done: nodes=1 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 5 (4 bounds, UB=129579.88)
+[Worker 1] task 5 brancher: calls=409 strBrCalls=346 strTime=3.89591 importedReliable=0
+[Master] Result task 5 from worker 1: UB=129579.88 nodes=813
+[Master] Task 6 (lb=120928.03, 4 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 5 done: nodes=813 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 6 (4 bounds, UB=129579.88)
+[Worker 1] task 6 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Master] Result task 6 from worker 1: UB=129579.88 nodes=1
+
+========== LOAD BALANCING ==========
+Donation requests sent : 0
+Empty replies          : 0
+Donations received     : 0
+Nodes donated          : 0
+Pruned at dispatch     : 8
+Incumbent relays       : 0
+Tasks retried / failed : 0 / 0
+Worker 1 idle (parked) s : 0.00
+====================================
+
+========== RESULTS ==========
+Task 1 (worker 1): Optimal solution found  UB=129579.88  nodes=8902
+Task 2 (worker 1): Optimal solution found  UB=129579.88  nodes=1
+Task 3 (worker 1): Optimal solution found  UB=129579.88  nodes=1505
+Task 4 (worker 1): Optimal solution found  UB=129579.88  nodes=1
+Task 5 (worker 1): Optimal solution found  UB=129579.88  nodes=813
+Task 6 (worker 1): Optimal solution found  UB=129579.88  nodes=1
+Pruned at dispatch : 8
+Best objective     : 129579.88
+=============================
+
+========== PER-TASK REPORT ==========
+[Worker 1] task 6 done: nodes=1 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 1] timing: wall=169.845 idleFirst=4.63378 idle=0.000108844 idleEnd=1.2161e-05 comm=0.035127 task=165.21 setup=0.00291232 tree=165.205 teardown=0.00208114 process=165.065 brancher=20.6659 failed=0 nlp=162.826 nlpSB=20.4104 cpu=165.206 solves=13060 solvesSB=1798 iters=228437 itersSB=29215 nodes=11223 tasks=6
+Task  Worker Processed Created   Termination    LocalObj  LocalBound Outcome
+1     1      8902      12473     tree exhausted 1.296e+05 exhausted  OPTIMAL (new incumbent)
+2     1      1         1         tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+3     1      1505      1505      tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+4     1      1         1         tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+5     1      813       813       tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+6     1      1         1         tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+BnbParMPI: best solution value = 129579.8783
+BnbParMPI: best bound estimate = 129579.8783
+BnbParMPI: gap = 0.0000
+BnbParMPI: gap percentage = 0.0000%
+BnbParMPI: wall time used (s) = 169.84
+BnbParMPI: process time used (s) = 169.80
+BnbParMPI: status of branch-and-bound: Optimal solution found
+
+RESULT instance=slay10m np=2 status=OPTIMAL obj=129579.8783 bound=129579.8783 gap=0 nodes=11237 tasks=6 ramp_nodes=14 ramp_time=4.63 wall=169.85

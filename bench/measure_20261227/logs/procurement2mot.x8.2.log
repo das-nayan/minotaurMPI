@@ -1,0 +1,264 @@
+Environment: User provided options:
+  time_limit = 60
+  log_level = 3
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/procurement2mot.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/procurement2mot.nl
+AMPLInterface: problem type is MINLP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+-------------------------------
+|   Linear Constraint Types   |
+|-----------------------------|
+|Aggregation        |     320 |
+|Precedence         |       0 |
+|Variable Bound     |      39 |
+|Partitioning       |       0 |
+|Set Packing        |       0 |
+|Set Covering       |       0 |
+|Cardinality        |       0 |
+|Invariant Knapsack |       0 |
+|Equation Knapsack  |       0 |
+|Bin Packing        |       0 |
+|Knapsack           |       0 |
+|Integer Knapsack   |      24 |
+|Mixed Binary       |       0 |
+|Others             |     366 |
+-------------------------------
+------------------------------------
+|   Quadratic Constraint Types     |
+|----------------------------------|
+|Diagonal Quadratic       |       0|
+|Simple Ball              |       0|
+|Ellipsoid                |       0|
+|Complement Simple Ball   |       0|
+|Complement Ellipsoid     |       0|
+|Pure Bilinear            |       0|
+|SOC Representable        |       0|
+------------------------------------
+--------------------------------------------------
+|Model Statistics                                |
+|------------------------------------------------|
+| variables                                  796 |
+| binary variables                             0 |
+| general integer variables                   60 |
+| continuous variables                       736 |
+| fixed variables                             10 |
+| constraints                                761 |
+| linear constraints                         749 |
+| SOS1 constraints                             0 |
+| SOS2 constraints                             0 |
+| quadratic constraints                        0 |
+| nonlinear constraints                       12 |
+| constraints with linear terms              761 |
+| constraints with bilinear terms              0 |
+| constraints with quadratic terms             0 |
+| linear terms in constraints               2144 |
+| bilinear terms in constraints                0 |
+| square terms in constraints                  0 |
+| quadratic terms in constraints               0 |
+| objectives                                   1 |
+| linear terms in objective                  324 |
+| quadratic terms in objective                 0 |
+| Type of objective:                      linear |
+--------------------------------------------------
+mbnb: objective sense: maximize (will be converted to Minimize)
+mbnb: time after constraint classification = 0.00
+mbnb: handlers used in presolve:
+mbnb: LinearHandler (Handling linear constraints)
+mbnb: NlPresHandler (presolving nonlinear constraints).
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+LinearHandler: Statistics for presolve by Linear Handler:
+LinearHandler: Number of iterations           = 5
+LinearHandler: Time taken in initial presolve = 0.00
+LinearHandler: Time taken in node presolves   = 0.00
+LinearHandler: Number of variables deleted    = 344
+LinearHandler: Number of constraints deleted  = 324
+LinearHandler: Number of vars set to binary   = 0
+LinearHandler: Number of vars set to integer  = 0
+LinearHandler: Times variables tightened      = 605
+LinearHandler: Times constraints tightened    = 0
+LinearHandler: Times coefficients improved    = 40
+LinearHandler: Times binary variable relaxed  = 0
+LinearHandler: Changes in nodes               = 0
+NlPresHandler: Statistics for presolve by NlPresHandler:
+NlPresHandler: Number of iterations           = 1
+NlPresHandler: Time taken in initial presolve = 0.00
+NlPresHandler: Time taken in node presolves   = 0.00
+NlPresHandler: Number of variables deleted    = 0
+NlPresHandler: Number of constraints deleted  = 0
+NlPresHandler: Number of constraints relaxed  = 0
+NlPresHandler: Number of perspective reform.  = 0
+NlPresHandler: Times variables tightened      = 0
+NlPresHandler: Times constraints tightened    = 0
+NlPresHandler: Times coefficients improved    = 0
+NlPresHandler: Times quad. changed to conic   = 0
+NlPresHandler: Changes in nodes               = 0
+Presolver: ERROR: code to modify debug sol after presolve not available
+--------------------------------------------------
+|Model Statistics                                |
+|------------------------------------------------|
+| variables                                  462 |
+| binary variables                            60 |
+| general integer variables                    0 |
+| continuous variables                       402 |
+| fixed variables                              0 |
+| constraints                                437 |
+| linear constraints                         425 |
+| SOS1 constraints                             0 |
+| SOS2 constraints                             0 |
+| quadratic constraints                        0 |
+| nonlinear constraints                       12 |
+| constraints with linear terms              437 |
+| constraints with bilinear terms              0 |
+| constraints with quadratic terms             0 |
+| linear terms in constraints               1476 |
+| bilinear terms in constraints                0 |
+| square terms in constraints                  0 |
+| quadratic terms in constraints               0 |
+| objectives                                   1 |
+| linear terms in objective                  244 |
+| quadratic terms in objective                 0 |
+| Type of objective:                      linear |
+--------------------------------------------------
+-------------------------------
+|   Linear Constraint Types   |
+|-----------------------------|
+|Aggregation        |       6 |
+|Precedence         |       0 |
+|Variable Bound     |     125 |
+|Partitioning       |      18 |
+|Set Packing        |       6 |
+|Set Covering       |       0 |
+|Cardinality        |       0 |
+|Invariant Knapsack |       0 |
+|Equation Knapsack  |       0 |
+|Bin Packing        |       0 |
+|Knapsack           |       0 |
+|Integer Knapsack   |       0 |
+|Mixed Binary       |       0 |
+|Others             |     270 |
+-------------------------------
+------------------------------------
+|   Quadratic Constraint Types     |
+|----------------------------------|
+|Diagonal Quadratic       |       0|
+|Simple Ball              |       0|
+|Ellipsoid                |       0|
+|Complement Simple Ball   |       0|
+|Complement Ellipsoid     |       0|
+|Pure Bilinear            |       0|
+|SOC Representable        |       0|
+------------------------------------
+mbnb: time after presolve = 0.00
+mbnb: engine used = ipopt
+mbnb: setting reliability threshhold to 4
+mbnb: setting reliability maxdepth to 5
+mbnb: reliability branching iteration limit = 25
+mbnb: brancher used = ReliabilityBrancher
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+CGraph::grad_ failed: error=34
+IpoptFunInterface: error in evaluating jacobian. Setting eval_within_bnds to True.
+     5         5      -2.5041e+02  -2.0364e+02    2.30e+01             89            76      2
+    10        10      -2.3448e+02  -2.0795e+02    1.28e+01            210           175      4
+    15        15      -2.2932e+02  -2.0795e+02    1.03e+01            333           264      4
+    20        20      -2.2851e+02  -2.0795e+02    9.89e+00            437           338      4
+    25        25      -2.2677e+02  -2.0795e+02    9.05e+00            551           410      4
+    30        30      -2.2619e+02  -2.0795e+02    8.77e+00            650           477      4
+    35        35      -2.2574e+02  -2.0795e+02    8.56e+00            763           568      4
+    40        40      -2.2516e+02  -2.0795e+02    8.28e+00            878           649      4
+    45        45      -2.2449e+02  -2.0795e+02    7.96e+00            971           712      4
+    50        50      -2.2444e+02  -2.0795e+02    7.93e+00           1062           777      4
+    55        55      -2.2428e+02  -2.0795e+02    7.86e+00           1161           838      4
+    60        60      -2.2385e+02  -2.0795e+02    7.65e+00           1252           897      4
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 1251
+BranchAndBound: nodes created   = 2149
+BranchAndBound: time taken      = 60.02
+BranchAndBound: nodes processed = 1251
+BranchAndBound: nodes created   = 2149
+PCBProcessor: nodes processed                       = 1251
+PCBProcessor: nodes branched                        = 1074
+PCBProcessor: nodes infeasible                      = 7
+PCBProcessor: nodes optimal                         = 4
+PCBProcessor: nodes hit ub                          = 166
+PCBProcessor: nodes with problems                   = 0
+PCBProcessor: nodes for which fixNodeErr was called = 0
+reliability brancher: times called                = 1074
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 90
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 1.89
+Sampling Heuristic: number of points checked for feasibility : 102
+Sampling Heuristic: number of feasible solutions found : 0
+Sampling Heuristic: Time taken : 0.00
+SolutionPool: Number of solutions found = 4
+SolutionPool: Time first solution found = 3.24
+SolutionPool: Time best solution found  = 8.61
+Ipopt: total calls            = 1340
+Ipopt: calls to Optimize      = 1
+Ipopt: calls to ReOptimize    = 1339
+Ipopt: strong branching calls = 90
+Ipopt: total time in solving  = 59.64
+Ipopt: total time in presolve = 0.00
+Ipopt: time in str branching  = 1.89
+Ipopt: total iterations       = 59131
+Ipopt: strong br iterations   = 2162
+RCHandler: Number of times lower bound changed = 0
+RCHandler: Number of times upper bound changed = 19848
+RCHandler: Time used = 0.01
+LinearHandler: Statistics for presolve by Linear Handler:
+LinearHandler: Number of iterations           = 0
+LinearHandler: Time taken in initial presolve = 0.00
+LinearHandler: Time taken in node presolves   = 0.02
+LinearHandler: Number of variables deleted    = 0
+LinearHandler: Number of constraints deleted  = 0
+LinearHandler: Number of vars set to binary   = 0
+LinearHandler: Number of vars set to integer  = 0
+LinearHandler: Times variables tightened      = 0
+LinearHandler: Times constraints tightened    = 0
+LinearHandler: Times coefficients improved    = 0
+LinearHandler: Times binary variable relaxed  = 0
+LinearHandler: Changes in nodes               = 40176
+NlPresHandler: Statistics for presolve by NlPresHandler:
+NlPresHandler: Number of iterations           = 0
+NlPresHandler: Time taken in initial presolve = 0.00
+NlPresHandler: Time taken in node presolves   = 0.00
+NlPresHandler: Number of variables deleted    = 0
+NlPresHandler: Number of constraints deleted  = 0
+NlPresHandler: Number of constraints relaxed  = 0
+NlPresHandler: Number of perspective reform.  = 0
+NlPresHandler: Times variables tightened      = 0
+NlPresHandler: Times constraints tightened    = 0
+NlPresHandler: Times coefficients improved    = 0
+NlPresHandler: Times quad. changed to conic   = 0
+NlPresHandler: Changes in nodes               = 0
+mbnb: best solution value = 207.9460
+mbnb: best bound estimate from remaining nodes = 223.8490
+mbnb: gap = 15.9030
+mbnb: gap percentage = 7.6476
+mbnb: cpu time used (s) = 60.02
+mbnb: wall time used (s) = 60.03
+mbnb: status of branch-and-bound = Reached time limit

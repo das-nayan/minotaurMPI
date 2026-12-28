@@ -1,0 +1,6 @@
+4 runs to do, 0 already in bench/fo7_fix_20261227/results.csv
+[1/4] fo7_ar3_1                mbnbparmpi  #1 ERROR        1182.18 s obj 22.5174658 nodes 270375 ERROR pinned: 0 2 4 6 8 10 12 14 other load 0.10 (mpi: Error in solving, 2 failed twice (first: task 1002358))
+[2/4] fo7_ar3_1                mbnb        #1 TIME_LIMIT   3601.95 s obj 24.8504 nodes 188300 INCONCLUSIVE pinned: 0 other load 0.02
+[3/4] fo7_ar3_1                mbnbparmpi  #2 ERROR        1062.59 s obj 22.51746586 nodes 249660 ERROR pinned: 0 2 4 6 8 10 12 14 other load 0.03 (mpi: Error in solving, 1 failed twice (first: task 1005587))
+[4/4] fo7_ar3_1                mbnbparmpi  #3 ERROR        1125.64 s obj 22.51746577 nodes 258627 ERROR pinned: 0 2 4 6 8 10 12 14 other load 0.03 (mpi: Error in solving, 4 failed twice (first: task 1000624))
+batch finished, see bench/fo7_fix_20261227/summary.md

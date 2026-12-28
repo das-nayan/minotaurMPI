@@ -1,0 +1,333 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None --log_level 3 /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/procurement2mot.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  log_level = 3
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/procurement2mot.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/procurement2mot.nl
+AMPLInterface: problem type is MINLP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+-------------------------------
+|   Linear Constraint Types   |
+|-----------------------------|
+|Aggregation        |     320 |
+|Precedence         |       0 |
+|Variable Bound     |      39 |
+|Partitioning       |       0 |
+|Set Packing        |       0 |
+|Set Covering       |       0 |
+|Cardinality        |       0 |
+|Invariant Knapsack |       0 |
+|Equation Knapsack  |       0 |
+|Bin Packing        |       0 |
+|Knapsack           |       0 |
+|Integer Knapsack   |      24 |
+|Mixed Binary       |       0 |
+|Others             |     366 |
+-------------------------------
+------------------------------------
+|   Quadratic Constraint Types     |
+|----------------------------------|
+|Diagonal Quadratic       |       0|
+|Simple Ball              |       0|
+|Ellipsoid                |       0|
+|Complement Simple Ball   |       0|
+|Complement Ellipsoid     |       0|
+|Pure Bilinear            |       0|
+|SOC Representable        |       0|
+------------------------------------
+--------------------------------------------------
+|Model Statistics                                |
+|------------------------------------------------|
+| variables                                  796 |
+| binary variables                             0 |
+| general integer variables                   60 |
+| continuous variables                       736 |
+| fixed variables                             10 |
+| constraints                                761 |
+| linear constraints                         749 |
+| SOS1 constraints                             0 |
+| SOS2 constraints                             0 |
+| quadratic constraints                        0 |
+| nonlinear constraints                       12 |
+| constraints with linear terms              761 |
+| constraints with bilinear terms              0 |
+| constraints with quadratic terms             0 |
+| linear terms in constraints               2144 |
+| bilinear terms in constraints                0 |
+| square terms in constraints                  0 |
+| quadratic terms in constraints               0 |
+| objectives                                   1 |
+| linear terms in objective                  324 |
+| quadratic terms in objective                 0 |
+| Type of objective:                      linear |
+--------------------------------------------------
+mbnb: objective sense: maximize (will be converted to Minimize)
+mbnb: time after constraint classification = 0.00
+mbnb: handlers used in presolve:
+mbnb: LinearHandler (Handling linear constraints)
+mbnb: NlPresHandler (presolving nonlinear constraints).
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+LinearHandler: Statistics for presolve by Linear Handler:
+LinearHandler: Number of iterations           = 5
+LinearHandler: Time taken in initial presolve = 0.00
+LinearHandler: Time taken in node presolves   = 0.00
+LinearHandler: Number of variables deleted    = 344
+LinearHandler: Number of constraints deleted  = 324
+LinearHandler: Number of vars set to binary   = 0
+LinearHandler: Number of vars set to integer  = 0
+LinearHandler: Times variables tightened      = 605
+LinearHandler: Times constraints tightened    = 0
+LinearHandler: Times coefficients improved    = 40
+LinearHandler: Times binary variable relaxed  = 0
+LinearHandler: Changes in nodes               = 0
+NlPresHandler: Statistics for presolve by NlPresHandler:
+NlPresHandler: Number of iterations           = 1
+NlPresHandler: Time taken in initial presolve = 0.00
+NlPresHandler: Time taken in node presolves   = 0.00
+NlPresHandler: Number of variables deleted    = 0
+NlPresHandler: Number of constraints deleted  = 0
+NlPresHandler: Number of constraints relaxed  = 0
+NlPresHandler: Number of perspective reform.  = 0
+NlPresHandler: Times variables tightened      = 0
+NlPresHandler: Times constraints tightened    = 0
+NlPresHandler: Times coefficients improved    = 0
+NlPresHandler: Times quad. changed to conic   = 0
+NlPresHandler: Changes in nodes               = 0
+Presolver: ERROR: code to modify debug sol after presolve not available
+--------------------------------------------------
+|Model Statistics                                |
+|------------------------------------------------|
+| variables                                  462 |
+| binary variables                            60 |
+| general integer variables                    0 |
+| continuous variables                       402 |
+| fixed variables                              0 |
+| constraints                                437 |
+| linear constraints                         425 |
+| SOS1 constraints                             0 |
+| SOS2 constraints                             0 |
+| quadratic constraints                        0 |
+| nonlinear constraints                       12 |
+| constraints with linear terms              437 |
+| constraints with bilinear terms              0 |
+| constraints with quadratic terms             0 |
+| linear terms in constraints               1476 |
+| bilinear terms in constraints                0 |
+| square terms in constraints                  0 |
+| quadratic terms in constraints               0 |
+| objectives                                   1 |
+| linear terms in objective                  244 |
+| quadratic terms in objective                 0 |
+| Type of objective:                      linear |
+--------------------------------------------------
+-------------------------------
+|   Linear Constraint Types   |
+|-----------------------------|
+|Aggregation        |       6 |
+|Precedence         |       0 |
+|Variable Bound     |     125 |
+|Partitioning       |      18 |
+|Set Packing        |       6 |
+|Set Covering       |       0 |
+|Cardinality        |       0 |
+|Invariant Knapsack |       0 |
+|Equation Knapsack  |       0 |
+|Bin Packing        |       0 |
+|Knapsack           |       0 |
+|Integer Knapsack   |       0 |
+|Mixed Binary       |       0 |
+|Others             |     270 |
+-------------------------------
+------------------------------------
+|   Quadratic Constraint Types     |
+|----------------------------------|
+|Diagonal Quadratic       |       0|
+|Simple Ball              |       0|
+|Ellipsoid                |       0|
+|Complement Simple Ball   |       0|
+|Complement Ellipsoid     |       0|
+|Pure Bilinear            |       0|
+|SOC Representable        |       0|
+------------------------------------
+mbnb: time after presolve = 0.00
+mbnb: engine used = ipopt
+mbnb: setting reliability threshhold to 4
+mbnb: setting reliability maxdepth to 5
+mbnb: reliability branching iteration limit = 25
+mbnb: brancher used = ReliabilityBrancher
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+CGraph::grad_ failed: error=34
+IpoptFunInterface: error in evaluating jacobian. Setting eval_within_bnds to True.
+     5         5      -2.4610e+02  -2.0364e+02    2.09e+01             98            83      2
+    10        10      -2.3092e+02  -2.0795e+02    1.10e+01            230           183      4
+    15        15      -2.2899e+02  -2.0795e+02    1.01e+01            357           282      4
+    20        20      -2.2701e+02  -2.0795e+02    9.17e+00            499           370      4
+    25        25      -2.2641e+02  -2.0795e+02    8.88e+00            629           462      4
+    30        30      -2.2574e+02  -2.0795e+02    8.56e+00            770           573      4
+    35        35      -2.2507e+02  -2.0795e+02    8.24e+00            908           671      4
+    40        40      -2.2444e+02  -2.0795e+02    7.93e+00           1025           750      4
+    45        45      -2.2428e+02  -2.0795e+02    7.86e+00           1154           835      4
+    50        50      -2.2385e+02  -2.0795e+02    7.65e+00           1271           914      4
+    55        55      -2.2337e+02  -2.0795e+02    7.42e+00           1398           995      4
+    60        60      -2.2306e+02  -2.0971e+02    6.37e+00           1544          1083      5
+    65        65      -2.2265e+02  -2.0971e+02    6.17e+00           1673          1152      5
+    70        70      -2.2212e+02  -2.0971e+02    5.92e+00           1799          1222      5
+    75        75      -2.2212e+02  -2.0971e+02    5.92e+00           1913          1290      5
+    80        80      -2.2187e+02  -2.0971e+02    5.80e+00           2027          1336      5
+    85        85      -2.2158e+02  -2.0971e+02    5.66e+00           2131          1392      5
+    90        90      -2.2144e+02  -2.0971e+02    5.59e+00           2264          1467      5
+    95        95      -2.2086e+02  -2.0971e+02    5.32e+00           2399          1532      5
+   100       100      -2.2069e+02  -2.0971e+02    5.24e+00           2552          1591      5
+   105       105      -2.2041e+02  -2.0971e+02    5.10e+00           2686          1621      5
+   110       110      -2.2028e+02  -2.0971e+02    5.04e+00           2823          1674      5
+   115       115      -2.2013e+02  -2.0971e+02    4.97e+00           2954          1711      5
+   120       120      -2.1994e+02  -2.0971e+02    4.88e+00           3076          1743      5
+   125       126      -2.1976e+02  -2.0971e+02    4.79e+00           3207          1792      5
+   131       131      -2.1956e+02  -2.0971e+02    4.70e+00           3330          1829      5
+   136       136      -2.1950e+02  -2.0971e+02    4.67e+00           3449          1886      5
+   141       141      -2.1925e+02  -2.0971e+02    4.55e+00           3559          1930      5
+   146       146      -2.1919e+02  -2.0971e+02    4.52e+00           3687          1968      5
+   151       151      -2.1897e+02  -2.0971e+02    4.42e+00           3812          1999      5
+   156       156      -2.1867e+02  -2.0971e+02    4.27e+00           3943          2046      5
+   161       161      -2.1848e+02  -2.0971e+02    4.18e+00           4077          2120      5
+   166       166      -2.1826e+02  -2.0971e+02    4.08e+00           4236          2153      5
+   171       171      -2.1806e+02  -2.0971e+02    3.98e+00           4377          2208      5
+   176       176      -2.1795e+02  -2.0971e+02    3.93e+00           4492          2211      5
+   181       181      -2.1776e+02  -2.0971e+02    3.84e+00           4629          2238      5
+   186       186      -2.1766e+02  -2.0971e+02    3.79e+00           4754          2281      5
+   191       191      -2.1749e+02  -2.0971e+02    3.71e+00           4890          2317      5
+   196       196      -2.1738e+02  -2.0971e+02    3.66e+00           5018          2341      5
+   201       201      -2.1730e+02  -2.1207e+02    2.47e+00           5165          2392      6
+   206       206      -2.1711e+02  -2.1207e+02    2.38e+00           5299          2410      6
+   211       211      -2.1689e+02  -2.1207e+02    2.27e+00           5421          2416      6
+   216       216      -2.1675e+02  -2.1207e+02    2.20e+00           5557          2414      6
+   221       221      -2.1662e+02  -2.1207e+02    2.14e+00           5678          2427      6
+   226       226      -2.1652e+02  -2.1207e+02    2.10e+00           5800          2455      6
+   231       231      -2.1634e+02  -2.1207e+02    2.01e+00           5912          2449      6
+   236       236      -2.1615e+02  -2.1207e+02    1.93e+00           6047          2470      6
+   241       241      -2.1592e+02  -2.1207e+02    1.81e+00           6176          2483      6
+   246       246      -2.1577e+02  -2.1207e+02    1.75e+00           6315          2506      6
+   251       251      -2.1559e+02  -2.1207e+02    1.66e+00           6443          2508      6
+   256       256      -2.1548e+02  -2.1207e+02    1.61e+00           6580          2513      6
+   261       261      -2.1536e+02  -2.1207e+02    1.55e+00           6710          2517      6
+   266       266      -2.1528e+02  -2.1207e+02    1.52e+00           6834          2499      6
+   271       271      -2.1514e+02  -2.1207e+02    1.45e+00           6962          2477      6
+   276       276      -2.1505e+02  -2.1207e+02    1.41e+00           7097          2456      6
+   281       281      -2.1495e+02  -2.1207e+02    1.36e+00           7221          2418      6
+   286       286      -2.1475e+02  -2.1207e+02    1.27e+00           7352          2345      6
+   291       291      -2.1467e+02  -2.1207e+02    1.23e+00           7478          2313      6
+   296       296      -2.1458e+02  -2.1207e+02    1.18e+00           7584          2293      6
+   301       301      -2.1442e+02  -2.1207e+02    1.11e+00           7709          2242      6
+   306       306      -2.1425e+02  -2.1207e+02    1.03e+00           7830          2177      6
+   311       311      -2.1416e+02  -2.1207e+02    9.83e-01           7955          2110      6
+   316       317      -2.1395e+02  -2.1207e+02    8.88e-01           8078          2049      6
+   321       322      -2.1384e+02  -2.1207e+02    8.35e-01           8210          1989      6
+   326       327      -2.1365e+02  -2.1207e+02    7.46e-01           8330          1915      6
+   331       332      -2.1357e+02  -2.1207e+02    7.05e-01           8435          1836      6
+   337       337      -2.1344e+02  -2.1207e+02    6.44e-01           8545          1746      6
+   342       342      -2.1333e+02  -2.1207e+02    5.92e-01           8663          1682      6
+   347       347      -2.1319e+02  -2.1207e+02    5.29e-01           8786          1625      6
+   352       352      -2.1305e+02  -2.1207e+02    4.62e-01           8909          1528      6
+   357       357      -2.1297e+02  -2.1207e+02    4.23e-01           9028          1447      6
+   362       362      -2.1291e+02  -2.1207e+02    3.98e-01           9141          1384      6
+   367       367      -2.1280e+02  -2.1207e+02    3.46e-01           9259          1314      6
+   372       372      -2.1270e+02  -2.1207e+02    2.94e-01           9378          1231      6
+   377       377      -2.1260e+02  -2.1207e+02    2.50e-01           9505          1146      6
+   382       382      -2.1243e+02  -2.1207e+02    1.69e-01           9626          1067      6
+   387       387      -2.1238e+02  -2.1207e+02    1.45e-01           9741           990      6
+   392       392      -2.1226e+02  -2.1207e+02    9.03e-02           9846           927      6
+   397       397      -2.1211e+02  -2.1207e+02    1.63e-02           9959           848      6
+   397       398              inf  -2.1207e+02    0.00e+00          10807             0      6
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 9979
+BranchAndBound: nodes created   = 10807
+BranchAndBound: time taken      = 397.49
+BranchAndBound: nodes processed = 9979
+BranchAndBound: nodes created   = 10807
+PCBProcessor: nodes processed                       = 9979
+PCBProcessor: nodes branched                        = 5403
+PCBProcessor: nodes infeasible                      = 81
+PCBProcessor: nodes optimal                         = 6
+PCBProcessor: nodes hit ub                          = 4489
+PCBProcessor: nodes with problems                   = 0
+PCBProcessor: nodes for which fixNodeErr was called = 0
+reliability brancher: times called                = 5403
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 90
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 1.79
+Sampling Heuristic: number of points checked for feasibility : 102
+Sampling Heuristic: number of feasible solutions found : 0
+Sampling Heuristic: Time taken : 0.00
+SolutionPool: Number of solutions found = 6
+SolutionPool: Time first solution found = 3.06
+SolutionPool: Time best solution found  = 198.01
+Ipopt: total calls            = 10054
+Ipopt: calls to Optimize      = 1
+Ipopt: calls to ReOptimize    = 10053
+Ipopt: strong branching calls = 90
+Ipopt: total time in solving  = 395.81
+Ipopt: total time in presolve = 0.01
+Ipopt: time in str branching  = 1.79
+Ipopt: total iterations       = 471225
+Ipopt: strong br iterations   = 2162
+RCHandler: Number of times lower bound changed = 0
+RCHandler: Number of times upper bound changed = 127147
+RCHandler: Time used = 0.02
+LinearHandler: Statistics for presolve by Linear Handler:
+LinearHandler: Number of iterations           = 0
+LinearHandler: Time taken in initial presolve = 0.00
+LinearHandler: Time taken in node presolves   = 0.16
+LinearHandler: Number of variables deleted    = 0
+LinearHandler: Number of constraints deleted  = 0
+LinearHandler: Number of vars set to binary   = 0
+LinearHandler: Number of vars set to integer  = 0
+LinearHandler: Times variables tightened      = 0
+LinearHandler: Times constraints tightened    = 0
+LinearHandler: Times coefficients improved    = 0
+LinearHandler: Times binary variable relaxed  = 0
+LinearHandler: Changes in nodes               = 346436
+NlPresHandler: Statistics for presolve by NlPresHandler:
+NlPresHandler: Number of iterations           = 0
+NlPresHandler: Time taken in initial presolve = 0.00
+NlPresHandler: Time taken in node presolves   = 0.01
+NlPresHandler: Number of variables deleted    = 0
+NlPresHandler: Number of constraints deleted  = 0
+NlPresHandler: Number of constraints relaxed  = 0
+NlPresHandler: Number of perspective reform.  = 0
+NlPresHandler: Times variables tightened      = 0
+NlPresHandler: Times constraints tightened    = 0
+NlPresHandler: Times coefficients improved    = 0
+NlPresHandler: Times quad. changed to conic   = 0
+NlPresHandler: Changes in nodes               = 0
+mbnb: best solution value = 212.0708
+mbnb: best bound estimate from remaining nodes = -inf
+mbnb: gap = 0.0000
+mbnb: gap percentage = 0.0000
+mbnb: cpu time used (s) = 397.50
+mbnb: wall time used (s) = 397.67
+mbnb: status of branch-and-bound = Optimal solution found

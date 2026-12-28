@@ -1,0 +1,196 @@
+# mpirun -np 2 -x MPI_TASKS_PER_WORKER -x MPI_TIMING -x MPI_HANG_GRACE=120 --bind-to none /home/nayan/Desktop/minotaurMPI/minotaur/bench/e3_20261228/pin_rank.sh /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbparmpi --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/squfl025-025.nl
+[DEBUG] MPI Rank = 0/2, PID = 246260
+[DEBUG] MPI Rank = 1/2, PID = 246261
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/squfl025-025.nl
+Environment: End of user provided options.
+
+BnbParMPI: Minotaur MPI Distributed Solver (Version 0.4 patch 1 git revision mpiv0.2-3-ge3d4ef0)
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/squfl025-025.nl
+Environment: End of user provided options.
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/squfl025-025.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/squfl025-025.nl
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+BnbParMPI: Executing on 2 MPI ranks
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+[Master] partitioning
+[Worker 1] ready
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] ramp-up brancher: calls=13 strBrCalls=50 strTime=1.16114 variables with pseudocosts=25 bounds not sent=500
+[Master] 14 subproblems after 14 relaxations, incumbent=inf
+[Master] 14 subproblems, 1 workers, initial UB=inf, donation ON
+[Master] Task 1 (lb=69.06, 7 bounds, UB sent=inf) -> worker 1
+[Worker 1] task 1 (7 bounds, UB=inf)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Worker 1] found incumbent 244.44
+[Master] Incumbent update 244.44 from worker 1, relaying
+[Worker 1] found incumbent 222.26
+[Master] Incumbent update 222.26 from worker 1, relaying
+[Worker 1] found incumbent 215.31
+[Master] Incumbent update 215.31 from worker 1, relaying
+[Worker 1] found incumbent 208.21
+[Master] Incumbent update 208.21 from worker 1, relaying
+[Worker 1] found incumbent 206.34
+[Master] Incumbent update 206.34 from worker 1, relaying
+[Worker 1] found incumbent 203.68
+[Master] Incumbent update 203.68 from worker 1, relaying
+[Worker 1] found incumbent 197.08
+[Master] Incumbent update 197.08 from worker 1, relaying
+[Worker 1] found incumbent 178.63
+[Master] Incumbent update 178.63 from worker 1, relaying
+[Worker 1] found incumbent 168.81
+[Master] Incumbent update 168.81 from worker 1, relaying
+[Worker 1] task 1 brancher: calls=257 strBrCalls=36 strTime=0.956245 importedReliable=0
+[Master] Result task 1 from worker 1: UB=168.81 nodes=477
+[Master] Task 2 (lb=69.06, 7 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 1 done: nodes=477 hadInc=0 finalUB=168.81 updates received=0 published=9
+[Worker 1] task 2 (7 bounds, UB=168.81)
+[Worker 1] task 2 brancher: calls=13 strBrCalls=34 strTime=0.907417 importedReliable=0
+[Worker 1] task 2 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Master] Result task 2 from worker 1: UB=168.81 nodes=1
+[Master] Task 3 (lb=138.89, 7 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 3 (7 bounds, UB=168.81)
+[Worker 1] task 3 brancher: calls=13 strBrCalls=32 strTime=0.857247 importedReliable=0
+[Master] Result task 3 from worker 1: UB=168.81 nodes=1
+[Master] Task 4 (lb=138.89, 7 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 3 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 4 (7 bounds, UB=168.81)
+[Worker 1] task 4 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Master] Result task 4 from worker 1: UB=168.81 nodes=1
+[Master] Task 5 (lb=139.22, 6 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 4 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 5 (6 bounds, UB=168.81)
+[Worker 1] task 5 brancher: calls=14 strBrCalls=34 strTime=0.894437 importedReliable=0
+[Master] Result task 5 from worker 1: UB=168.81 nodes=1
+[Master] Task 6 (lb=139.22, 6 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 5 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 6 (6 bounds, UB=168.81)
+[Worker 1] task 6 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Worker 1] task 6 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 7 (5 bounds, UB=168.81)
+[Master] Result task 6 from worker 1: UB=168.81 nodes=1
+[Master] Task 7 (lb=139.60, 5 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 7 brancher: calls=15 strBrCalls=36 strTime=0.951179 importedReliable=0
+[Master] Result task 7 from worker 1: UB=168.81 nodes=1
+[Master] Task 8 (lb=139.60, 5 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 7 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 8 (5 bounds, UB=168.81)
+[Worker 1] task 8 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Master] Result task 8 from worker 1: UB=168.81 nodes=1
+[Master] Task 9 (lb=142.50, 4 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 8 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 9 (4 bounds, UB=168.81)
+[Worker 1] task 9 brancher: calls=14 strBrCalls=32 strTime=0.847292 importedReliable=0
+[Worker 1] task 9 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 10 (4 bounds, UB=168.81)
+[Master] Result task 9 from worker 1: UB=168.81 nodes=1
+[Master] Task 10 (lb=142.50, 4 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 10 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Master] Result task 10 from worker 1: UB=168.81 nodes=1
+[Master] Task 11 (lb=151.38, 3 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 10 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 11 (3 bounds, UB=168.81)
+[Worker 1] task 11 brancher: calls=10 strBrCalls=20 strTime=0.516849 importedReliable=0
+[Worker 1] task 11 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 12 (3 bounds, UB=168.81)
+[Master] Result task 11 from worker 1: UB=168.81 nodes=1
+[Master] Task 12 (lb=151.38, 3 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 12 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Worker 1] task 12 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Master] Result task 12 from worker 1: UB=168.81 nodes=1
+[Master] Task 13 (lb=161.94, 2 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 13 (2 bounds, UB=168.81)
+[Worker 1] task 13 brancher: calls=4 strBrCalls=8 strTime=0.193415 importedReliable=0
+[Master] Result task 13 from worker 1: UB=168.81 nodes=1
+[Master] Task 14 (lb=161.94, 2 bounds, UB sent=168.81) -> worker 1
+[Worker 1] task 13 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] task 14 (2 bounds, UB=168.81)
+[Worker 1] task 14 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Master] Result task 14 from worker 1: UB=168.81 nodes=1
+
+========== LOAD BALANCING ==========
+Donation requests sent : 0
+Empty replies          : 0
+Donations received     : 0
+Nodes donated          : 0
+Pruned at dispatch     : 0
+Incumbent relays       : 0
+Tasks retried / failed : 0 / 0
+Worker 1 idle (parked) s : 0.00
+====================================
+
+========== RESULTS ==========
+Task 1 (worker 1): Optimal solution found  UB=168.81  nodes=477
+Task 2 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 3 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 4 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 5 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 6 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 7 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 8 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 9 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 10 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 11 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 12 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 13 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Task 14 (worker 1): Optimal solution found  UB=168.81  nodes=1
+Pruned at dispatch : 0
+Best objective     : 168.81
+=============================
+
+========== PER-TASK REPORT ==========
+Task  Worker Processed Created   Termination    LocalObj  LocalBound Outcome
+1     1      477       515       tree exhausted 168.8     exhausted  OPTIMAL (new incumbent)
+2     1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+3     1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+4     1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+5     1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+6     1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+7     1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+8     1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+9     1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+10    1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+11    1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+12    1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+13    1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+14    1      1         1         tree exhausted 168.8     exhausted  PRUNED BY INCUMBENT
+[Worker 1] task 14 done: nodes=1 hadInc=1 finalUB=168.81 updates received=0 published=0
+[Worker 1] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 1] timing: wall=24.2677 idleFirst=1.52943 idle=0.000263161 idleEnd=8.415e-06 comm=0.00233711 task=22.7371 setup=0.0217168 tree=22.7092 teardown=0.00609863 process=22.7035 brancher=6.12943 failed=0 nlp=22.557 nlpSB=6.12341 cpu=22.7356 solves=797 solvesSB=232 iters=14573 itersSB=3946 nodes=490 tasks=14
+BnbParMPI: best solution value = 168.8071
+BnbParMPI: best bound estimate = 168.8071
+BnbParMPI: gap = 0.0000
+BnbParMPI: gap percentage = 0.0000%
+BnbParMPI: wall time used (s) = 24.27
+BnbParMPI: process time used (s) = 24.26
+BnbParMPI: status of branch-and-bound: Optimal solution found
+
+RESULT instance=squfl025-025 np=2 status=OPTIMAL obj=168.8071384 bound=168.8071384 gap=0 nodes=504 tasks=14 ramp_nodes=14 ramp_time=1.53 wall=24.27

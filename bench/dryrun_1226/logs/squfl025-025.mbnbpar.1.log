@@ -1,0 +1,354 @@
+# taskset -c 0,2,4,6,8,10,12,14 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbpar --threads 8 --log_level 4 --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/squfl025-025.nl
+Environment: User provided options:
+  threads = 8
+  log_level = 4
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/squfl025-025.nl
+Environment: End of user provided options.
+
+BnbPar: Using cgraph function to store non-quadratic problem.
+BnbPar: Minotaur version 0.4 patch 1 git revision v0.1
+BnbPar: NLP-based parallel branch-and-bound solver for convex MINLP
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/squfl025-025.nl
+Number of SOS constraints = 0
+Number of SOS nonzeros = 0
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+--------------------------------------------------
+|Model Statistics                                |
+|------------------------------------------------|
+| variables                                  650 |
+| binary variables                             0 |
+| general integer variables                   25 |
+| continuous variables                       625 |
+| fixed variables                              0 |
+| constraints                                650 |
+| linear constraints                         650 |
+| SOS1 constraints                             0 |
+| SOS2 constraints                             0 |
+| quadratic constraints                        0 |
+| nonlinear constraints                        0 |
+| constraints with linear terms              650 |
+| constraints with bilinear terms              0 |
+| constraints with quadratic terms             0 |
+| linear terms in constraints               1875 |
+| bilinear terms in constraints                0 |
+| square terms in constraints                  0 |
+| quadratic terms in constraints               0 |
+| objectives                                   1 |
+| linear terms in objective                   25 |
+| quadratic terms in objective                 0 |
+| Type of objective:                   quadratic |
+--------------------------------------------------
+BnbPar: Starting constraint classification
+-------------------------------
+|   Linear Constraint Types   |
+|-----------------------------|
+|Aggregation        |       0 |
+|Precedence         |       0 |
+|Variable Bound     |     625 |
+|Partitioning       |       0 |
+|Set Packing        |       0 |
+|Set Covering       |       0 |
+|Cardinality        |       0 |
+|Invariant Knapsack |       0 |
+|Equation Knapsack  |       0 |
+|Bin Packing        |       0 |
+|Knapsack           |       0 |
+|Integer Knapsack   |       0 |
+|Mixed Binary       |       0 |
+|Others             |      25 |
+-------------------------------
+------------------------------------
+|   Quadratic Constraint Types     |
+|----------------------------------|
+|Diagonal Quadratic       |       0|
+|Simple Ball              |       0|
+|Ellipsoid                |       0|
+|Complement Simple Ball   |       0|
+|Complement Ellipsoid     |       0|
+|Pure Bilinear            |       0|
+|SOC Representable        |       0|
+------------------------------------
+BnbPar: Finished constraint classification
+BnbPar: objective sense: minimize
+BnbPar: handlers used in presolve:
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+Presolver: Presolving ... 
+Presolver: major iteration 0
+Presolver: Finished presolving.
+LinearHandler: Statistics for presolve by Linear Handler:
+LinearHandler: Number of iterations           = 2
+LinearHandler: Time taken in initial presolve = 0.00
+LinearHandler: Time taken in node presolves   = 0.00
+LinearHandler: Number of variables deleted    = 0
+LinearHandler: Number of constraints deleted  = 0
+LinearHandler: Number of vars set to binary   = 0
+LinearHandler: Number of vars set to integer  = 0
+LinearHandler: Times variables tightened      = 625
+LinearHandler: Times constraints tightened    = 0
+LinearHandler: Times coefficients improved    = 0
+LinearHandler: Times binary variable relaxed  = 0
+LinearHandler: Changes in nodes               = 0
+NlPresHandler: Statistics for presolve by NlPresHandler:
+NlPresHandler: Number of iterations           = 1
+NlPresHandler: Time taken in initial presolve = 0.00
+NlPresHandler: Time taken in node presolves   = 0.00
+NlPresHandler: Number of variables deleted    = 0
+NlPresHandler: Number of constraints deleted  = 0
+NlPresHandler: Number of constraints relaxed  = 0
+NlPresHandler: Number of perspective reform.  = 0
+NlPresHandler: Times variables tightened      = 0
+NlPresHandler: Times constraints tightened    = 0
+NlPresHandler: Times coefficients improved    = 0
+NlPresHandler: Times quad. changed to conic   = 0
+NlPresHandler: Changes in nodes               = 0
+Presolver: Modifying debug solution.
+--------------------------------------------------
+|Model Statistics                                |
+|------------------------------------------------|
+| variables                                  650 |
+| binary variables                            25 |
+| general integer variables                    0 |
+| continuous variables                       625 |
+| fixed variables                              0 |
+| constraints                                650 |
+| linear constraints                         650 |
+| SOS1 constraints                             0 |
+| SOS2 constraints                             0 |
+| quadratic constraints                        0 |
+| nonlinear constraints                        0 |
+| constraints with linear terms              650 |
+| constraints with bilinear terms              0 |
+| constraints with quadratic terms             0 |
+| linear terms in constraints               1875 |
+| bilinear terms in constraints                0 |
+| square terms in constraints                  0 |
+| quadratic terms in constraints               0 |
+| objectives                                   1 |
+| linear terms in objective                   25 |
+| quadratic terms in objective                 0 |
+| Type of objective:                   quadratic |
+--------------------------------------------------
+-------------------------------
+|   Linear Constraint Types   |
+|-----------------------------|
+|Aggregation        |       0 |
+|Precedence         |       0 |
+|Variable Bound     |     625 |
+|Partitioning       |       0 |
+|Set Packing        |       0 |
+|Set Covering       |       0 |
+|Cardinality        |       0 |
+|Invariant Knapsack |       0 |
+|Equation Knapsack  |       0 |
+|Bin Packing        |       0 |
+|Knapsack           |       0 |
+|Integer Knapsack   |       0 |
+|Mixed Binary       |       0 |
+|Others             |      25 |
+-------------------------------
+------------------------------------
+|   Quadratic Constraint Types     |
+|----------------------------------|
+|Diagonal Quadratic       |       0|
+|Simple Ball              |       0|
+|Ellipsoid                |       0|
+|Complement Simple Ball   |       0|
+|Complement Ellipsoid     |       0|
+|Pure Bilinear            |       0|
+|SOC Representable        |       0|
+------------------------------------
+Number of processors = 8
+**Works in parallel with a thread-safe NLP solver only (e.g. IPOPT with MA97)**
+BnbPar: handlers used:
+BnbPar: RCHandler (Reduced Cost Strengthening)
+BnbPar: IntVarHandler (Handling integrality of variables).
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+BnbPar: setting reliability threshhold to 2
+BnbPar: setting reliability maxdepth to 3
+BnbPar: reliability branching iteration limit = 25
+BnbPar: brancher used = ParReliabilityBrancher
+BnbPar: handlers used:
+BnbPar: RCHandler (Reduced Cost Strengthening)
+BnbPar: IntVarHandler (Handling integrality of variables).
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+BnbPar: setting reliability threshhold to 2
+BnbPar: setting reliability maxdepth to 3
+BnbPar: reliability branching iteration limit = 25
+BnbPar: brancher used = ParReliabilityBrancher
+BnbPar: handlers used:
+BnbPar: RCHandler (Reduced Cost Strengthening)
+BnbPar: IntVarHandler (Handling integrality of variables).
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+BnbPar: setting reliability threshhold to 2
+BnbPar: setting reliability maxdepth to 3
+BnbPar: reliability branching iteration limit = 25
+BnbPar: brancher used = ParReliabilityBrancher
+BnbPar: handlers used:
+BnbPar: RCHandler (Reduced Cost Strengthening)
+BnbPar: IntVarHandler (Handling integrality of variables).
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+BnbPar: setting reliability threshhold to 2
+BnbPar: setting reliability maxdepth to 3
+BnbPar: reliability branching iteration limit = 25
+BnbPar: brancher used = ParReliabilityBrancher
+BnbPar: handlers used:
+BnbPar: RCHandler (Reduced Cost Strengthening)
+BnbPar: IntVarHandler (Handling integrality of variables).
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+BnbPar: setting reliability threshhold to 2
+BnbPar: setting reliability maxdepth to 3
+BnbPar: reliability branching iteration limit = 25
+BnbPar: brancher used = ParReliabilityBrancher
+BnbPar: handlers used:
+BnbPar: RCHandler (Reduced Cost Strengthening)
+BnbPar: IntVarHandler (Handling integrality of variables).
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+BnbPar: setting reliability threshhold to 2
+BnbPar: setting reliability maxdepth to 3
+BnbPar: reliability branching iteration limit = 25
+BnbPar: brancher used = ParReliabilityBrancher
+BnbPar: handlers used:
+BnbPar: RCHandler (Reduced Cost Strengthening)
+BnbPar: IntVarHandler (Handling integrality of variables).
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+BnbPar: setting reliability threshhold to 2
+BnbPar: setting reliability maxdepth to 3
+BnbPar: reliability branching iteration limit = 25
+BnbPar: brancher used = ParReliabilityBrancher
+BnbPar: handlers used:
+BnbPar: RCHandler (Reduced Cost Strengthening)
+BnbPar: IntVarHandler (Handling integrality of variables).
+BnbPar: LinearHandler (Handling linear constraints)
+BnbPar: NlPresHandler (presolving nonlinear constraints).
+BnbPar: setting reliability threshhold to 2
+BnbPar: setting reliability maxdepth to 3
+BnbPar: reliability branching iteration limit = 25
+BnbPar: brancher used = ParReliabilityBrancher
+ParBranchAndBound: starting branch-and-bound using 8 out of 8 processors
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+ParBranchAndBound: ramp-up time = 2.97
+ 
+---------------------------------------------------------------------------------------
+ CPU(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem
+---------------------------------------------------------------------------------------
+   0.0       0.0             -inf          inf         inf              0             0
+   5.1       4.6       6.8196e+01          inf         inf             87            88
+  10.1       8.6       7.3615e+01   2.4444e+02    6.99e+01            255           240
+  15.3      12.7       1.2364e+02   1.7863e+02    3.08e+01            423           376
+  20.5      16.8       1.4287e+02   1.6881e+02    1.54e+01            583           336
+  25.7      20.9       1.6125e+02   1.6881e+02    4.48e+00            743           250
+ParBranchAndBound: stopping branch-and-bound
+ParBranchAndBound: nodes processed = 834
+ParBranchAndBound: nodes created   = 999
+ParBranchAndBound: nodes processed by thread 0 = 105
+ParBranchAndBound: nodes processed by thread 1 = 103
+ParBranchAndBound: nodes processed by thread 2 = 105
+ParBranchAndBound: nodes processed by thread 3 = 105
+ParBranchAndBound: nodes processed by thread 4 = 104
+ParBranchAndBound: nodes processed by thread 5 = 105
+ParBranchAndBound: nodes processed by thread 6 = 103
+ParBranchAndBound: nodes processed by thread 7 = 103
+ParBranchAndBound: time taken by thread 0 = 2.05e+01
+ParBranchAndBound: time taken by thread 1 = 1.88e+01
+ParBranchAndBound: time taken by thread 2 = 2.04e+01
+ParBranchAndBound: time taken by thread 3 = 1.94e+01
+ParBranchAndBound: time taken by thread 4 = 1.91e+01
+ParBranchAndBound: time taken by thread 5 = 1.95e+01
+ParBranchAndBound: time taken by thread 6 = 1.91e+01
+ParBranchAndBound: time taken by thread 7 = 1.91e+01
+ParBranchAndBound: idle time of thread 0 = 1.93e+00
+ParBranchAndBound: idle time of thread 1 = 3.65e+00
+ParBranchAndBound: idle time of thread 2 = 2.00e+00
+ParBranchAndBound: idle time of thread 3 = 2.96e+00
+ParBranchAndBound: idle time of thread 4 = 3.36e+00
+ParBranchAndBound: idle time of thread 5 = 2.88e+00
+ParBranchAndBound: idle time of thread 6 = 3.35e+00
+ParBranchAndBound: idle time of thread 7 = 3.29e+00
+---------------------------------------------------------------------------------------
+ParBranchAndBound: iterations = 107
+SolutionPool: Number of solutions found = 9
+SolutionPool: Time first solution found = 8.22e+00
+SolutionPool: Time best solution found  = 1.58e+01
+BnbPar: _ipopt: total calls            = 947
+BnbPar: _ipopt: calls to Optimize      = 8
+BnbPar: _ipopt: calls to ReOptimize    = 939
+BnbPar: _ipopt: strong branching calls = 114
+BnbPar: _ipopt: total time in solving  = 1.95e+02
+BnbPar: _ipopt: total time in presolve = 3.29e-02
+BnbPar: _ipopt: time in str branching  = 2.66e+00
+BnbPar: _ipopt: total iterations       = 16169
+BnbPar: _ipopt: strong br iterations   = 1720
+Worker 0 brancher stats:
+reliability brancher: times called                = 66
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 50
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 1.13e+00
+Worker 1 brancher stats:
+reliability brancher: times called                = 59
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 0
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 0.00e+00
+Worker 2 brancher stats:
+reliability brancher: times called                = 63
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 48
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 1.15e+00
+Worker 3 brancher stats:
+reliability brancher: times called                = 64
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 8
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 1.72e-01
+Worker 4 brancher stats:
+reliability brancher: times called                = 62
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 0
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 0.00e+00
+Worker 5 brancher stats:
+reliability brancher: times called                = 63
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 8
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 2.13e-01
+Worker 6 brancher stats:
+reliability brancher: times called                = 67
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 0
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 0.00e+00
+Worker 7 brancher stats:
+reliability brancher: times called                = 55
+reliability brancher: no. of problems in engine   = 0
+reliability brancher: times relaxation solved     = 0
+reliability brancher: times bounds changed        = 0
+reliability brancher: time in solving relaxations = 0.00e+00
+BnbPar: best solution value = 168.8071
+BnbPar: best bound estimate from remaining nodes = inf
+BnbPar: gap = 0.0000
+BnbPar: gap percentage = 0.0000
+BnbPar: wall time used (s) = 23.28
+BnbPar: process time used (s) = 28.64
+BnbPar: status of branch-and-bound: Optimal solution found

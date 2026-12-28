@@ -1,0 +1,94 @@
+# mpirun -np 2 -x MPI_TASKS_PER_WORKER -x MPI_TIMING -x MPI_HANG_GRACE=120 --bind-to none /home/nayan/Desktop/minotaurMPI/minotaur/bench/measure_20261227/pin_rank.sh /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbparmpi --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+[DEBUG] MPI Rank = 0/2, PID = 125311
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+Environment: End of user provided options.
+
+BnbParMPI: Minotaur MPI Distributed Solver (Version 0.4 patch 1 git revision v0.1)
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+[DEBUG] MPI Rank = 1/2, PID = 125312
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+Environment: End of user provided options.
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+BnbParMPI: Executing on 2 MPI ranks
+Presolver: Presolving ... 
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+[Master] partitioning
+[Worker 1] ready
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Worker 1] task 0 (0 bounds, UB=inf)
+[Master] 1 subproblems after 1 relaxations, incumbent=inf
+[Master] 1 subproblems, 1 workers, initial UB=inf, donation ON
+[Master] Task 0 (lb=119090.34, 0 bounds, UB sent=inf) -> worker 1
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] Incumbent update 141242.97 from worker 1, relaying
+[Worker 1] found incumbent 141242.97
+[Master] Incumbent update 130346.42 from worker 1, relaying
+[Worker 1] found incumbent 130346.42
+[Master] Incumbent update 130087.59 from worker 1, relaying
+[Worker 1] found incumbent 130087.59
+[Master] Incumbent update 129579.88 from worker 1, relaying
+[Worker 1] found incumbent 129579.88
+[Worker 1] task 0 brancher: calls=3815 strBrCalls=360 strTime=3.76 importedReliable=0
+[Worker 1] task 0 done: nodes=4890 hadInc=0 finalUB=129579.88 updates received=0 published=4
+[Worker 1] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 1] timing: wall=57.6149 idleFirst=0.0123733 idle=0 idleEnd=2.5359e-05 comm=0.00770055 task=57.6025 setup=0.000724855 tree=57.6005 teardown=0.00134684 process=57.5644 brancher=3.90822 failed=0 nlp=56.4803 nlpSB=3.76002 cpu=57.6012 solves=5250 solvesSB=360 iters=82136 itersSB=5449 nodes=4890 tasks=1
+[Master] Result task 0 from worker 1: UB=129579.88 nodes=4890
+
+========== LOAD BALANCING ==========
+Donation requests sent : 0
+Empty replies          : 0
+Donations received     : 0
+Nodes donated          : 0
+Pruned at dispatch     : 0
+Incumbent relays       : 0
+Tasks retried / failed : 0 / 0
+Worker 1 idle (parked) s : 0.00
+====================================
+
+========== RESULTS ==========
+Task 0 (worker 1): Optimal solution found  UB=129579.88  nodes=4890
+Pruned at dispatch : 0
+Best objective     : 129579.88
+=============================
+
+========== PER-TASK REPORT ==========
+Task  Worker Processed Created   Termination    LocalObj  LocalBound Outcome
+0     1      4890      7631      tree exhausted 1.296e+05 exhausted  OPTIMAL (new incumbent)
+BnbParMPI: best solution value = 129579.8783
+BnbParMPI: best bound estimate = 129579.8783
+BnbParMPI: gap = 0.0000
+BnbParMPI: gap percentage = 0.0000%
+BnbParMPI: wall time used (s) = 57.61
+BnbParMPI: process time used (s) = 57.59
+BnbParMPI: status of branch-and-bound: Optimal solution found
+
+RESULT instance=slay10m np=2 status=OPTIMAL obj=129579.8783 bound=129579.8783 gap=0 nodes=4891 tasks=1 wall=57.62

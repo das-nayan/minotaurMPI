@@ -1,0 +1,205 @@
+# mpirun -np 2 -x MPI_TASKS_PER_WORKER -x MPI_TIMING -x MPI_HANG_GRACE=120 --bind-to none /home/nayan/Desktop/minotaurMPI/minotaur/bench/measure_20261227/pin_rank.sh /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbparmpi --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+[DEBUG] MPI Rank = 0/2, PID = 164617
+[DEBUG] MPI Rank = 1/2, PID = 164618
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+Environment: End of user provided options.
+
+BnbParMPI: Minotaur MPI Distributed Solver (Version 0.4 patch 1 git revision v0.1)
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+Environment: End of user provided options.
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/slay10m.nl
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+BnbParMPI: Executing on 2 MPI ranks
+Presolver: Presolving ... 
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+[Master] partitioning
+Presolver: Finished presolving.
+[Worker 1] ready
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Worker 1] task 11 (4 bounds, UB=inf)
+[Master] 14 subproblems after 13 relaxations, incumbent=inf
+[Master] 14 subproblems, 1 workers, initial UB=inf, donation ON
+[Master] Task 11 (lb=119090.34, 4 bounds, UB sent=inf) -> worker 1
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] Incumbent update 289947.86 from worker 1, relaying
+[Worker 1] found incumbent 289947.86
+IpoptEngine: error reported.
+IpoptEngine: EngineUnknownStatus
+reliability brancher: unexpected engine status. status = 11
+[Worker 1] found incumbent 260907.87
+[Master] Incumbent update 260907.87 from worker 1, relaying
+[Master] Incumbent update 189018.53 from worker 1, relaying
+[Worker 1] found incumbent 189018.53
+[Master] Incumbent update 186235.41 from worker 1, relaying
+[Worker 1] found incumbent 186235.41
+[Master] Incumbent update 173282.52 from worker 1, relaying
+[Worker 1] found incumbent 173282.52
+[Worker 1] found incumbent 153694.94
+[Master] Incumbent update 153694.94 from worker 1, relaying
+[Worker 1] found incumbent 153544.31
+[Master] Incumbent update 153544.31 from worker 1, relaying
+[Worker 1] found incumbent 153353.87
+[Master] Incumbent update 153353.87 from worker 1, relaying
+[Worker 1] found incumbent 153173.65
+[Master] Incumbent update 153173.65 from worker 1, relaying
+[Worker 1] found incumbent 151481.24
+[Master] Incumbent update 151481.24 from worker 1, relaying
+[Worker 1] found incumbent 150567.84
+[Master] Incumbent update 150567.84 from worker 1, relaying
+[Worker 1] found incumbent 148440.04
+[Master] Incumbent update 148440.04 from worker 1, relaying
+[Worker 1] found incumbent 148011.39
+[Master] Incumbent update 148011.39 from worker 1, relaying
+[Worker 1] task 11 brancher: calls=9886 strBrCalls=1344 strTime=15.83 importedReliable=0
+[Master] Result task 11 from worker 1: UB=148011.39 nodes=11564
+[Master] Task 12 (lb=119090.34, 4 bounds, UB sent=148011.39) -> worker 1
+[Worker 1] task 11 done: nodes=11564 hadInc=0 finalUB=148011.39 updates received=0 published=13
+[Worker 1] task 12 (4 bounds, UB=148011.39)
+[Master] Incumbent update 141439.71 from worker 1, relaying
+[Worker 1] found incumbent 141439.71
+[Worker 1] found incumbent 138774.75
+[Master] Incumbent update 138774.75 from worker 1, relaying
+[Master] Incumbent update 138325.83 from worker 1, relaying
+[Worker 1] found incumbent 138325.83
+[Master] Incumbent update 130730.23 from worker 1, relaying
+[Worker 1] found incumbent 130730.23
+[Master] Incumbent update 130435.94 from worker 1, relaying
+[Worker 1] found incumbent 130435.94
+[Master] Incumbent update 130197.43 from worker 1, relaying
+[Worker 1] found incumbent 130197.43
+[Worker 1] found incumbent 130031.67
+[Master] Incumbent update 130031.67 from worker 1, relaying
+[Worker 1] found incumbent 129793.93
+[Master] Incumbent update 129793.93 from worker 1, relaying
+[Worker 1] found incumbent 129784.67
+[Master] Incumbent update 129784.67 from worker 1, relaying
+[Worker 1] found incumbent 129773.00
+[Master] Incumbent update 129773.00 from worker 1, relaying
+[Worker 1] found incumbent 129771.87
+[Master] Incumbent update 129771.87 from worker 1, relaying
+[Worker 1] found incumbent 129579.88
+[Master] Incumbent update 129579.88 from worker 1, relaying
+[Worker 1] task 12 brancher: calls=25641 strBrCalls=338 strTime=3.85 importedReliable=0
+[Master] Result task 12 from worker 1: UB=129579.88 nodes=39090
+[Master] Task 15 (lb=119090.34, 5 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 12 done: nodes=39090 hadInc=1 finalUB=129579.88 updates received=0 published=12
+[Worker 1] task 15 (5 bounds, UB=129579.88)
+[Worker 1] task 15 brancher: calls=9 strBrCalls=124 strTime=1.61 importedReliable=0
+[Worker 1] task 15 done: nodes=1 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Master] Result task 15 from worker 1: UB=129579.88 nodes=1
+[Master] Task 16 (lb=119090.34, 5 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 16 (5 bounds, UB=129579.88)
+[Worker 1] task 16 brancher: calls=449 strBrCalls=328 strTime=3.65 importedReliable=0
+[Master] Result task 16 from worker 1: UB=129579.88 nodes=893
+[Master] Task 17 (lb=119090.34, 5 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 16 done: nodes=893 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 17 (5 bounds, UB=129579.88)
+[Worker 1] task 17 brancher: calls=206 strBrCalls=326 strTime=3.44 importedReliable=0
+[Master] Result task 17 from worker 1: UB=129579.88 nodes=393
+[Master] Task 18 (lb=119090.34, 5 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 17 done: nodes=393 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 18 (5 bounds, UB=129579.88)
+[Worker 1] task 18 brancher: calls=2898 strBrCalls=320 strTime=3.40 importedReliable=0
+[Master] Result task 18 from worker 1: UB=129579.88 nodes=5779
+[Master] Task 3 (lb=119090.34, 2 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 18 done: nodes=5779 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 3 (2 bounds, UB=129579.88)
+[Worker 1] task 3 brancher: calls=1 strBrCalls=16 strTime=0.17 importedReliable=0
+[Worker 1] task 3 done: nodes=1 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 4 (2 bounds, UB=129579.88)
+[Master] Result task 3 from worker 1: UB=129579.88 nodes=1
+[Master] Task 4 (lb=119090.34, 2 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 4 brancher: calls=2190 strBrCalls=352 strTime=3.74 importedReliable=0
+[Master] Result task 4 from worker 1: UB=129579.88 nodes=4381
+[Master] Task 25 (lb=119100.14, 4 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 4 done: nodes=4381 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 25 (4 bounds, UB=129579.88)
+[Worker 1] task 25 brancher: calls=2492 strBrCalls=344 strTime=4.01 importedReliable=0
+[Master] Result task 25 from worker 1: UB=129579.88 nodes=4981
+[Master] Task 26 (lb=119100.14, 4 bounds, UB sent=129579.88) -> worker 1
+[Worker 1] task 25 done: nodes=4981 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] task 26 (4 bounds, UB=129579.88)
+IpoptEngine: error reported.
+IpoptEngine: EngineUnknownStatus
+reliability brancher: unexpected engine status. status = 11
+[Worker 1] task 26 brancher: calls=2362 strBrCalls=338 strTime=3.91 importedReliable=0
+[Master] Result task 26 from worker 1: UB=129579.88 nodes=4723
+
+========== LOAD BALANCING ==========
+Donation requests sent : 0
+Empty replies          : 0
+Donations received     : 0
+Nodes donated          : 0
+Pruned at dispatch     : 4
+Incumbent relays       : 0
+Tasks retried / failed : 0 / 0
+Worker 1 idle (parked) s : 0.00
+====================================
+
+========== RESULTS ==========
+Task 11 (worker 1): Optimal solution found  UB=148011.39  nodes=11564
+Task 12 (worker 1): Optimal solution found  UB=129579.88  nodes=39090
+Task 15 (worker 1): Optimal solution found  UB=129579.88  nodes=1
+Task 16 (worker 1): Optimal solution found  UB=129579.88  nodes=893
+Task 17 (worker 1): Optimal solution found  UB=129579.88  nodes=393
+Task 18 (worker 1): Optimal solution found  UB=129579.88  nodes=5779
+Task 3 (worker 1): Optimal solution found  UB=129579.88  nodes=1
+Task 4 (worker 1): Optimal solution found  UB=129579.88  nodes=4381
+Task 25 (worker 1): Optimal solution found  UB=129579.88  nodes=4981
+Task 26 (worker 1): Optimal solution found  UB=129579.88  nodes=4723
+Pruned at dispatch : 4
+Best objective     : 129579.88
+=============================
+
+========== PER-TASK REPORT ==========
+Task  Worker Processed Created   Termination    LocalObj  LocalBound Outcome
+11    1      11564     19773     tree exhausted 1.48e+05  exhausted  OPTIMAL (new incumbent)
+12    1      39090     51283     tree exhausted 1.296e+05 exhausted  OPTIMAL (new incumbent)
+15    1      1         1         tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+16    1      893       893       tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+17    1      393       393       tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+18    1      5779      5779      tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+3     1      1         1         tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+4     1      4381      4381      tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+25    1      4981      4981      tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+26    1      4723      4723      tree exhausted 1.296e+05 exhausted  PRUNED BY INCUMBENT
+[Worker 1] task 26 done: nodes=4723 hadInc=1 finalUB=129579.88 updates received=0 published=0
+[Worker 1] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 1] timing: wall=971.442 idleFirst=0.167476 idle=0.000228235 idleEnd=2.4668e-05 comm=0.130734 task=971.274 setup=0.00477351 tree=971.263 teardown=0.00599528 process=970.529 brancher=45.0552 failed=0 nlp=957.265 nlpSB=43.588 cpu=971.131 solves=75630 solvesSB=3830 iters=1385976 itersSB=63514 nodes=71806 tasks=10
+BnbParMPI: best solution value = 129579.8783
+BnbParMPI: best bound estimate = 129579.8783
+BnbParMPI: gap = 0.0000
+BnbParMPI: gap percentage = 0.0000%
+BnbParMPI: wall time used (s) = 971.44
+BnbParMPI: process time used (s) = 971.09
+BnbParMPI: status of branch-and-bound: Optimal solution found
+
+RESULT instance=slay10m np=2 status=OPTIMAL obj=129579.8783 bound=129579.8783 gap=0 nodes=71819 tasks=10 wall=971.44

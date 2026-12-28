@@ -1,0 +1,67 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/batchs201210m.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/batchs201210m.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/batchs201210m.nl
+AMPLInterface: problem type is MINLP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+No of variables: 558, integer variables: 251, binary variables: 0, constraints: 2327
+mbnb: objective sense: minimize
+mbnb: time after constraint classification = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+mbnb: time after presolve = 0.01
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+     7         7       2.2700e+06          inf         inf              3             4      0
+    12        12       2.2700e+06          inf         inf             13            14      0
+    17        17       2.2700e+06   2.3001e+06    1.31e+00            105            82      1
+    22        22       2.2700e+06   2.3001e+06    1.31e+00            158            53      1
+    27        27       2.2700e+06   2.3001e+06    1.31e+00            253           140      1
+    32        32       2.2700e+06   2.3001e+06    1.31e+00            352           229      1
+    37        37       2.2700e+06   2.3001e+06    1.31e+00            445           310      1
+    42        42       2.2700e+06   2.3001e+06    1.31e+00            527           382      1
+    47        47       2.2700e+06   2.3001e+06    1.31e+00            601           442      1
+    52        52       2.2825e+06   2.2965e+06    6.11e-01            673           484      2
+    57        57       2.2850e+06   2.2965e+06    5.01e-01            748           521      2
+    62        62       2.2875e+06   2.2959e+06    3.64e-01            826           545      3
+    67        68       2.2888e+06   2.2959e+06    3.07e-01            899           536      3
+    73        73       2.2903e+06   2.2956e+06    2.30e-01            972           499      4
+    78        78       2.2920e+06   2.2956e+06    1.57e-01           1048           465      4
+    83        83       2.2934e+06   2.2956e+06    9.65e-02           1123           420      4
+    88        88       2.2943e+06   2.2953e+06    4.47e-02           1196           351      5
+    93        93       2.2949e+06   2.2953e+06    1.77e-02           1260           291      5
+    98        98       2.2953e+06   2.2953e+06    3.51e-03           1326           225      5
+    98        98              inf   2.2953e+06    0.00e+00           1551             0      5
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 1332
+BranchAndBound: nodes created   = 1551
+mbnb: best solution value = 2295348.6740
+mbnb: best bound estimate from remaining nodes = inf
+mbnb: gap = 0.0000
+mbnb: gap percentage = 0.0000
+mbnb: cpu time used (s) = 98.23
+mbnb: wall time used (s) = 98.27
+mbnb: status of branch-and-bound = Optimal solution found

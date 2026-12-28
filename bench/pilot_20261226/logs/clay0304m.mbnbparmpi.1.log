@@ -1,0 +1,1309 @@
+# mpirun -np 8 -x MPI_HANG_GRACE=120 --bind-to none /home/nayan/Desktop/minotaurMPI/minotaur/bench/pilot_20261226/pin_rank.sh /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbparmpi --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+[DEBUG] MPI Rank = 0/8, PID = 38812
+[DEBUG] MPI Rank = 1/8, PID = 38813
+[DEBUG] MPI Rank = 2/8, PID = 38814
+[DEBUG] MPI Rank = 4/8, PID = 38816
+[DEBUG] MPI Rank = 5/8, PID = 38817
+[DEBUG] MPI Rank = 7/8, PID = 38822
+[DEBUG] MPI Rank = 3/8, PID = 38815
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+BnbParMPI: Minotaur MPI Distributed Solver (Version 0.4 patch 1 git revision v0.1)
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+[DEBUG] MPI Rank = 6/8, PID = 38818
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+BnbParMPI: Executing on 8 MPI ranks
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+Presolver: Finished presolving.
+[Worker 7] ready
+[Master] partitioning
+[Worker 4] ready
+[Worker 6] ready
+[Worker 3] ready
+[Worker 1] ready
+[Worker 5] ready
+[Worker 2] ready
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] 14 subproblems after 13 relaxations, incumbent=inf
+[Master] 14 subproblems, 7 workers, initial UB=inf, donation ON
+[Master] Task 24 (lb=-0.00, 7 bounds, UB sent=inf) -> worker 1
+[Master] Task 16 (lb=-0.00, 6 bounds, UB sent=inf) -> worker 2
+[Worker 1] task 24 (7 bounds, UB=inf)
+[Master] Task 4 (lb=-0.00, 2 bounds, UB sent=inf) -> worker 3
+[Master] Task 2 (lb=-0.00, 1 bounds, UB sent=inf) -> worker 4
+[Master] Task 25 (lb=2160.00, 8 bounds, UB sent=inf) -> worker 5
+[Master] Task 26 (lb=2160.00, 8 bounds, UB sent=inf) -> worker 6
+[Master] Task 17 (lb=2160.00, 6 bounds, UB sent=inf) -> worker 7
+[Worker 5] task 25 (8 bounds, UB=inf)
+[Worker 2] task 16 (6 bounds, UB=inf)
+[Worker 3] task 4 (2 bounds, UB=inf)
+[Worker 4] task 2 (1 bounds, UB=inf)
+[Worker 7] task 17 (6 bounds, UB=inf)
+[Worker 6] task 26 (8 bounds, UB=inf)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Worker 4] task 2 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 4] task 2 done: nodes=1 hadInc=0 finalUB=inf updates received=0 published=0
+[Worker 4] task 18 (6 bounds, UB=inf)
+[Master] Result task 2 from worker 4: UB=inf nodes=1
+[Master] Task 18 (lb=2160.00, 6 bounds, UB sent=inf) -> worker 4
+[Master] Incumbent update 59002.57 from worker 3, relaying
+[Worker 3] found incumbent 59002.57
+[Worker 4] using incumbent 59002.57
+[Worker 1] using incumbent 59002.57
+[Worker 2] using incumbent 59002.57
+[Worker 7] using incumbent 59002.57
+[Worker 5] using incumbent 59002.57
+[Worker 6] task 26 brancher: calls=11 strBrCalls=44 strTime=0.71 importedReliable=0
+[Worker 6] task 26 done: nodes=23 hadInc=0 finalUB=inf updates received=0 published=0
+[Master] Result task 26 from worker 6: UB=inf nodes=23
+[Master] Task 11 (lb=5013.07, 5 bounds, UB sent=59002.57) -> worker 6
+[Worker 6] task 11 (5 bounds, UB=59002.57)
+[Worker 1] task 24 brancher: calls=22 strBrCalls=50 strTime=0.49 importedReliable=0
+[Worker 1] task 24 done: nodes=45 hadInc=0 finalUB=59002.57 updates received=1 published=0
+[Master] Result task 24 from worker 1: UB=59002.57 nodes=45
+[Master] Task 12 (lb=5013.07, 5 bounds, UB sent=59002.57) -> worker 1
+[Worker 1] task 12 (5 bounds, UB=59002.57)
+[Worker 7] task 17 brancher: calls=38 strBrCalls=48 strTime=0.46 importedReliable=0
+[Worker 7] task 17 done: nodes=64 hadInc=0 finalUB=59002.57 updates received=1 published=0
+[Master] Result task 17 from worker 7: UB=59002.57 nodes=64
+[Master] Task 21 (lb=26830.73, 5 bounds, UB sent=59002.57) -> worker 7
+[Worker 7] task 21 (5 bounds, UB=59002.57)
+[Worker 5] task 25 brancher: calls=29 strBrCalls=48 strTime=0.49 importedReliable=0
+[Worker 5] task 25 done: nodes=59 hadInc=0 finalUB=59002.57 updates received=1 published=0
+[Master] Result task 25 from worker 5: UB=59002.57 nodes=59
+[Master] Task 22 (lb=26830.73, 5 bounds, UB sent=59002.57) -> worker 5
+[Worker 5] task 22 (5 bounds, UB=59002.57)
+[Worker 4] found incumbent 58456.39
+[Master] Incumbent update 58456.39 from worker 4, relaying
+[Worker 2] found incumbent 58918.07
+[Worker 3] using incumbent 58456.39
+[Worker 2] using incumbent 58456.39
+[Worker 7] using incumbent 58456.39
+[Worker 1] using incumbent 58456.39
+[Worker 4] task 18 brancher: calls=74 strBrCalls=44 strTime=0.41 importedReliable=0
+[Worker 4] task 18 done: nodes=143 hadInc=0 finalUB=58456.39 updates received=1 published=1
+[Master] Result task 18 from worker 4: UB=58456.39 nodes=143
+[Master] Task 19 (lb=28802.91, 5 bounds, UB sent=58456.39) -> worker 4
+[Worker 4] task 19 (5 bounds, UB=58456.39)
+[Worker 5] using incumbent 58456.39
+[Worker 6] using incumbent 58456.39
+[Worker 1] task 12 brancher: calls=21 strBrCalls=52 strTime=0.51 importedReliable=0
+[Worker 1] task 12 done: nodes=41 hadInc=1 finalUB=58456.39 updates received=1 published=0
+[Worker 1] task 20 (5 bounds, UB=58456.39)
+[Master] Result task 12 from worker 1: UB=58456.39 nodes=41
+[Master] Task 20 (lb=28802.91, 5 bounds, UB sent=58456.39) -> worker 1
+[Worker 6] task 11 brancher: calls=29 strBrCalls=58 strTime=0.55 importedReliable=0
+[Master] Result task 11 from worker 6: UB=58456.39 nodes=55
+[Master] REQ_DONATE -> worker 1 (1 parked)
+[Worker 6] task 11 done: nodes=55 hadInc=1 finalUB=58456.39 updates received=1 published=0
+  donated node lb=28802.92 path bounds=2
+  donated node lb=28802.92 path bounds=3
+  donated node lb=28802.92 path bounds=5
+  donated node lb=28802.92 path bounds=6
+  donated node lb=28802.92 path bounds=7
+  donated node lb=28802.92 path bounds=8
+[Worker 1] donated 6 nodes, 7 open left
+[Master] DONATE 6 from worker 1, pool=6
+[Master] Task 1000005 (lb=28802.92, 13 bounds, UB sent=58456.39) -> worker 6
+[Worker 6] task 1000005 (13 bounds, UB=58456.39)
+[Worker 6] task 1000005 brancher: calls=1 strBrCalls=30 strTime=0.33 importedReliable=0
+[Worker 6] task 1000005 done: nodes=3 hadInc=1 finalUB=58456.39 updates received=0 published=0
+[Master] Result task 1000005 from worker 6: UB=58456.39 nodes=3
+[Master] Task 1000002 (lb=28802.92, 10 bounds, UB sent=58456.39) -> worker 6
+[Worker 6] task 1000002 (10 bounds, UB=58456.39)
+[Master] Incumbent update 40929.58 from worker 4, relaying
+[Worker 4] found incumbent 40929.58
+[Worker 6] task 1000002 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000002 from worker 6: UB=58456.39 nodes=1
+[Master] Task 1000001 (lb=28802.92, 8 bounds, UB sent=40929.58) -> worker 6
+[Worker 6] task 1000002 done: nodes=1 hadInc=1 finalUB=58456.39 updates received=0 published=0
+[Worker 6] task 1000001 (8 bounds, UB=40929.58)
+[Worker 2] task 16 brancher: calls=128 strBrCalls=50 strTime=0.47 importedReliable=0
+[Worker 2] task 16 done: nodes=250 hadInc=0 finalUB=58456.39 updates received=2 published=1
+[Master] Result task 16 from worker 2: UB=58456.39 nodes=250
+[Master] Task 1000000 (lb=28802.92, 7 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000000 (7 bounds, UB=40929.58)
+[Worker 2] task 1000000 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000000 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000003 (lb=28802.92, 11 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000000 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 2] task 1000003 (11 bounds, UB=40929.58)
+[Worker 2] task 1000003 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000003 from worker 2: UB=40929.58 nodes=1
+[Worker 2] task 1000003 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Task 1000004 (lb=28802.92, 12 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000004 (12 bounds, UB=40929.58)
+[Worker 2] task 1000004 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000004 from worker 2: UB=40929.58 nodes=1
+[Master] REQ_DONATE -> worker 3 (1 parked)
+[Worker 2] task 1000004 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+  donated node lb=23691.76 path bounds=13
+  donated node lb=24311.47 path bounds=14
+  donated node lb=24655.49 path bounds=13
+  donated node lb=25015.73 path bounds=11
+  donated node lb=25015.73 path bounds=11
+  donated node lb=25015.73 path bounds=12
+  donated node lb=25015.73 path bounds=12
+  donated node lb=25015.73 path bounds=13
+  donated node lb=25094.61 path bounds=12
+  donated node lb=25094.61 path bounds=13
+  donated node lb=25472.66 path bounds=6
+  donated node lb=25472.66 path bounds=7
+  donated node lb=25472.66 path bounds=8
+  donated node lb=25472.66 path bounds=9
+  donated node lb=25472.66 path bounds=10
+  donated node lb=25472.66 path bounds=11
+[Worker 3] donated 16 nodes, 60 open left
+[Master] DONATE 16 from worker 3, pool=16
+[Master] Task 1000006 (lb=23691.76, 15 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000006 (15 bounds, UB=40929.58)
+[Worker 7] using incumbent 40929.58
+[Worker 2] task 1000006 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000006 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000006 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000007 (lb=24311.47, 16 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000007 (16 bounds, UB=40929.58)
+[Worker 5] using incumbent 40929.58
+[Worker 2] task 1000007 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000007 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000007 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000008 (lb=24655.49, 15 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000008 (15 bounds, UB=40929.58)
+[Worker 2] task 1000008 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000008 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000008 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000012 (lb=25015.73, 14 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000012 (14 bounds, UB=40929.58)
+[Worker 2] task 1000012 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000012 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000013 (lb=25015.73, 15 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000012 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 2] task 1000013 (15 bounds, UB=40929.58)
+[Worker 2] task 1000013 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000013 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000011 (lb=25015.73, 14 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000013 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 2] task 1000011 (14 bounds, UB=40929.58)
+[Worker 2] task 1000011 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000011 from worker 2: UB=40929.58 nodes=1
+[Worker 2] task 1000011 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Task 1000009 (lb=25015.73, 13 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000009 (13 bounds, UB=40929.58)
+[Worker 2] task 1000009 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000009 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000010 (lb=25015.73, 13 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000009 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 2] task 1000010 (13 bounds, UB=40929.58)
+[Worker 3] using incumbent 40929.58
+[Worker 2] task 1000010 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000010 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000010 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000015 (lb=25094.61, 15 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000015 (15 bounds, UB=40929.58)
+[Worker 1] using incumbent 40929.58
+[Worker 2] task 1000015 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000015 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000015 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000014 (lb=25094.61, 14 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000014 (14 bounds, UB=40929.58)
+[Worker 1] task 20 brancher: calls=63 strBrCalls=54 strTime=0.55 importedReliable=0
+[Worker 1] task 20 done: nodes=93 hadInc=1 finalUB=40929.58 updates received=1 published=0
+[Master] Result task 20 from worker 1: UB=40929.58 nodes=93
+[Master] Task 1000020 (lb=25472.66, 12 bounds, UB sent=40929.58) -> worker 1
+[Worker 1] task 1000020 (12 bounds, UB=40929.58)
+[Worker 1] task 1000020 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 1] task 1000020 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 1] task 1000021 (13 bounds, UB=40929.58)
+[Master] Result task 1000020 from worker 1: UB=40929.58 nodes=1
+[Master] Task 1000021 (lb=25472.66, 13 bounds, UB sent=40929.58) -> worker 1
+[Worker 1] task 1000021 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000021 from worker 1: UB=40929.58 nodes=1
+[Master] Task 1000017 (lb=25472.66, 9 bounds, UB sent=40929.58) -> worker 1
+[Worker 1] task 1000021 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 1] task 1000017 (9 bounds, UB=40929.58)
+[Worker 1] task 1000017 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 1] task 1000017 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 1] task 1000016 (8 bounds, UB=40929.58)
+[Master] Result task 1000017 from worker 1: UB=40929.58 nodes=1
+[Master] Task 1000016 (lb=25472.66, 8 bounds, UB sent=40929.58) -> worker 1
+[Worker 1] task 1000016 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000016 from worker 1: UB=40929.58 nodes=1
+[Master] Task 1000019 (lb=25472.66, 11 bounds, UB sent=40929.58) -> worker 1
+[Worker 1] task 1000016 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 1] task 1000019 (11 bounds, UB=40929.58)
+[Worker 1] task 1000019 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 1] task 1000019 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000019 from worker 1: UB=40929.58 nodes=1
+[Master] Task 1000018 (lb=25472.66, 10 bounds, UB sent=40929.58) -> worker 1
+[Worker 1] task 1000018 (10 bounds, UB=40929.58)
+[Worker 3] task 4 brancher: calls=159 strBrCalls=104 strTime=0.91 importedReliable=0
+[Worker 3] task 4 done: nodes=256 hadInc=0 finalUB=40929.58 updates received=2 published=1
+[Master] Result task 4 from worker 3: UB=40929.58 nodes=256
+[Master] REQ_DONATE -> worker 4 (1 parked)
+  donated node lb=38676.71 path bounds=6
+  donated node lb=38676.71 path bounds=7
+  donated node lb=38676.71 path bounds=7
+  donated node lb=38676.71 path bounds=8
+  donated node lb=38676.71 path bounds=8
+  donated node lb=38676.71 path bounds=9
+  donated node lb=38676.71 path bounds=9
+  donated node lb=38676.71 path bounds=10
+  donated node lb=38676.71 path bounds=10
+  donated node lb=38676.71 path bounds=11
+  donated node lb=38676.71 path bounds=11
+  donated node lb=38676.71 path bounds=12
+  donated node lb=38676.71 path bounds=13
+  donated node lb=38676.71 path bounds=14
+  donated node lb=39396.01 path bounds=16
+  donated node lb=39396.01 path bounds=15
+[Worker 4] donated 16 nodes, 37 open left
+[Master] DONATE 16 from worker 4, pool=16
+[Master] Task 1000032 (lb=38676.71, 16 bounds, UB sent=40929.58) -> worker 3
+[Worker 3] task 1000032 (16 bounds, UB=40929.58)
+[Worker 2] task 1000014 brancher: calls=1 strBrCalls=20 strTime=0.21 importedReliable=0
+[Master] Result task 1000014 from worker 2: UB=40929.58 nodes=3
+[Master] Task 1000029 (lb=38676.71, 15 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000014 done: nodes=3 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 2] task 1000029 (15 bounds, UB=40929.58)
+[Worker 3] task 1000032 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 3] task 1000032 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000032 from worker 3: UB=40929.58 nodes=1
+[Master] Task 1000027 (lb=38676.71, 14 bounds, UB sent=40929.58) -> worker 3
+[Worker 3] task 1000027 (14 bounds, UB=40929.58)
+[Worker 3] task 1000027 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000027 from worker 3: UB=40929.58 nodes=1
+[Master] Task 1000034 (lb=38676.71, 18 bounds, UB sent=40929.58) -> worker 3
+[Worker 3] task 1000027 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 3] task 1000034 (18 bounds, UB=40929.58)
+[Worker 2] task 1000029 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000029 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000029 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000023 (lb=38676.71, 12 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000023 (12 bounds, UB=40929.58)
+[Worker 3] task 1000034 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 3] task 1000034 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 3] task 1000031 (16 bounds, UB=40929.58)
+[Master] Result task 1000034 from worker 3: UB=40929.58 nodes=1
+[Master] Task 1000031 (lb=38676.71, 16 bounds, UB sent=40929.58) -> worker 3
+[Worker 2] task 1000023 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000023 from worker 2: UB=40929.58 nodes=1
+[Master] Task 1000035 (lb=38676.71, 19 bounds, UB sent=40929.58) -> worker 2
+[Worker 2] task 1000023 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 2] task 1000035 (19 bounds, UB=40929.58)
+[Worker 3] task 1000031 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000031 from worker 3: UB=40929.58 nodes=1
+[Master] Task 1000022 (lb=38676.71, 11 bounds, UB sent=40929.58) -> worker 3
+[Worker 3] task 1000031 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 3] task 1000022 (11 bounds, UB=40929.58)
+[Worker 6] task 1000001 brancher: calls=13 strBrCalls=46 strTime=0.47 importedReliable=0
+[Master] Result task 1000001 from worker 6: UB=40929.58 nodes=27
+[Master] Task 1000028 (lb=38676.71, 14 bounds, UB sent=40929.58) -> worker 6
+[Worker 6] task 1000001 done: nodes=27 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Worker 6] task 1000028 (14 bounds, UB=40929.58)
+[Worker 1] task 1000018 brancher: calls=1 strBrCalls=28 strTime=0.30 importedReliable=0
+[Worker 1] task 1000018 done: nodes=3 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000018 from worker 1: UB=40929.58 nodes=3
+[Master] Task 1000030 (lb=38676.71, 15 bounds, UB sent=40929.58) -> worker 1
+[Worker 1] task 1000030 (15 bounds, UB=40929.58)
+[Worker 1] task 1000030 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000030 from worker 1: UB=40929.58 nodes=1
+[Worker 1] task 1000030 done: nodes=1 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Task 1000033 (lb=38676.71, 17 bounds, UB sent=40929.58) -> worker 1
+[Worker 1] task 1000033 (17 bounds, UB=40929.58)
+[Master] Incumbent update 40576.21 from worker 2, relaying
+[Worker 2] found incumbent 40576.21
+[Worker 2] found incumbent 40262.36
+[Master] Incumbent update 40262.36 from worker 2, relaying
+[Worker 4] using incumbent 40262.36
+[Worker 1] found incumbent 40576.21
+[Worker 7] using incumbent 40262.36
+[Worker 1] found incumbent 40262.36
+[Worker 2] task 1000035 brancher: calls=15 strBrCalls=18 strTime=0.18 importedReliable=0
+[Worker 2] task 1000035 done: nodes=31 hadInc=1 finalUB=40262.36 updates received=0 published=2
+[Master] Result task 1000035 from worker 2: UB=40262.36 nodes=31
+[Master] Task 1000025 (lb=38676.71, 13 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000025 (13 bounds, UB=40262.36)
+[Worker 5] using incumbent 40262.36
+[Worker 2] task 1000025 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000025 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000025 from worker 2: UB=40262.36 nodes=1
+[Master] Task 1000026 (lb=38676.71, 13 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000026 (13 bounds, UB=40262.36)
+[Worker 2] task 1000026 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000026 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000026 from worker 2: UB=40262.36 nodes=1
+[Master] Task 1000024 (lb=38676.71, 12 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000024 (12 bounds, UB=40262.36)
+[Worker 2] task 1000024 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000024 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000024 from worker 2: UB=40262.36 nodes=1
+[Master] Task 1000036 (lb=39396.01, 21 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000036 (21 bounds, UB=40262.36)
+[Worker 2] task 1000036 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000036 from worker 2: UB=40262.36 nodes=1
+[Master] Task 1000037 (lb=39396.01, 20 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000036 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 2] task 1000037 (20 bounds, UB=40262.36)
+[Worker 1] using incumbent 40262.36
+[Worker 6] found incumbent 40262.36
+[Worker 2] task 1000037 brancher: calls=2 strBrCalls=4 strTime=0.05 importedReliable=0
+[Master] Result task 1000037 from worker 2: UB=40262.36 nodes=1
+[Master] REQ_DONATE -> worker 5 (1 parked)
+[Worker 2] task 1000037 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 5] task 22 brancher: calls=121 strBrCalls=54 strTime=0.54 importedReliable=0
+[Worker 5] task 22 done: nodes=242 hadInc=1 finalUB=40262.36 updates received=4 published=0
+[Master] Result task 22 from worker 5: UB=40262.36 nodes=242
+[Master] REQ_DONATE -> worker 6 (2 parked)
+[Master] REQ_DONATE -> worker 7 (2 parked)
+  donated node lb=39348.77 path bounds=9
+  donated node lb=39348.77 path bounds=9
+  donated node lb=39348.77 path bounds=9
+  donated node lb=39348.77 path bounds=10
+  donated node lb=39348.77 path bounds=11
+[Worker 6] donated 5 nodes, 5 open left
+[Master] DONATE 5 from worker 6, pool=5
+[Master] Task 1000039 (lb=39348.77, 23 bounds, UB sent=40262.36) -> worker 2
+[Master] Task 1000042 (lb=39348.77, 25 bounds, UB sent=40262.36) -> worker 5
+[Worker 5] task 1000042 (25 bounds, UB=40262.36)
+[Worker 2] task 1000039 (23 bounds, UB=40262.36)
+  donated node lb=37018.18 path bounds=16
+  donated node lb=37018.18 path bounds=17
+  donated node lb=37018.18 path bounds=18
+  donated node lb=37393.45 path bounds=14
+  donated node lb=37393.45 path bounds=14
+  donated node lb=37393.45 path bounds=15
+  donated node lb=37393.45 path bounds=16
+  donated node lb=37393.45 path bounds=16
+  donated node lb=37393.45 path bounds=13
+  donated node lb=37393.45 path bounds=14
+  donated node lb=37393.45 path bounds=15
+  donated node lb=37393.45 path bounds=13
+  donated node lb=37393.45 path bounds=12
+  donated node lb=37393.45 path bounds=12
+  donated node lb=37393.45 path bounds=13
+  donated node lb=37393.45 path bounds=13
+[Worker 7] donated 16 nodes, 64 open left
+[Master] DONATE 16 from worker 7, pool=19
+[Worker 3] task 1000022 brancher: calls=17 strBrCalls=36 strTime=0.36 importedReliable=0
+[Worker 3] task 1000022 done: nodes=31 hadInc=1 finalUB=40929.58 updates received=0 published=0
+[Master] Result task 1000022 from worker 3: UB=40929.58 nodes=31
+[Master] Task 1000043 (lb=37018.18, 21 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000043 (21 bounds, UB=40262.36)
+[Worker 5] task 1000042 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 5] task 1000042 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000042 from worker 5: UB=40262.36 nodes=1
+[Master] Task 1000044 (lb=37018.18, 22 bounds, UB sent=40262.36) -> worker 5
+[Worker 5] task 1000044 (22 bounds, UB=40262.36)
+[Worker 2] task 1000039 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000039 from worker 2: UB=40262.36 nodes=1
+[Worker 2] task 1000039 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Task 1000045 (lb=37018.18, 23 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000045 (23 bounds, UB=40262.36)
+[Worker 4] task 19 brancher: calls=114 strBrCalls=58 strTime=0.56 importedReliable=0
+[Master] Result task 19 from worker 4: UB=40262.36 nodes=186
+[Master] Task 1000048 (lb=37393.45, 20 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 19 done: nodes=186 hadInc=1 finalUB=40262.36 updates received=2 published=1
+[Worker 4] task 1000048 (20 bounds, UB=40262.36)
+[Worker 4] task 1000048 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000048 from worker 4: UB=40262.36 nodes=1
+[Master] Task 1000047 (lb=37393.45, 19 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000048 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000047 (19 bounds, UB=40262.36)
+[Worker 1] task 1000033 brancher: calls=19 strBrCalls=20 strTime=0.20 importedReliable=0
+[Worker 1] task 1000033 done: nodes=39 hadInc=1 finalUB=40262.36 updates received=1 published=2
+[Master] Result task 1000033 from worker 1: UB=40262.36 nodes=39
+[Master] Task 1000049 (lb=37393.45, 21 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000049 (21 bounds, UB=40262.36)
+[Worker 6] using incumbent 40262.36
+[Worker 1] task 1000049 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 1] task 1000049 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000049 from worker 1: UB=40262.36 nodes=1
+[Worker 1] task 1000046 (19 bounds, UB=40262.36)
+[Master] Task 1000046 (lb=37393.45, 19 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000046 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 1] task 1000046 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000046 from worker 1: UB=40262.36 nodes=1
+[Master] Task 1000050 (lb=37393.45, 21 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000050 (21 bounds, UB=40262.36)
+[Worker 3] task 1000043 brancher: calls=1 strBrCalls=4 strTime=0.05 importedReliable=0
+[Worker 3] task 1000043 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000043 from worker 3: UB=40262.36 nodes=3
+[Master] Task 1000052 (lb=37393.45, 19 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000052 (19 bounds, UB=40262.36)
+[Worker 2] task 1000045 brancher: calls=1 strBrCalls=4 strTime=0.05 importedReliable=0
+[Worker 2] task 1000045 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000045 from worker 2: UB=40262.36 nodes=3
+[Master] Task 1000051 (lb=37393.45, 18 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000051 (18 bounds, UB=40262.36)
+[Worker 3] task 1000052 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 3] task 1000052 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 3] task 1000053 (20 bounds, UB=40262.36)
+[Master] Result task 1000052 from worker 3: UB=40262.36 nodes=1
+[Master] Task 1000053 (lb=37393.45, 20 bounds, UB sent=40262.36) -> worker 3
+[Worker 2] task 1000051 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000051 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000051 from worker 2: UB=40262.36 nodes=1
+[Master] Task 1000054 (lb=37393.45, 18 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000054 (18 bounds, UB=40262.36)
+[Worker 5] task 1000044 brancher: calls=1 strBrCalls=8 strTime=0.11 importedReliable=0
+[Worker 5] task 1000044 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000044 from worker 5: UB=40262.36 nodes=3
+[Worker 5] task 1000055 (17 bounds, UB=40262.36)
+[Master] Task 1000055 (lb=37393.45, 17 bounds, UB sent=40262.36) -> worker 5
+[Worker 2] task 1000054 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000054 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000054 from worker 2: UB=40262.36 nodes=1
+[Master] Task 1000056 (lb=37393.45, 17 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000056 (17 bounds, UB=40262.36)
+[Worker 2] task 1000056 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000056 from worker 2: UB=40262.36 nodes=1
+[Master] Task 1000058 (lb=37393.45, 18 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000056 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 2] task 1000058 (18 bounds, UB=40262.36)
+[Worker 5] task 1000055 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 5] task 1000055 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 5] task 1000057 (18 bounds, UB=40262.36)
+[Master] Result task 1000055 from worker 5: UB=40262.36 nodes=1
+[Master] Task 1000057 (lb=37393.45, 18 bounds, UB sent=40262.36) -> worker 5
+[Worker 4] task 1000047 brancher: calls=1 strBrCalls=12 strTime=0.14 importedReliable=0
+[Master] Result task 1000047 from worker 4: UB=40262.36 nodes=3
+[Worker 4] task 1000047 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Task 1000041 (lb=39348.77, 24 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000041 (24 bounds, UB=40262.36)
+[Worker 1] task 1000050 brancher: calls=1 strBrCalls=4 strTime=0.06 importedReliable=0
+[Master] Result task 1000050 from worker 1: UB=40262.36 nodes=3
+[Master] Task 1000040 (lb=39348.77, 23 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000050 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 1] task 1000040 (23 bounds, UB=40262.36)
+[Worker 1] task 1000040 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000040 from worker 1: UB=40262.36 nodes=1
+[Master] Task 1000038 (lb=39348.77, 23 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000040 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 1] task 1000038 (23 bounds, UB=40262.36)
+[Worker 4] task 1000041 brancher: calls=1 strBrCalls=2 strTime=0.03 importedReliable=0
+[Master] Result task 1000041 from worker 4: UB=40262.36 nodes=1
+[Master] REQ_DONATE -> worker 1 (1 parked)
+[Worker 4] task 1000041 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 1] task 1000038 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000038 from worker 1: UB=40262.36 nodes=1
+[Master] REQ_DONATE -> worker 2 (2 parked)
+[Master] REQ_DONATE -> worker 3 (2 parked)
+[Worker 1] task 1000038 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 6] task 1000028 brancher: calls=35 strBrCalls=32 strTime=0.34 importedReliable=0
+[Master] Result task 1000028 from worker 6: UB=40262.36 nodes=63
+[Master] REQ_DONATE -> worker 5 (3 parked)
+[Worker 6] task 1000028 done: nodes=63 hadInc=1 finalUB=40262.36 updates received=1 published=1
+[Worker 3] task 1000053 brancher: calls=2 strBrCalls=8 strTime=0.11 importedReliable=0
+[Worker 3] task 1000053 done: nodes=5 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000053 from worker 3: UB=40262.36 nodes=5
+[Master] REQ_DONATE -> worker 7 (3 parked)
+[Worker 5] task 1000057 brancher: calls=1 strBrCalls=8 strTime=0.09 importedReliable=0
+[Worker 5] task 1000057 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000057 from worker 5: UB=40262.36 nodes=3
+  donated node lb=38210.05 path bounds=8
+  donated node lb=38210.05 path bounds=9
+  donated node lb=38210.05 path bounds=10
+  donated node lb=38210.05 path bounds=10
+  donated node lb=38210.05 path bounds=11
+  donated node lb=38210.05 path bounds=11
+  donated node lb=38210.05 path bounds=12
+  donated node lb=38210.05 path bounds=9
+  donated node lb=38221.28 path bounds=17
+  donated node lb=38221.28 path bounds=17
+  donated node lb=38221.28 path bounds=17
+  donated node lb=38221.28 path bounds=17
+  donated node lb=38221.28 path bounds=17
+  donated node lb=38221.28 path bounds=18
+  donated node lb=38221.28 path bounds=18
+  donated node lb=38221.28 path bounds=18
+[Worker 7] donated 16 nodes, 42 open left
+[Master] DONATE 16 from worker 7, pool=16
+[Master] Task 1000061 (lb=38210.05, 15 bounds, UB sent=40262.36) -> worker 4
+[Master] Task 1000062 (lb=38210.05, 15 bounds, UB sent=40262.36) -> worker 1
+[Master] Task 1000060 (lb=38210.05, 14 bounds, UB sent=40262.36) -> worker 6
+[Worker 6] task 1000060 (14 bounds, UB=40262.36)
+[Worker 5] task 1000064 (16 bounds, UB=40262.36)
+[Worker 4] task 1000061 (15 bounds, UB=40262.36)
+[Worker 3] task 1000063 (16 bounds, UB=40262.36)
+[Master] Task 1000063 (lb=38210.05, 16 bounds, UB sent=40262.36) -> worker 3
+[Master] Task 1000064 (lb=38210.05, 16 bounds, UB sent=40262.36) -> worker 5
+[Worker 1] task 1000062 (15 bounds, UB=40262.36)
+[Worker 6] task 1000060 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 4] task 1000061 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 6] task 1000060 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000060 from worker 6: UB=40262.36 nodes=1
+[Master] Task 1000065 (lb=38210.05, 17 bounds, UB sent=40262.36) -> worker 6
+[Worker 4] task 1000061 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000061 from worker 4: UB=40262.36 nodes=1
+[Worker 4] task 1000059 (13 bounds, UB=40262.36)
+[Master] Task 1000059 (lb=38210.05, 13 bounds, UB sent=40262.36) -> worker 4
+[Worker 6] task 1000065 (17 bounds, UB=40262.36)
+[Worker 2] task 1000058 brancher: calls=1 strBrCalls=16 strTime=0.17 importedReliable=0
+[Worker 2] task 1000058 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 2] task 1000066 (14 bounds, UB=40262.36)
+[Master] Result task 1000058 from worker 2: UB=40262.36 nodes=3
+[Master] Task 1000066 (lb=38210.05, 14 bounds, UB sent=40262.36) -> worker 2
+[Worker 1] task 1000062 brancher: calls=1 strBrCalls=18 strTime=0.21 importedReliable=0
+[Worker 1] task 1000062 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000062 from worker 1: UB=40262.36 nodes=3
+[Worker 1] task 1000071 (22 bounds, UB=40262.36)
+[Master] Task 1000071 (lb=38221.28, 22 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000071 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 1] task 1000071 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000071 from worker 1: UB=40262.36 nodes=1
+[Master] Task 1000074 (lb=38221.28, 23 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000074 (23 bounds, UB=40262.36)
+[Worker 5] task 1000064 brancher: calls=1 strBrCalls=22 strTime=0.23 importedReliable=0
+[Worker 5] task 1000064 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000064 from worker 5: UB=40262.36 nodes=3
+[Master] Task 1000067 (lb=38221.28, 22 bounds, UB sent=40262.36) -> worker 5
+[Worker 5] task 1000067 (22 bounds, UB=40262.36)
+[Worker 3] task 1000063 brancher: calls=1 strBrCalls=22 strTime=0.27 importedReliable=0
+[Worker 3] task 1000063 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000063 from worker 3: UB=40262.36 nodes=3
+[Master] Task 1000069 (lb=38221.28, 22 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000069 (22 bounds, UB=40262.36)
+[Worker 3] task 1000069 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 3] task 1000069 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000069 from worker 3: UB=40262.36 nodes=1
+[Master] Task 1000068 (lb=38221.28, 22 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000068 (22 bounds, UB=40262.36)
+[Worker 3] task 1000068 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000068 from worker 3: UB=40262.36 nodes=1
+[Worker 3] task 1000068 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Task 1000073 (lb=38221.28, 23 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000073 (23 bounds, UB=40262.36)
+[Worker 3] task 1000073 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000073 from worker 3: UB=40262.36 nodes=1
+[Worker 3] task 1000073 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 3] task 1000070 (22 bounds, UB=40262.36)
+[Master] Task 1000070 (lb=38221.28, 22 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000070 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 3] task 1000070 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000070 from worker 3: UB=40262.36 nodes=1
+[Master] Task 1000072 (lb=38221.28, 23 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000072 (23 bounds, UB=40262.36)
+[Worker 6] task 1000065 brancher: calls=1 strBrCalls=26 strTime=0.30 importedReliable=0
+[Worker 6] task 1000065 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000065 from worker 6: UB=40262.36 nodes=3
+[Master] REQ_DONATE -> worker 1 (1 parked)
+[Worker 3] task 1000072 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000072 from worker 3: UB=40262.36 nodes=1
+[Master] REQ_DONATE -> worker 2 (2 parked)
+[Worker 3] task 1000072 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000059 brancher: calls=5 strBrCalls=22 strTime=0.25 importedReliable=0
+[Worker 4] task 1000059 done: nodes=11 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000059 from worker 4: UB=40262.36 nodes=11
+[Master] REQ_DONATE -> worker 5 (3 parked)
+[Worker 1] task 1000074 brancher: calls=1 strBrCalls=8 strTime=0.11 importedReliable=0
+[Worker 1] task 1000074 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000074 from worker 1: UB=40262.36 nodes=3
+[Master] REQ_DONATE -> worker 7 (4 parked)
+[Worker 5] task 1000067 brancher: calls=1 strBrCalls=8 strTime=0.12 importedReliable=0
+[Worker 5] task 1000067 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000067 from worker 5: UB=40262.36 nodes=3
+  donated node lb=38263.66 path bounds=11
+  donated node lb=38263.66 path bounds=11
+  donated node lb=38263.66 path bounds=11
+  donated node lb=38263.66 path bounds=11
+  donated node lb=38263.66 path bounds=12
+  donated node lb=38263.66 path bounds=12
+  donated node lb=38263.66 path bounds=13
+  donated node lb=38263.66 path bounds=12
+  donated node lb=38263.66 path bounds=7
+  donated node lb=38284.15 path bounds=6
+  donated node lb=38419.92 path bounds=9
+  donated node lb=38419.92 path bounds=10
+  donated node lb=38419.92 path bounds=11
+  donated node lb=38419.92 path bounds=11
+  donated node lb=38553.69 path bounds=5
+  donated node lb=38553.69 path bounds=6
+[Worker 7] donated 16 nodes, 30 open left
+[Master] DONATE 16 from worker 7, pool=16
+[Master] Task 1000075 (lb=38263.66, 16 bounds, UB sent=40262.36) -> worker 6
+[Master] Task 1000079 (lb=38263.66, 17 bounds, UB sent=40262.36) -> worker 3
+[Worker 5] task 1000077 (16 bounds, UB=40262.36)
+[Worker 6] task 1000075 (16 bounds, UB=40262.36)
+[Worker 4] task 1000081 (18 bounds, UB=40262.36)
+[Worker 1] task 1000076 (16 bounds, UB=40262.36)
+[Master] Task 1000081 (lb=38263.66, 18 bounds, UB sent=40262.36) -> worker 4
+[Master] Task 1000076 (lb=38263.66, 16 bounds, UB sent=40262.36) -> worker 1
+[Master] Task 1000077 (lb=38263.66, 16 bounds, UB sent=40262.36) -> worker 5
+[Worker 3] task 1000079 (17 bounds, UB=40262.36)
+[Worker 6] task 1000075 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 1] task 1000076 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 6] task 1000075 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000075 from worker 6: UB=40262.36 nodes=1
+[Master] Task 1000080 (lb=38263.66, 17 bounds, UB sent=40262.36) -> worker 6
+[Worker 6] task 1000080 (17 bounds, UB=40262.36)
+[Worker 1] task 1000076 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000076 from worker 1: UB=40262.36 nodes=1
+[Master] Task 1000078 (lb=38263.66, 16 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000078 (16 bounds, UB=40262.36)
+[Worker 2] task 1000066 brancher: calls=10 strBrCalls=28 strTime=0.32 importedReliable=0
+[Worker 2] task 1000066 done: nodes=21 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000066 from worker 2: UB=40262.36 nodes=21
+[Master] Task 1000082 (lb=38263.66, 17 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000082 (17 bounds, UB=40262.36)
+[Worker 2] task 1000082 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 2] task 1000082 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000082 from worker 2: UB=40262.36 nodes=1
+[Worker 2] task 1000083 (12 bounds, UB=40262.36)
+[Master] Task 1000083 (lb=38263.66, 12 bounds, UB sent=40262.36) -> worker 2
+[Worker 4] task 1000081 brancher: calls=1 strBrCalls=16 strTime=0.19 importedReliable=0
+[Worker 4] task 1000081 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000081 from worker 4: UB=40262.36 nodes=3
+[Master] Task 1000084 (lb=38284.15, 11 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000084 (11 bounds, UB=40262.36)
+[Worker 3] task 1000079 brancher: calls=1 strBrCalls=20 strTime=0.20 importedReliable=0
+[Master] Result task 1000079 from worker 3: UB=40262.36 nodes=3
+[Master] Task 1000086 (lb=38419.92, 15 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000079 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 3] task 1000086 (15 bounds, UB=40262.36)
+[Worker 5] task 1000077 brancher: calls=1 strBrCalls=20 strTime=0.20 importedReliable=0
+[Worker 5] task 1000077 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000077 from worker 5: UB=40262.36 nodes=3
+[Master] Task 1000087 (lb=38419.92, 16 bounds, UB sent=40262.36) -> worker 5
+[Worker 5] task 1000087 (16 bounds, UB=40262.36)
+[Worker 4] task 1000084 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000084 from worker 4: UB=40262.36 nodes=1
+[Worker 4] task 1000084 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Task 1000085 (lb=38419.92, 14 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000085 (14 bounds, UB=40262.36)
+[Worker 6] task 1000080 brancher: calls=1 strBrCalls=20 strTime=0.23 importedReliable=0
+[Master] Result task 1000080 from worker 6: UB=40262.36 nodes=3
+[Master] Task 1000088 (lb=38419.92, 16 bounds, UB sent=40262.36) -> worker 6
+[Worker 6] task 1000080 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 6] task 1000088 (16 bounds, UB=40262.36)
+[Worker 4] task 1000085 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000085 from worker 4: UB=40262.36 nodes=1
+[Master] Task 1000089 (lb=38553.69, 10 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000085 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000089 (10 bounds, UB=40262.36)
+[Worker 4] task 1000089 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000089 from worker 4: UB=40262.36 nodes=1
+[Master] Task 1000090 (lb=38553.69, 11 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000089 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000090 (11 bounds, UB=40262.36)
+[Worker 4] task 1000090 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000090 from worker 4: UB=40262.36 nodes=1
+[Master] REQ_DONATE -> worker 1 (1 parked)
+[Worker 4] task 1000090 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 1] task 1000078 brancher: calls=1 strBrCalls=26 strTime=0.33 importedReliable=0
+[Master] Result task 1000078 from worker 1: UB=40262.36 nodes=3
+[Master] REQ_DONATE -> worker 2 (2 parked)
+[Master] REQ_DONATE -> worker 3 (2 parked)
+[Worker 1] task 1000078 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 5] task 1000087 brancher: calls=1 strBrCalls=16 strTime=0.17 importedReliable=0
+[Worker 5] task 1000087 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000087 from worker 5: UB=40262.36 nodes=3
+[Master] REQ_DONATE -> worker 6 (3 parked)
+[Worker 3] task 1000086 brancher: calls=1 strBrCalls=18 strTime=0.20 importedReliable=0
+[Master] Result task 1000086 from worker 3: UB=40262.36 nodes=3
+[Master] REQ_DONATE -> worker 7 (3 parked)
+[Worker 3] task 1000086 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+  donated node lb=38553.69 path bounds=12
+  donated node lb=38553.69 path bounds=12
+  donated node lb=38553.69 path bounds=13
+  donated node lb=38553.69 path bounds=13
+  donated node lb=38553.69 path bounds=14
+  donated node lb=38553.69 path bounds=14
+  donated node lb=38553.69 path bounds=15
+  donated node lb=38553.69 path bounds=15
+  donated node lb=38553.69 path bounds=12
+  donated node lb=38811.63 path bounds=7
+  donated node lb=38811.63 path bounds=8
+  donated node lb=38811.63 path bounds=9
+  donated node lb=38811.63 path bounds=6
+  donated node lb=39096.68 path bounds=10
+  donated node lb=39096.68 path bounds=9
+  donated node lb=39223.66 path bounds=8
+[Worker 7] donated 16 nodes, 16 open left
+[Master] DONATE 16 from worker 7, pool=16
+[Worker 1] task 1000098 (20 bounds, UB=40262.36)
+[Worker 5] task 1000095 (19 bounds, UB=40262.36)
+[Master] Task 1000094 (lb=38553.69, 18 bounds, UB sent=40262.36) -> worker 4
+[Master] Task 1000098 (lb=38553.69, 20 bounds, UB sent=40262.36) -> worker 1
+[Master] Task 1000095 (lb=38553.69, 19 bounds, UB sent=40262.36) -> worker 5
+[Master] Task 1000092 (lb=38553.69, 17 bounds, UB sent=40262.36) -> worker 3
+[Worker 4] task 1000094 (18 bounds, UB=40262.36)
+[Worker 3] task 1000092 (17 bounds, UB=40262.36)
+[Worker 6] task 1000088 brancher: calls=1 strBrCalls=20 strTime=0.21 importedReliable=0
+[Worker 6] task 1000088 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 6] task 1000096 (19 bounds, UB=40262.36)
+[Master] Result task 1000088 from worker 6: UB=40262.36 nodes=3
+[Master] Task 1000096 (lb=38553.69, 19 bounds, UB sent=40262.36) -> worker 6
+[Worker 3] task 1000092 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000092 from worker 3: UB=40262.36 nodes=1
+[Master] Task 1000097 (lb=38553.69, 20 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000092 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 3] task 1000097 (20 bounds, UB=40262.36)
+[Worker 4] task 1000094 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 5] task 1000095 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000094 from worker 4: UB=40262.36 nodes=1
+[Master] Task 1000093 (lb=38553.69, 18 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000094 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000093 (18 bounds, UB=40262.36)
+[Worker 5] task 1000095 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000095 from worker 5: UB=40262.36 nodes=1
+[Master] Task 1000091 (lb=38553.69, 17 bounds, UB sent=40262.36) -> worker 5
+[Worker 5] task 1000091 (17 bounds, UB=40262.36)
+[Worker 1] task 1000098 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000098 from worker 1: UB=40262.36 nodes=1
+[Master] Task 1000099 (lb=38553.69, 17 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000098 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 1] task 1000099 (17 bounds, UB=40262.36)
+[Worker 3] task 1000097 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000097 from worker 3: UB=40262.36 nodes=1
+[Master] Task 1000102 (lb=38811.63, 14 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000097 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 3] task 1000102 (14 bounds, UB=40262.36)
+[Worker 4] task 1000093 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000093 from worker 4: UB=40262.36 nodes=1
+[Master] Task 1000101 (lb=38811.63, 13 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000093 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000101 (13 bounds, UB=40262.36)
+[Worker 1] task 1000099 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000099 from worker 1: UB=40262.36 nodes=1
+[Master] Task 1000100 (lb=38811.63, 12 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000099 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 1] task 1000100 (12 bounds, UB=40262.36)
+[Worker 1] task 1000100 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000100 from worker 1: UB=40262.36 nodes=1
+[Master] Task 1000103 (lb=38811.63, 11 bounds, UB sent=40262.36) -> worker 1
+[Worker 1] task 1000100 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 1] task 1000103 (11 bounds, UB=40262.36)
+[Worker 4] task 1000101 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 4] task 1000101 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000104 (15 bounds, UB=40262.36)
+[Master] Result task 1000101 from worker 4: UB=40262.36 nodes=1
+[Master] Task 1000104 (lb=39096.68, 15 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000104 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000104 from worker 4: UB=40262.36 nodes=1
+[Master] Task 1000105 (lb=39096.68, 14 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000104 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000105 (14 bounds, UB=40262.36)
+[Worker 4] task 1000105 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000105 from worker 4: UB=40262.36 nodes=1
+[Master] Task 1000106 (lb=39223.66, 13 bounds, UB sent=40262.36) -> worker 4
+[Worker 4] task 1000105 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 4] task 1000106 (13 bounds, UB=40262.36)
+[Worker 4] task 1000106 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Worker 4] task 1000106 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000106 from worker 4: UB=40262.36 nodes=1
+[Worker 6] task 1000096 brancher: calls=1 strBrCalls=20 strTime=0.25 importedReliable=0
+[Worker 6] task 1000096 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000096 from worker 6: UB=40262.36 nodes=3
+[Master] REQ_DONATE -> worker 1 (2 parked)
+[Worker 5] task 1000091 brancher: calls=1 strBrCalls=24 strTime=0.31 importedReliable=0
+[Master] Result task 1000091 from worker 5: UB=40262.36 nodes=3
+[Master] REQ_DONATE -> worker 3 (3 parked)
+[Worker 5] task 1000091 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 3] task 1000102 brancher: calls=2 strBrCalls=24 strTime=0.27 importedReliable=0
+[Master] Result task 1000102 from worker 3: UB=40262.36 nodes=5
+[Worker 3] task 1000102 done: nodes=5 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] REQ_DONATE -> worker 7 (4 parked)
+  donated node lb=39622.96 path bounds=15
+  donated node lb=39622.96 path bounds=17
+  donated node lb=39622.96 path bounds=16
+  donated node lb=39622.96 path bounds=12
+  donated node lb=39622.96 path bounds=14
+  donated node lb=39622.96 path bounds=15
+  donated node lb=39622.96 path bounds=17
+[Master] DONATE 7 from worker 7, pool=7
+[Master] Task 1000108 (lb=39622.96, 22 bounds, UB sent=40262.36) -> worker 4
+[Master] Task 1000107 (lb=39622.96, 20 bounds, UB sent=40262.36) -> worker 6
+[Master] Task 1000109 (lb=39622.96, 21 bounds, UB sent=40262.36) -> worker 5
+[Master] Task 1000113 (lb=39622.96, 22 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000113 (22 bounds, UB=40262.36)
+[Worker 7] donated 7 nodes, 7 open left
+[Worker 5] task 1000109 (21 bounds, UB=40262.36)
+[Worker 4] task 1000108 (22 bounds, UB=40262.36)
+[Worker 6] task 1000107 (20 bounds, UB=40262.36)
+[Worker 2] task 1000083 brancher: calls=20 strBrCalls=30 strTime=0.35 importedReliable=0
+[Master] Result task 1000083 from worker 2: UB=40262.36 nodes=41
+[Master] Task 1000112 (lb=39622.96, 20 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000083 done: nodes=41 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 2] task 1000112 (20 bounds, UB=40262.36)
+[Worker 2] task 1000112 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000112 from worker 2: UB=40262.36 nodes=1
+[Master] Task 1000111 (lb=39622.96, 19 bounds, UB sent=40262.36) -> worker 2
+[Worker 2] task 1000112 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 2] task 1000111 (19 bounds, UB=40262.36)
+[Worker 3] task 1000113 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000113 from worker 3: UB=40262.36 nodes=1
+[Master] Task 1000110 (lb=39622.96, 17 bounds, UB sent=40262.36) -> worker 3
+[Worker 3] task 1000113 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 3] task 1000110 (17 bounds, UB=40262.36)
+[Worker 4] task 1000108 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000108 from worker 4: UB=40262.36 nodes=1
+[Worker 4] task 1000108 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 5] task 1000109 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000109 from worker 5: UB=40262.36 nodes=1
+[Master] REQ_DONATE -> worker 2 (2 parked)
+[Worker 5] task 1000109 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 6] task 1000107 brancher: calls=0 strBrCalls=0 strTime=0.00 importedReliable=0
+[Master] Result task 1000107 from worker 6: UB=40262.36 nodes=1
+[Master] REQ_DONATE -> worker 3 (3 parked)
+[Worker 6] task 1000107 done: nodes=1 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 7] task 21 brancher: calls=241 strBrCalls=58 strTime=0.58 importedReliable=0
+[Worker 7] task 21 done: nodes=411 hadInc=1 finalUB=40262.36 updates received=4 published=0
+[Master] Result task 21 from worker 7: UB=40262.36 nodes=411
+[Worker 3] task 1000110 brancher: calls=1 strBrCalls=16 strTime=0.16 importedReliable=0
+[Master] Result task 1000110 from worker 3: UB=40262.36 nodes=3
+[Worker 3] task 1000110 done: nodes=3 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 1] task 1000103 brancher: calls=12 strBrCalls=36 strTime=0.42 importedReliable=0
+[Worker 1] task 1000103 done: nodes=25 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Master] Result task 1000103 from worker 1: UB=40262.36 nodes=25
+[Worker 2] task 1000111 brancher: calls=7 strBrCalls=20 strTime=0.22 importedReliable=0
+[Master] Result task 1000111 from worker 2: UB=40262.36 nodes=15
+[Worker 2] task 1000111 done: nodes=15 hadInc=1 finalUB=40262.36 updates received=0 published=0
+[Worker 7] terminating, donated 71 nodes in total, at most 1 sends pending
+[Worker 5] terminating, donated 0 nodes in total, at most 1 sends pending
+[Worker 2] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 1] terminating, donated 6 nodes in total, at most 2 sends pending
+[Worker 3] terminating, donated 16 nodes in total, at most 2 sends pending
+[Worker 6] terminating, donated 5 nodes in total, at most 2 sends pending
+
+========== LOAD BALANCING ==========
+Donation requests sent : 25
+Empty replies          : 16
+Donations received     : 9
+Nodes donated          : 114
+Pruned at dispatch     : 0
+Incumbent relays       : 30
+Tasks retried / failed : 0 / 0
+Worker 1 idle (parked) s : 0.35
+Worker 2 idle (parked) s : 0.09
+Worker 3 idle (parked) s : 0.45
+Worker 4 idle (parked) s : 1.13
+Worker 5 idle (parked) s : 0.57
+Worker 6 idle (parked) s : 1.29
+Worker 7 idle (parked) s : 0.28
+====================================
+
+========== RESULTS ==========
+[Worker 4] terminating, donated 16 nodes in total, at most 2 sends pending
+Task 2 (worker 4): Detected infeasibility  UB=inf  nodes=1
+Task 26 (worker 6): Detected infeasibility  UB=inf  nodes=23
+Task 24 (worker 1): Optimal solution found  UB=59002.57  nodes=45
+Task 17 (worker 7): Optimal solution found  UB=59002.57  nodes=64
+Task 25 (worker 5): Optimal solution found  UB=59002.57  nodes=59
+Task 18 (worker 4): Optimal solution found  UB=58456.39  nodes=143
+Task 12 (worker 1): Optimal solution found  UB=58456.39  nodes=41
+Task 11 (worker 6): Optimal solution found  UB=58456.39  nodes=55
+Task 1000005 (worker 6): Optimal solution found  UB=58456.39  nodes=3
+Task 1000002 (worker 6): Optimal solution found  UB=58456.39  nodes=1
+Task 16 (worker 2): Optimal solution found  UB=58456.39  nodes=250
+Task 1000000 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000003 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000004 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000006 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000007 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000008 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000012 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000013 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000011 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000009 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000010 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000015 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 20 (worker 1): Optimal solution found  UB=40929.58  nodes=93
+Task 1000020 (worker 1): Optimal solution found  UB=40929.58  nodes=1
+Task 1000021 (worker 1): Optimal solution found  UB=40929.58  nodes=1
+Task 1000017 (worker 1): Optimal solution found  UB=40929.58  nodes=1
+Task 1000016 (worker 1): Optimal solution found  UB=40929.58  nodes=1
+Task 1000019 (worker 1): Optimal solution found  UB=40929.58  nodes=1
+Task 4 (worker 3): Optimal solution found  UB=40929.58  nodes=256
+Task 1000014 (worker 2): Optimal solution found  UB=40929.58  nodes=3
+Task 1000032 (worker 3): Optimal solution found  UB=40929.58  nodes=1
+Task 1000027 (worker 3): Optimal solution found  UB=40929.58  nodes=1
+Task 1000029 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000034 (worker 3): Optimal solution found  UB=40929.58  nodes=1
+Task 1000023 (worker 2): Optimal solution found  UB=40929.58  nodes=1
+Task 1000031 (worker 3): Optimal solution found  UB=40929.58  nodes=1
+Task 1000001 (worker 6): Optimal solution found  UB=40929.58  nodes=27
+Task 1000018 (worker 1): Optimal solution found  UB=40929.58  nodes=3
+Task 1000030 (worker 1): Optimal solution found  UB=40929.58  nodes=1
+Task 1000035 (worker 2): Optimal solution found  UB=40262.36  nodes=31
+Task 1000025 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000026 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000024 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000036 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000037 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 22 (worker 5): Optimal solution found  UB=40262.36  nodes=242
+Task 1000022 (worker 3): Optimal solution found  UB=40929.58  nodes=31
+Task 1000042 (worker 5): Optimal solution found  UB=40262.36  nodes=1
+Task 1000039 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 19 (worker 4): Optimal solution found  UB=40262.36  nodes=186
+Task 1000048 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000033 (worker 1): Optimal solution found  UB=40262.36  nodes=39
+Task 1000049 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000046 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000043 (worker 3): Optimal solution found  UB=40262.36  nodes=3
+Task 1000045 (worker 2): Optimal solution found  UB=40262.36  nodes=3
+Task 1000052 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000051 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000044 (worker 5): Optimal solution found  UB=40262.36  nodes=3
+Task 1000054 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000056 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000055 (worker 5): Optimal solution found  UB=40262.36  nodes=1
+Task 1000047 (worker 4): Optimal solution found  UB=40262.36  nodes=3
+Task 1000050 (worker 1): Optimal solution found  UB=40262.36  nodes=3
+Task 1000040 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000041 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000038 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000028 (worker 6): Optimal solution found  UB=40262.36  nodes=63
+Task 1000053 (worker 3): Optimal solution found  UB=40262.36  nodes=5
+Task 1000057 (worker 5): Optimal solution found  UB=40262.36  nodes=3
+Task 1000060 (worker 6): Optimal solution found  UB=40262.36  nodes=1
+Task 1000061 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000058 (worker 2): Optimal solution found  UB=40262.36  nodes=3
+Task 1000062 (worker 1): Optimal solution found  UB=40262.36  nodes=3
+Task 1000071 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000064 (worker 5): Optimal solution found  UB=40262.36  nodes=3
+Task 1000063 (worker 3): Optimal solution found  UB=40262.36  nodes=3
+Task 1000069 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000068 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000073 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000070 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000065 (worker 6): Optimal solution found  UB=40262.36  nodes=3
+Task 1000072 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000059 (worker 4): Optimal solution found  UB=40262.36  nodes=11
+Task 1000074 (worker 1): Optimal solution found  UB=40262.36  nodes=3
+Task 1000067 (worker 5): Optimal solution found  UB=40262.36  nodes=3
+Task 1000075 (worker 6): Optimal solution found  UB=40262.36  nodes=1
+Task 1000076 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000066 (worker 2): Optimal solution found  UB=40262.36  nodes=21
+Task 1000082 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000081 (worker 4): Optimal solution found  UB=40262.36  nodes=3
+Task 1000079 (worker 3): Optimal solution found  UB=40262.36  nodes=3
+Task 1000077 (worker 5): Optimal solution found  UB=40262.36  nodes=3
+Task 1000084 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000080 (worker 6): Optimal solution found  UB=40262.36  nodes=3
+Task 1000085 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000089 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000090 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000078 (worker 1): Optimal solution found  UB=40262.36  nodes=3
+Task 1000087 (worker 5): Optimal solution found  UB=40262.36  nodes=3
+Task 1000086 (worker 3): Optimal solution found  UB=40262.36  nodes=3
+Task 1000088 (worker 6): Optimal solution found  UB=40262.36  nodes=3
+Task 1000092 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000094 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000095 (worker 5): Optimal solution found  UB=40262.36  nodes=1
+Task 1000098 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000097 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000093 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000099 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000100 (worker 1): Optimal solution found  UB=40262.36  nodes=1
+Task 1000101 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000104 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000105 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000106 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000096 (worker 6): Optimal solution found  UB=40262.36  nodes=3
+Task 1000091 (worker 5): Optimal solution found  UB=40262.36  nodes=3
+Task 1000102 (worker 3): Optimal solution found  UB=40262.36  nodes=5
+Task 1000083 (worker 2): Optimal solution found  UB=40262.36  nodes=41
+Task 1000112 (worker 2): Optimal solution found  UB=40262.36  nodes=1
+Task 1000113 (worker 3): Optimal solution found  UB=40262.36  nodes=1
+Task 1000108 (worker 4): Optimal solution found  UB=40262.36  nodes=1
+Task 1000109 (worker 5): Optimal solution found  UB=40262.36  nodes=1
+Task 1000107 (worker 6): Optimal solution found  UB=40262.36  nodes=1
+Task 21 (worker 7): Optimal solution found  UB=40262.36  nodes=411
+Task 1000110 (worker 3): Optimal solution found  UB=40262.36  nodes=3
+Task 1000103 (worker 1): Optimal solution found  UB=40262.36  nodes=25
+Task 1000111 (worker 2): Optimal solution found  UB=40262.36  nodes=15
+Pruned at dispatch : 0
+Best objective     : 40262.36
+=============================
+
+========== PER-TASK REPORT ==========
+Task  Worker Processed Created   Termination    LocalObj  LocalBound Outcome
+2     4      1         1         tree exhausted, no solution Infinity  exhausted  INFEASIBLE (no engine problems)
+26    6      23        23        tree exhausted, no solution Infinity  exhausted  INFEASIBLE (no engine problems)
+24    1      45        45        tree exhausted 5.9e+04   exhausted  INFEASIBLE (no engine problems)
+17    7      64        77        tree exhausted 5.9e+04   exhausted  INFEASIBLE (no engine problems)
+25    5      59        59        tree exhausted 5.9e+04   exhausted  INFEASIBLE (no engine problems)
+18    4      143       149       tree exhausted 5.846e+04 exhausted  OPTIMAL (new incumbent)
+12    1      41        41        tree exhausted 5.846e+04 exhausted  PRUNED BY INCUMBENT
+11    6      55        55        tree exhausted 5.846e+04 exhausted  PRUNED BY INCUMBENT
+1000005 6      3         3         tree exhausted 5.846e+04 exhausted  PRUNED BY INCUMBENT
+1000002 6      1         1         tree exhausted 5.846e+04 exhausted  PRUNED BY INCUMBENT
+16    2      250       257       tree exhausted 5.846e+04 exhausted  OPTIMAL (new incumbent)
+1000000 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000003 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000004 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000006 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000007 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000008 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000012 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000013 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000011 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000009 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000010 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000015 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+20    1      93        125       tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000020 1      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000021 1      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000017 1      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000016 1      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000019 1      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+4     3      256       319       tree exhausted 4.093e+04 exhausted  OPTIMAL (new incumbent)
+1000014 2      3         3         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000032 3      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000027 3      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000029 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000034 3      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000023 2      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000031 3      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000001 6      27        27        tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000018 1      3         3         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000030 1      1         1         tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000035 2      31        31        tree exhausted 4.026e+04 exhausted  OPTIMAL (new incumbent)
+1000025 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000026 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000024 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000036 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000037 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+22    5      242       243       tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000022 3      31        31        tree exhausted 4.093e+04 exhausted  PRUNED BY INCUMBENT
+1000042 5      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000039 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+19    4      186       229       tree exhausted 4.026e+04 exhausted  OPTIMAL (new incumbent)
+1000048 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000033 1      39        39        tree exhausted 4.026e+04 exhausted  OPTIMAL (new incumbent)
+1000049 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000046 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000043 3      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000045 2      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000052 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000051 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000044 5      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000054 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000056 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000055 5      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000047 4      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000050 1      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000040 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000041 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000038 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000028 6      63        71        tree exhausted 4.026e+04 exhausted  OPTIMAL (new incumbent)
+1000053 3      5         5         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000057 5      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000060 6      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000061 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000058 2      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000062 1      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000071 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000064 5      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000063 3      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000069 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000068 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000073 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000070 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000065 6      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000072 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000059 4      11        11        tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000074 1      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000067 5      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000075 6      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000076 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000066 2      21        21        tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000082 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000081 4      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000079 3      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000077 5      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000084 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000080 6      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000085 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000089 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000090 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000078 1      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000087 5      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000086 3      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000088 6      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000092 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000094 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000095 5      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000098 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000097 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000093 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000099 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000100 1      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000101 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000104 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000105 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000106 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000096 6      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000091 5      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000102 3      5         5         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000083 2      41        41        tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000112 2      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000113 3      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000108 4      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000109 5      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000107 6      1         1         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+21    7      411       483       tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000110 3      3         3         tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000103 1      25        25        tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+1000111 2      15        15        tree exhausted 4.026e+04 exhausted  PRUNED BY INCUMBENT
+BnbParMPI: best solution value = 40262.3619
+BnbParMPI: best bound estimate = 40262.3619
+BnbParMPI: gap = 0.0000
+BnbParMPI: gap percentage = 0.0000%
+BnbParMPI: wall time used (s) = 7.41
+BnbParMPI: process time used (s) = 7.41
+BnbParMPI: status of branch-and-bound: Optimal solution found
+
+RESULT instance=clay0304m np=8 status=OPTIMAL obj=40262.3619 bound=40262.3619 gap=0 nodes=2352 tasks=128 wall=7.41

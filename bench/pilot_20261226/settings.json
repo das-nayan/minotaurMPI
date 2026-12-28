@@ -1,0 +1,37 @@
+{
+ "fixed": {
+  "time_limit": 3600.0,
+  "reps": 3,
+  "grace": 120,
+  "tol": 0.0001,
+  "cpus": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14
+  ],
+  "build": "Release",
+  "mpi_env": "none",
+  "engine": "ipopt",
+  "sha256": {
+   "mbnb": "3816871823ca06a4",
+   "mbnbparmpi": "50fdde2c40012a5c",
+   "libminotaur.so": "02378158e9cb4637"
+  }
+ },
+ "info": {
+  "excluded": {
+   "watercontamination0202r": "Ipopt fails at the root, mbnb prunes that node and wrongly reports infeasible (library value 97.90)",
+   "p_ball_15b_5p_2d_m": "mbnb's objective is 1.7e-4 below the library value, outside the tolerance used at selection (1e-5 relative); it is inside the present one"
+  },
+  "commit": "92e3aa0",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700",
+  "kernel": "7.0.0-56-generic",
+  "governor": "powersave",
+  "open_mpi": "mpirun (Open MPI) 4.1.6"
+ }
+}

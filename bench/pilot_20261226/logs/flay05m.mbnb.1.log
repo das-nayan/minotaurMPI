@@ -1,0 +1,111 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/flay05m.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/flay05m.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/flay05m.nl
+AMPLInterface: problem type is MINLP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+No of variables: 62, integer variables: 40, binary variables: 0, constraints: 65
+mbnb: objective sense: minimize
+mbnb: time after constraint classification = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+mbnb: time after presolve = 0.00
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+IpoptFunInterface: error in evaluating jacobian. Setting eval_within_bnds to True.
+     5         5       5.1698e+01   6.4498e+01    1.98e+01            753           614      1
+    10        10       5.4406e+01   6.4498e+01    1.56e+01           1726          1303      1
+    15        15       5.4406e+01   6.4498e+01    1.56e+01           2667          1974      1
+    20        20       5.4406e+01   6.4498e+01    1.56e+01           3609          2610      1
+    25        25       5.6240e+01   6.4498e+01    1.28e+01           4502          3161      1
+    30        30       5.7042e+01   6.4498e+01    1.16e+01           5426          3633      1
+    35        35       5.7521e+01   6.4498e+01    1.08e+01           6348          4101      1
+    40        40       5.7994e+01   6.4498e+01    1.01e+01           7261          4552      1
+    45        45       5.8484e+01   6.4498e+01    9.32e+00           8173          5016      1
+    50        50       5.9330e+01   6.4498e+01    8.01e+00           9082          5401      1
+    55        55       6.0000e+01   6.4498e+01    6.97e+00          10039          5762      1
+    60        60       6.0000e+01   6.4498e+01    6.97e+00          10960          6113      1
+    65        65       6.0000e+01   6.4498e+01    6.97e+00          11852          6497      1
+    70        70       6.0000e+01   6.4498e+01    6.97e+00          12744          6859      1
+    75        75       6.0000e+01   6.4498e+01    6.97e+00          13642          7153      1
+    80        80       6.0000e+01   6.4498e+01    6.97e+00          14551          7542      1
+    85        85       6.0000e+01   6.4498e+01    6.97e+00          15415          7780      1
+    90        90       6.0000e+01   6.4498e+01    6.97e+00          16317          8158      1
+    95        95       6.0000e+01   6.4498e+01    6.97e+00          17196          8329      1
+   100       100       6.0000e+01   6.4498e+01    6.97e+00          18040          8579      1
+   105       105       6.0000e+01   6.4498e+01    6.97e+00          18931          8850      1
+   110       110       6.0000e+01   6.4498e+01    6.97e+00          19783          8932      1
+   115       115       6.0000e+01   6.4498e+01    6.97e+00          20661          9094      1
+   120       120       6.0000e+01   6.4498e+01    6.97e+00          21554          9295      1
+   125       125       6.0000e+01   6.4498e+01    6.97e+00          22428          9407      1
+   130       130       6.0000e+01   6.4498e+01    6.97e+00          23247          9566      1
+   135       135       6.0000e+01   6.4498e+01    6.97e+00          24133          9668      1
+   140       140       6.0000e+01   6.4498e+01    6.97e+00          24986          9751      1
+   145       145       6.0000e+01   6.4498e+01    6.97e+00          25882          9779      1
+   150       150       6.0000e+01   6.4498e+01    6.97e+00          26725          9766      1
+   155       155       6.0000e+01   6.4498e+01    6.97e+00          27608          9707      1
+   160       160       6.0000e+01   6.4498e+01    6.97e+00          28474          9541      1
+   165       165       6.0988e+01   6.4498e+01    5.44e+00          29335          9352      1
+   170       170       6.1365e+01   6.4498e+01    4.86e+00          30200          9283      1
+   175       175       6.1542e+01   6.4498e+01    4.58e+00          31028          9021      1
+   180       180       6.1701e+01   6.4498e+01    4.34e+00          31889          8974      1
+   185       185       6.1701e+01   6.4498e+01    4.34e+00          32665          8882      1
+   190       190       6.1701e+01   6.4498e+01    4.34e+00          33427          8740      1
+   195       195       6.1788e+01   6.4498e+01    4.20e+00          34245          8554      1
+   200       200       6.2100e+01   6.4498e+01    3.72e+00          35015          8200      1
+   205       205       6.2193e+01   6.4498e+01    3.57e+00          35819          8028      1
+   210       210       6.2324e+01   6.4498e+01    3.37e+00          36603          7770      1
+   215       215       6.2414e+01   6.4498e+01    3.23e+00          37387          7506      1
+   220       220       6.2512e+01   6.4498e+01    3.08e+00          38136          7209      1
+   225       225       6.2707e+01   6.4498e+01    2.78e+00          38854          6889      1
+   230       230       6.2760e+01   6.4498e+01    2.69e+00          39633          6678      1
+   235       235       6.2898e+01   6.4498e+01    2.48e+00          40345          6246      1
+   240       240       6.2898e+01   6.4498e+01    2.48e+00          41078          6119      1
+   245       245       6.2936e+01   6.4498e+01    2.42e+00          41835          5648      1
+   250       250       6.3016e+01   6.4498e+01    2.30e+00          42500          5125      1
+   255       255       6.3078e+01   6.4498e+01    2.20e+00          43148          4673      1
+   260       260       6.3246e+01   6.4498e+01    1.94e+00          43834          4257      1
+   265       265       6.3246e+01   6.4498e+01    1.94e+00          44516          3937      1
+   270       270       6.3246e+01   6.4498e+01    1.94e+00          45175          3488      1
+   275       275       6.3456e+01   6.4498e+01    1.62e+00          45794          3011      1
+   280       280       6.3510e+01   6.4498e+01    1.53e+00          46471          2688      1
+   285       285       6.3591e+01   6.4498e+01    1.41e+00          47095          2252      1
+   290       290       6.3637e+01   6.4498e+01    1.33e+00          47721          1788      1
+   295       295       6.3812e+01   6.4498e+01    1.06e+00          48328          1355      1
+   300       300       6.3812e+01   6.4498e+01    1.06e+00          48955           974      1
+   305       305       6.4125e+01   6.4498e+01    5.79e-01          49570           545      1
+   310       310       6.4462e+01   6.4498e+01    5.57e-02          50250           215      1
+   312       312              inf   6.4498e+01    0.00e+00          50499             0      1
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 50499
+BranchAndBound: nodes created   = 50499
+mbnb: best solution value = 64.4981
+mbnb: best bound estimate from remaining nodes = inf
+mbnb: gap = 0.0000
+mbnb: gap percentage = 0.0000
+mbnb: cpu time used (s) = 312.35
+mbnb: wall time used (s) = 312.48
+mbnb: status of branch-and-bound = Optimal solution found

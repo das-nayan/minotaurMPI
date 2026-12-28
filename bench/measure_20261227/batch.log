@@ -1,0 +1,35 @@
+[1/21] flay05m off OPTIMAL 92.9 s nodes 69169 MATCH pinned 0 2 4 6 8 10 12 14 other 0.35 
+[2/21] flay05m w7 OPTIMAL 93.5 s nodes 67964 MATCH pinned 0 2 4 6 8 10 12 14 other 0.40 
+[3/21] procurement2mot w7 OPTIMAL 173.4 s nodes 16578 MATCH pinned 0 2 4 6 8 10 12 14 other 0.32 
+[4/21] sssd16-07 w7 OPTIMAL 640.4 s nodes 424981 MATCH pinned 0 2 4 6 8 10 12 14 other 0.21 
+[5/21] unitcommit1 w7 OPTIMAL 1810.7 s nodes 126450 MATCH pinned 0 2 4 6 8 10 12 14 other 0.14 
+[6/21] squfl025-025 w1_onetask OPTIMAL 22.6 s nodes 763 MATCH pinned 0 2 other 0.09 
+[7/21] squfl025-025 w1_split OPTIMAL 50.3 s nodes 1735 MATCH pinned 0 2 other 0.05 
+[8/21] slay10m w1_onetask OPTIMAL 58.0 s nodes 4891 MATCH pinned 0 2 other 0.05 
+[9/21] slay10m w1_split OPTIMAL 71.5 s nodes 5493 MATCH pinned 0 2 other 0.04 
+[10/21] batchs201210m w1_onetask OPTIMAL 98.5 s nodes 1333 MATCH pinned 0 2 other 0.04 
+[11/21] batchs201210m w1_split OPTIMAL 121.6 s nodes 1516 MATCH pinned 0 2 other 0.04 
+[12/21] netmod_dol2 w1_onetask OPTIMAL 1156.1 s nodes 2244 MATCH pinned 0 2 other 0.03 
+[13/21] netmod_dol2 w1_split OPTIMAL 1401.0 s nodes 2544 MATCH pinned 0 2 other 0.03 
+[14/21] squfl025-025 mbnb OPTIMAL 22.1 s nodes 762 MATCH pinned 0 other 0.08 
+[15/21] slay10m mbnb OPTIMAL 57.6 s nodes 4890 MATCH pinned 0 other 0.05 
+[16/21] batchs201210m mbnb OPTIMAL 98.6 s nodes 1332 MATCH pinned 0 other 0.04 
+[17/21] netmod_dol2 mbnb OPTIMAL 1161.4 s nodes 2243 MATCH pinned 0 other 0.03 
+[18/21] flay05m mbnb OPTIMAL 321.3 s nodes 50499 MATCH pinned 0 other 0.04 
+[19/21] procurement2mot mbnb OPTIMAL 397.8 s nodes 9979 MATCH pinned 0 other 0.03 
+[20/21] sssd16-07 mbnb OPTIMAL 2701.1 s nodes 341155 MATCH pinned 0 other 0.03 
+[21/21] unitcommit1 mbnb OPTIMAL 3252.1 s nodes 54248 MATCH pinned 0 other 0.03 
+contention flay05m x1 done
+contention flay05m x8 done
+contention procurement2mot x1 done
+contention procurement2mot x8 done
+contention sssd16-07 x1 done
+contention sssd16-07 x8 done
+contention unitcommit1 x1 done
+contention unitcommit1 x8 done
+finished
+[22/25] squfl025-025 w1_split14 OPTIMAL 72.0 s nodes 1893 MATCH pinned 0 2 other 0.26 
+[23/25] slay10m w1_split14 OPTIMAL 971.8 s nodes 71819 MATCH pinned 0 2 other 0.10 
+[24/25] batchs201210m w1_split14 OPTIMAL 287.1 s nodes 2920 MATCH pinned 0 2 other 0.11 
+[25/25] netmod_dol2 w1_split14 TIME_LIMIT 3600.4 s nodes 13705 INCONCLUSIVE pinned 0 2 other 0.08 
+finished

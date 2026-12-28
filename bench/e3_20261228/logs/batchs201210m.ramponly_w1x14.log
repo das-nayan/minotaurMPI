@@ -1,0 +1,111 @@
+# mpirun -np 2 -x MPI_NO_MASTER_PC -x MPI_TASKS_PER_WORKER -x MPI_TIMING -x MPI_HANG_GRACE=120 --bind-to none /home/nayan/Desktop/minotaurMPI/minotaur/bench/e3_20261228/pin_rank.sh /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbparmpi --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/batchs201210m.nl
+[DEBUG] MPI Rank = 1/2, PID = 247344
+[DEBUG] MPI Rank = 0/2, PID = 247343
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/batchs201210m.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/batchs201210m.nl
+Environment: End of user provided options.
+
+BnbParMPI: Minotaur MPI Distributed Solver (Version 0.4 patch 1 git revision mpiv0.2-3-ge3d4ef0)
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/batchs201210m.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/batchs201210m.nl
+AMPLInterface: problem type is MINLP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+AMPLInterface: problem type is MINLP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+BnbParMPI: Executing on 2 MPI ranks
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+[Worker 1] ready
+Presolver: Finished presolving.
+[Master] partitioning
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] ramp-up brancher: calls=43 strBrCalls=210 strTime=11.3493 variables with pseudocosts=105 bounds not sent=0
+[Master] 14 subproblems after 74 relaxations, incumbent=inf
+[Master] 14 subproblems, 1 workers, initial UB=inf, donation ON
+[Master] Task 1 (lb=2270013.74, 37 bounds, UB sent=inf) -> worker 1
+[Worker 1] task 1 (37 bounds, UB=inf)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Worker 1] found incumbent 2300104.26
+[Master] Incumbent update 2300104.26 from worker 1, relaying
+IpoptEngine: error reported.
+IpoptEngine: EngineUnknownStatus
+PCBProcessor: engine reports error, pruning node 16
+[Master] Task 2 (lb=2270013.74, 37 bounds, UB sent=2300104.26) -> worker 1
+[Worker 1] task 2 (37 bounds, UB=2300104.26)
+[Master] TASK FAILED: task 1 on worker 1, will be retried
+[Worker 1] task 1 failed: engine error in a node
+[Worker 1] task 2 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Master] Result task 2 from worker 1: UB=2300104.26 nodes=1
+[Master] Task 1 (lb=2270013.74, 37 bounds, UB sent=2300104.26) -> worker 1
+[Worker 1] task 2 done: nodes=1 hadInc=1 finalUB=2300104.26 updates received=0 published=0
+[Worker 1] task 1 (37 bounds, UB=2300104.26)
+[Master] Incumbent update 2296534.98 from worker 1, relaying
+[Worker 1] found incumbent 2296534.98
+[Master] Incumbent update 2295891.06 from worker 1, relaying
+[Worker 1] found incumbent 2295891.06
+[Master] Incumbent update 2295585.31 from worker 1, relaying
+[Worker 1] found incumbent 2295585.31
+[Master] Incumbent update 2295348.66 from worker 1, relaying
+[Worker 1] found incumbent 2295348.66
+[Worker 1] task 1 brancher: calls=730 strBrCalls=136 strTime=7.24749 importedReliable=0
+[Worker 1] task 1 done: nodes=1254 hadInc=1 finalUB=2295348.66 updates received=0 published=4
+[Master] Result task 1 from worker 1: UB=2295348.66 nodes=1254
+
+========== LOAD BALANCING ==========
+Donation requests sent : 0
+Empty replies          : 0
+Donations received     : 0
+Nodes donated          : 0
+Pruned at dispatch     : 12
+Incumbent relays       : 0
+Tasks retried / failed : 1 / 0
+Worker 1 idle (parked) s : 0.00
+====================================
+
+========== RESULTS ==========
+Task 2 (worker 1): Optimal solution found  UB=2300104.26  nodes=1
+Task 1 (worker 1): Optimal solution found  UB=2295348.66  nodes=1254
+Pruned at dispatch : 12
+[Worker 1] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 1] timing: wall=121.786 idleFirst=18.3312 idle=3.3642e-05 idleEnd=2.1934e-05 comm=0.0063634 task=103.454 setup=0.00290008 tree=92.4721 teardown=0.000996434 process=103.428 brancher=14.453 failed=10.9795 nlp=91.7879 nlpSB=7.24698 cpu=103.418 solves=1393 solvesSB=136 iters=37480 itersSB=2987 nodes=1255 tasks=3
+Best objective     : 2295348.66
+=============================
+
+========== PER-TASK REPORT ==========
+Task  Worker Processed Created   Termination    LocalObj  LocalBound Outcome
+2     1      1         1         tree exhausted 2.3e+06   exhausted  PRUNED BY INCUMBENT
+1     1      1254      1455      tree exhausted 2.295e+06 exhausted  OPTIMAL (new incumbent)
+BnbParMPI: best solution value = 2295348.6579
+BnbParMPI: best bound estimate = 2295348.6579
+BnbParMPI: gap = 0.0000
+BnbParMPI: gap percentage = 0.0000%
+BnbParMPI: wall time used (s) = 121.79
+BnbParMPI: process time used (s) = 121.77
+BnbParMPI: status of branch-and-bound: Optimal solution found
+
+RESULT instance=batchs201210m np=2 status=OPTIMAL obj=2295348.658 bound=2295348.658 gap=0 nodes=1329 tasks=2 ramp_nodes=74 ramp_time=18.33 wall=121.80

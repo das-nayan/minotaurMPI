@@ -1,0 +1,128 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/procurement2mot.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/procurement2mot.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/procurement2mot.nl
+AMPLInterface: problem type is MINLP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+No of variables: 796, integer variables: 60, binary variables: 0, constraints: 761
+mbnb: objective sense: maximize (will be converted to Minimize)
+mbnb: time after constraint classification = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+mbnb: time after presolve = 0.00
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+CGraph::grad_ failed: error=34
+IpoptFunInterface: error in evaluating jacobian. Setting eval_within_bnds to True.
+     5         5      -2.4610e+02  -2.0364e+02    2.09e+01             98            83      2
+    10        10      -2.3088e+02  -2.0795e+02    1.10e+01            232           183      4
+    15        15      -2.2899e+02  -2.0795e+02    1.01e+01            360           285      4
+    20        20      -2.2692e+02  -2.0795e+02    9.12e+00            504           373      4
+    25        25      -2.2641e+02  -2.0795e+02    8.88e+00            636           465      4
+    30        30      -2.2574e+02  -2.0795e+02    8.56e+00            782           583      4
+    35        35      -2.2483e+02  -2.0795e+02    8.12e+00            916           675      4
+    40        40      -2.2444e+02  -2.0795e+02    7.93e+00           1038           761      4
+    45        45      -2.2425e+02  -2.0795e+02    7.84e+00           1163           840      4
+    50        50      -2.2382e+02  -2.0795e+02    7.63e+00           1285           922      4
+    55        55      -2.2336e+02  -2.0971e+02    6.51e+00           1415          1006      5
+    60        60      -2.2287e+02  -2.0971e+02    6.28e+00           1568          1091      5
+    65        65      -2.2262e+02  -2.0971e+02    6.16e+00           1690          1155      5
+    70        70      -2.2212e+02  -2.0971e+02    5.92e+00           1816          1233      5
+    75        75      -2.2196e+02  -2.0971e+02    5.84e+00           1929          1296      5
+    80        80      -2.2187e+02  -2.0971e+02    5.80e+00           2044          1349      5
+    85        85      -2.2149e+02  -2.0971e+02    5.62e+00           2156          1401      5
+    90        90      -2.2136e+02  -2.0971e+02    5.56e+00           2301          1488      5
+    95        95      -2.2078e+02  -2.0971e+02    5.28e+00           2426          1541      5
+   100       100      -2.2069e+02  -2.0971e+02    5.24e+00           2590          1597      5
+   105       105      -2.2034e+02  -2.0971e+02    5.07e+00           2731          1646      5
+   110       110      -2.2028e+02  -2.0971e+02    5.04e+00           2852          1681      5
+   115       115      -2.2008e+02  -2.0971e+02    4.95e+00           2992          1723      5
+   120       120      -2.1990e+02  -2.0971e+02    4.86e+00           3123          1766      5
+   125       125      -2.1974e+02  -2.0971e+02    4.78e+00           3239          1800      5
+   130       130      -2.1954e+02  -2.0971e+02    4.69e+00           3365          1844      5
+   135       135      -2.1942e+02  -2.0971e+02    4.63e+00           3478          1901      5
+   140       141      -2.1924e+02  -2.0971e+02    4.55e+00           3594          1953      5
+   145       146      -2.1907e+02  -2.0971e+02    4.47e+00           3730          1969      5
+   151       151      -2.1887e+02  -2.0971e+02    4.37e+00           3855          2016      5
+   156       156      -2.1860e+02  -2.0971e+02    4.24e+00           3978          2067      5
+   161       161      -2.1840e+02  -2.0971e+02    4.15e+00           4136          2153      5
+   166       166      -2.1821e+02  -2.0971e+02    4.06e+00           4288          2177      5
+   171       171      -2.1805e+02  -2.0971e+02    3.98e+00           4420          2213      5
+   176       176      -2.1785e+02  -2.0971e+02    3.89e+00           4547          2214      5
+   181       181      -2.1772e+02  -2.0971e+02    3.82e+00           4684          2257      5
+   186       186      -2.1757e+02  -2.0971e+02    3.75e+00           4815          2302      5
+   191       191      -2.1742e+02  -2.0971e+02    3.68e+00           4942          2327      5
+   196       196      -2.1735e+02  -2.1207e+02    2.49e+00           5078          2361      6
+   201       201      -2.1717e+02  -2.1207e+02    2.41e+00           5224          2399      6
+   206       206      -2.1695e+02  -2.1207e+02    2.30e+00           5359          2414      6
+   211       211      -2.1685e+02  -2.1207e+02    2.25e+00           5488          2413      6
+   216       216      -2.1665e+02  -2.1207e+02    2.16e+00           5609          2414      6
+   221       221      -2.1654e+02  -2.1207e+02    2.11e+00           5746          2441      6
+   226       226      -2.1643e+02  -2.1207e+02    2.05e+00           5856          2449      6
+   231       231      -2.1620e+02  -2.1207e+02    1.95e+00           5985          2450      6
+   236       236      -2.1600e+02  -2.1207e+02    1.85e+00           6117          2476      6
+   241       241      -2.1586e+02  -2.1207e+02    1.78e+00           6248          2499      6
+   246       246      -2.1563e+02  -2.1207e+02    1.68e+00           6380          2483      6
+   251       251      -2.1551e+02  -2.1207e+02    1.62e+00           6517          2508      6
+   256       256      -2.1541e+02  -2.1207e+02    1.57e+00           6655          2516      6
+   261       261      -2.1530e+02  -2.1207e+02    1.52e+00           6785          2506      6
+   266       266      -2.1519e+02  -2.1207e+02    1.47e+00           6918          2481      6
+   271       271      -2.1510e+02  -2.1207e+02    1.43e+00           7057          2482      6
+   276       276      -2.1500e+02  -2.1207e+02    1.38e+00           7179          2428      6
+   281       281      -2.1481e+02  -2.1207e+02    1.29e+00           7313          2364      6
+   286       286      -2.1471e+02  -2.1207e+02    1.24e+00           7431          2314      6
+   291       291      -2.1459e+02  -2.1207e+02    1.19e+00           7553          2300      6
+   296       296      -2.1446e+02  -2.1207e+02    1.13e+00           7679          2250      6
+   301       301      -2.1428e+02  -2.1207e+02    1.04e+00           7804          2187      6
+   306       306      -2.1420e+02  -2.1207e+02    1.00e+00           7923          2136      6
+   311       311      -2.1399e+02  -2.1207e+02    9.05e-01           8047          2060      6
+   316       316      -2.1386e+02  -2.1207e+02    8.42e-01           8182          2003      6
+   321       321      -2.1369e+02  -2.1207e+02    7.64e-01           8303          1930      6
+   326       326      -2.1358e+02  -2.1207e+02    7.10e-01           8412          1847      6
+   331       331      -2.1346e+02  -2.1207e+02    6.53e-01           8522          1761      6
+   336       336      -2.1335e+02  -2.1207e+02    6.03e-01           8640          1699      6
+   341       342      -2.1320e+02  -2.1207e+02    5.33e-01           8762          1635      6
+   346       347      -2.1308e+02  -2.1207e+02    4.76e-01           8890          1547      6
+   351       352      -2.1297e+02  -2.1207e+02    4.26e-01           9012          1457      6
+   356       357      -2.1292e+02  -2.1207e+02    4.01e-01           9123          1390      6
+   361       362      -2.1282e+02  -2.1207e+02    3.52e-01           9243          1328      6
+   367       367      -2.1271e+02  -2.1207e+02    3.04e-01           9364          1241      6
+   372       372      -2.1262e+02  -2.1207e+02    2.61e-01           9488          1155      6
+   377       377      -2.1244e+02  -2.1207e+02    1.73e-01           9613          1074      6
+   382       382      -2.1239e+02  -2.1207e+02    1.49e-01           9727           994      6
+   387       387      -2.1227e+02  -2.1207e+02    9.38e-02           9839           932      6
+   392       392      -2.1214e+02  -2.1207e+02    3.08e-02           9951           854      6
+   393       393              inf  -2.1207e+02    0.00e+00          10807             0      6
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 9979
+BranchAndBound: nodes created   = 10807
+mbnb: best solution value = 212.0708
+mbnb: best bound estimate from remaining nodes = -inf
+mbnb: gap = 0.0000
+mbnb: gap percentage = 0.0000
+mbnb: cpu time used (s) = 392.61
+mbnb: wall time used (s) = 392.77
+mbnb: status of branch-and-bound = Optimal solution found

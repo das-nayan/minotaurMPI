@@ -1,0 +1,112 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0304m.nl
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+No of variables: 56, integer variables: 36, binary variables: 0, constraints: 106
+mbnb: objective sense: minimize
+mbnb: time after constraint classification = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+mbnb: time after presolve = 0.00
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+     5         5       3.8350e+03          inf         inf            603           496      0
+    10        10       5.1850e+03          inf         inf           1278          1001      0
+    15        15       5.5900e+03   6.5841e+04    9.15e+01           1963          1494      2
+    20        20       6.0000e+03   6.5841e+04    9.09e+01           2464          1713      2
+    25        25       6.2550e+03   6.5841e+04    9.05e+01           2965          1906      2
+    30        30       6.4500e+03   6.5841e+04    9.02e+01           3503          2174      2
+    35        35       6.6350e+03   6.1831e+04    8.93e+01           3981          2322      3
+    40        40       6.8000e+03   6.1831e+04    8.90e+01           4480          2533      3
+    45        45       6.8950e+03   4.1986e+04    8.36e+01           4985          2726      5
+    50        50       6.9600e+03   4.1886e+04    8.34e+01           5440          2843      6
+    55        55       7.0500e+03   4.1886e+04    8.32e+01           5911          2958      6
+    60        60       7.0700e+03   4.0964e+04    8.27e+01           6418          3133      7
+    65        65       7.1400e+03   4.0791e+04    8.25e+01           6885          3268      8
+    70        70       7.2900e+03   4.0791e+04    8.21e+01           7365          3378      8
+    75        75       7.3400e+03   4.0791e+04    8.20e+01           7818          3469      8
+    80        80       7.4850e+03   4.0791e+04    8.17e+01           8260          3537      8
+    85        85       7.6450e+03   4.0791e+04    8.13e+01           8715          3592      8
+    90        90       7.7350e+03   4.0791e+04    8.10e+01           9168          3683      8
+    95        95       7.8550e+03   4.0791e+04    8.07e+01           9614          3727      8
+   100       100       7.9100e+03   4.0791e+04    8.06e+01          10099          3822      8
+   105       105       8.0600e+03   4.0791e+04    8.02e+01          10524          3809      8
+IpoptEngine: error reported.
+IpoptEngine: EngineUnknownStatus
+PCBProcessor: engine reports error, pruning node 14501
+   110       110       8.2250e+03   4.0791e+04    7.98e+01          10993          3866      8
+   115       115       8.3800e+03   4.0791e+04    7.95e+01          11457          3918      8
+   120       120       8.6100e+03   4.0791e+04    7.89e+01          11935          3934      8
+   125       125       8.7785e+03   4.0791e+04    7.85e+01          12415          4020      8
+   130       130       8.9600e+03   4.0791e+04    7.80e+01          12862          4081      8
+   135       135       9.1738e+03   4.0791e+04    7.75e+01          13310          4097      8
+   140       140       9.4700e+03   4.0791e+04    7.68e+01          13753          4080      8
+   145       145       9.5850e+03   4.0791e+04    7.65e+01          14201          4098      8
+   150       150       9.6700e+03   4.0791e+04    7.63e+01          14536          4097      8
+   155       155       9.7800e+03   4.0791e+04    7.60e+01          14996          4123      8
+   160       160       1.0125e+04   4.0791e+04    7.52e+01          15440          4093      8
+   165       165       1.0354e+04   4.0791e+04    7.46e+01          15841          4110      8
+   170       170       1.0605e+04   4.0791e+04    7.40e+01          16280          4119      8
+   175       175       1.0760e+04   4.0791e+04    7.36e+01          16741          4154      8
+   180       180       1.1005e+04   4.0791e+04    7.30e+01          17173          4122      8
+   185       185       1.1307e+04   4.0791e+04    7.23e+01          17619          4124      8
+   190       190       1.1685e+04   4.0791e+04    7.14e+01          18035          4058      8
+   195       195       1.2105e+04   4.0791e+04    7.03e+01          18441          3966      8
+   200       200       1.2485e+04   4.0791e+04    6.94e+01          18860          3931      8
+   205       205       1.3010e+04   4.0791e+04    6.81e+01          19255          3820      8
+   210       211       1.3605e+04   4.0791e+04    6.66e+01          19641          3686      8
+   215       216       1.4649e+04   4.0791e+04    6.41e+01          20025          3500      8
+   220       221       1.6056e+04   4.0791e+04    6.06e+01          20400          3259      8
+   225       226       2.2905e+04   4.0791e+04    4.38e+01          20727          3038      8
+   230       231       2.4745e+04   4.0791e+04    3.93e+01          21068          2897      8
+   235       236       2.5709e+04   4.0791e+04    3.70e+01          21425          2788      8
+   240       241       2.6485e+04   4.0791e+04    3.51e+01          21787          2684      8
+   246       246       2.6968e+04   4.0791e+04    3.39e+01          22173          2566      8
+   251       251       2.7731e+04   4.0791e+04    3.20e+01          22519          2378      8
+   256       256       2.8315e+04   4.0791e+04    3.06e+01          22873          2236      8
+   261       261       2.9195e+04   4.0791e+04    2.84e+01          23185          2046      8
+   266       266       3.0055e+04   4.0791e+04    2.63e+01          23527          1878      8
+   271       271       3.0989e+04   4.0791e+04    2.40e+01          23850          1643      8
+   276       276       3.2228e+04   4.0791e+04    2.10e+01          24205          1470      8
+   281       281       3.3537e+04   4.0791e+04    1.78e+01          24540          1305      8
+   286       286       3.5447e+04   4.0791e+04    1.31e+01          24945          1258      8
+   291       291       3.7165e+04   4.0791e+04    8.89e+00          25284          1057      8
+   296       296       3.8133e+04   4.0791e+04    6.51e+00          25646           885      8
+   301       301       3.9139e+04   4.0791e+04    4.05e+00          25982           659      8
+   306       306       4.0033e+04   4.0262e+04    5.68e-01          26242           461      9
+   307       307              inf   4.0262e+04    0.00e+00          26749             0      9
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 26360
+BranchAndBound: nodes created   = 26749
+mbnb: best solution value = 40262.3569
+mbnb: best bound estimate from remaining nodes = inf
+mbnb: gap = 0.0000
+mbnb: gap percentage = 0.0000
+mbnb: cpu time used (s) = 307.12
+mbnb: wall time used (s) = 307.24
+mbnb: status of branch-and-bound = Optimal solution found

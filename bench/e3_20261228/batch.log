@@ -1,0 +1,9 @@
+[1/11] squfl025-025 e3_w1x14 OPTIMAL 24.6 s nodes 504 MATCH pinned 0 2 other 0.26 
+[2/11] batchs201210m e3_w1x14 OPTIMAL 111.9 s nodes 1357 MATCH pinned 0 2 other 0.32 
+[3/11] slay10m e3_w1x14 OPTIMAL 170.2 s nodes 11237 MATCH pinned 0 2 other 0.57 
+[4/11] squfl025-025 ramponly_w1x14 OPTIMAL 25.0 s nodes 514 MATCH pinned 0 2 other 0.31 
+[5/11] batchs201210m ramponly_w1x14 OPTIMAL 122.2 s nodes 1329 MATCH pinned 0 2 other 0.30 
+[6/11] slay10m ramponly_w1x14 OPTIMAL 90.7 s nodes 5714 MATCH pinned 0 2 other 0.53 
+[7/11] squfl025-025 e3_w7 OPTIMAL 11.0 s nodes 1247 MATCH pinned 0 2 4 6 8 10 12 14 other 1.01 
+[8/11] batchs201210m e3_w7 OPTIMAL 118.0 s nodes 3235 MATCH pinned 0 2 4 6 8 10 12 14 other 0.57 
+[9/11] slay10m e3_w7 ERROR 95.8 s nodes 27265 ENGINE_ERROR pinned 0 2 4 6 8 10 12 14 other 0.50 mpi: Error in solving, 1 failed twice (first: task 1000296)

@@ -1,0 +1,84 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0205m.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0205m.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/clay0205m.nl
+AMPLInterface: problem type is MIQCQP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+No of variables: 80, integer variables: 50, binary variables: 0, constraints: 135
+mbnb: objective sense: minimize
+mbnb: time after constraint classification = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+mbnb: time after presolve = 0.00
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+     5         5       3.1900e+03          inf         inf            424           393      0
+    10        10       4.1950e+03   9.9480e+03    5.78e+01           1135           986      2
+    15        15       5.1300e+03   9.8415e+03    4.79e+01           1823          1512      3
+    20        20       5.6150e+03   8.7400e+03    3.58e+01           2505          1968      5
+    25        25       5.9100e+03   8.7400e+03    3.24e+01           3165          2346      5
+    30        30       6.1625e+03   8.7400e+03    2.95e+01           3825          2750      5
+    35        35       6.4450e+03   8.4400e+03    2.36e+01           4440          2961      6
+    40        40       6.5800e+03   8.4400e+03    2.20e+01           5073          3218      6
+    45        45       6.7000e+03   8.4400e+03    2.06e+01           5737          3524      6
+    50        50       6.8900e+03   8.2888e+03    1.69e+01           6409          3798      7
+    55        55       6.9900e+03   8.2888e+03    1.57e+01           7049          4022      7
+    60        60       7.0325e+03   8.2785e+03    1.51e+01           7711          4316      8
+    65        65       7.1050e+03   8.2785e+03    1.42e+01           8337          4496      8
+    70        70       7.2350e+03   8.2785e+03    1.26e+01           9002          4661      8
+    75        75       7.2850e+03   8.2785e+03    1.20e+01           9646          4797      8
+    80        80       7.4000e+03   8.2785e+03    1.06e+01          10265          4854      8
+    85        85       7.5200e+03   8.1850e+03    8.12e+00          10882          4875      9
+    90        90       7.5600e+03   8.1850e+03    7.64e+00          11491          4862      9
+    95        95       7.6250e+03   8.1850e+03    6.84e+00          12099          4908      9
+   100       100       7.6825e+03   8.1850e+03    6.14e+00          12696          4859      9
+   105       105       7.7500e+03   8.1850e+03    5.31e+00          13264          4709      9
+   110       110       7.7900e+03   8.1850e+03    4.83e+00          13843          4572      9
+   115       115       7.8150e+03   8.1850e+03    4.52e+00          14405          4438      9
+   120       120       7.8525e+03   8.1850e+03    4.06e+00          14981          4352      9
+   125       125       7.8800e+03   8.1850e+03    3.73e+00          15527          4134      9
+   130       130       7.9250e+03   8.1850e+03    3.18e+00          16083          3834      9
+   135       135       7.9725e+03   8.1850e+03    2.60e+00          16627          3640      9
+   140       140       7.9975e+03   8.1850e+03    2.29e+00          17177          3448      9
+   145       145       8.0050e+03   8.1850e+03    2.20e+00          17761          3354      9
+   150       150       8.0425e+03   8.1850e+03    1.74e+00          18325          3182      9
+   155       155       8.0525e+03   8.1850e+03    1.62e+00          18898          3043      9
+IpoptEngine: error reported.
+IpoptEngine: EngineUnknownStatus
+PCBProcessor: engine reports error, pruning node 22252
+   160       160       8.0800e+03   8.1850e+03    1.28e+00          19470          2883      9
+   165       165       8.0900e+03   8.1850e+03    1.16e+00          19971          2618      9
+   170       170              inf   8.0925e+03    0.00e+00          23035             0     10
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 20462
+BranchAndBound: nodes created   = 23035
+mbnb: best solution value = 8092.4977
+mbnb: best bound estimate from remaining nodes = inf
+mbnb: gap = 0.0000
+mbnb: gap percentage = 0.0000
+mbnb: cpu time used (s) = 169.64
+mbnb: wall time used (s) = 169.71
+mbnb: status of branch-and-bound = Optimal solution found

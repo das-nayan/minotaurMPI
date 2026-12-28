@@ -1,0 +1,86 @@
+84 runs to do, 0 already in bench/pilot_20261226/results.csv
+[1/84] smallinvDAXr3b200-220    mbnbparmpi  #1 OPTIMAL         2.72 s obj 156.6042644 nodes 1625 MATCH pinned: 0 2 4 6 8 10 12 14 other load 1.02
+[2/84] enpro56pb                mbnbparmpi  #1 OPTIMAL         3.57 s obj 263428.2849 nodes 691 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.59
+[3/84] portfol_classical050_1   mbnbparmpi  #1 OPTIMAL         5.03 s obj -0.09476013346 nodes 1044 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.48
+[4/84] syn30m03m                mbnbparmpi  #1 OPTIMAL         8.78 s obj 654.1542699 nodes 100 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.62
+[5/84] squfl025-025             mbnbparmpi  #1 OPTIMAL        19.56 s obj 168.8071379 nodes 2559 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.33
+[6/84] slay10m                  mbnbparmpi  #1 ERROR          87.20 s obj 129579.8783 nodes 26737 ENGINE_ERROR pinned: 0 2 4 6 8 10 12 14 other load 0.26 (mpi: Error in solving, 11 failed twice (first: task 1000131))
+[7/84] batchs201210m            mbnbparmpi  #1 OPTIMAL       107.75 s obj 2295348.66 nodes 3497 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.19
+[8/84] p_ball_10b_5p_3d_m       mbnbparmpi  #1 OPTIMAL         4.32 s obj 44.0063064 nodes 604 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.51
+[9/84] clay0205m                mbnbparmpi  #1 OPTIMAL        34.74 s obj 8092.497159 nodes 13330 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.20
+[10/84] stockcycle               mbnbparmpi  #1 ERROR          95.07 s obj 119948.6734 nodes 24781 ENGINE_ERROR pinned: 0 2 4 6 8 10 12 14 other load 0.17 (mpi: Error in solving, 1 failed twice (first: task 1000049))
+[11/84] clay0304m                mbnbparmpi  #1 OPTIMAL         7.78 s obj 40262.3619 nodes 2352 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.40
+[12/84] flay05m                  mbnbparmpi  #1 OPTIMAL        94.05 s obj 64.49805713 nodes 68501 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.17
+[13/84] procurement2mot          mbnbparmpi  #1 OPTIMAL       163.98 s obj 212.0707512 nodes 15066 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.44
+[14/84] m6                       mbnbparmpi  #1 OPTIMAL        32.18 s obj 82.25687224 nodes 7915 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.19
+[15/84] netmod_dol2              mbnbparmpi  #1 OPTIMAL      2388.45 s obj -0.5600084001 nodes 21668 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.12
+[16/84] unitcommit1              mbnbparmpi  #1 OPTIMAL      1810.42 s obj 578176.6316 nodes 126916 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.04
+[17/84] sssd16-07                mbnbparmpi  #1 OPTIMAL       585.69 s obj 417188.7582 nodes 392821 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[18/84] rsyn0805m02m             mbnbparmpi  #1 OPTIMAL       386.28 s obj 2238.396135 nodes 38567 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[19/84] tls4                     mbnbparmpi  #1 OPTIMAL       886.81 s obj 8.3 nodes 302996 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[20/84] fo7_ar3_1                mbnbparmpi  #1 ERROR        1104.24 s obj nan nodes  ERROR pinned: 0 2 4 6 8 10 12 14 other load 7.04 (mpi: no RESULT line, exit code 139)
+[21/84] pedigree_sp_top4_350tr   mbnbparmpi  #1 OPTIMAL       647.12 s obj -23003.31 nodes 444442 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.04
+[22/84] smallinvDAXr3b200-220    mbnb        #1 OPTIMAL         5.93 s obj 156.6043 nodes 817 MATCH pinned: 0 other load 0.25
+[23/84] enpro56pb                mbnb        #1 OPTIMAL        10.29 s obj 263428.2849 nodes 626 MATCH pinned: 0 other load 0.12
+[24/84] portfol_classical050_1   mbnb        #1 OPTIMAL        10.75 s obj -0.0948 nodes 1080 MATCH pinned: 0 other load 0.12
+[25/84] syn30m03m                mbnb        #1 OPTIMAL        15.66 s obj 654.1543 nodes 211 MATCH pinned: 0 other load 0.09
+[26/84] squfl025-025             mbnb        #1 OPTIMAL        22.23 s obj 168.8071 nodes 762 MATCH pinned: 0 other load 0.07
+[27/84] slay10m                  mbnb        #1 OPTIMAL        57.58 s obj 129579.8783 nodes 4890 MATCH pinned: 0 other load 0.03
+[28/84] batchs201210m            mbnb        #1 OPTIMAL        98.30 s obj 2295348.6740 nodes 1332 MATCH pinned: 0 other load 0.03
+[29/84] p_ball_10b_5p_3d_m       mbnb        #1 OPTIMAL       111.69 s obj 44.0042 nodes 7364 MATCH pinned: 0 other load 0.03
+[30/84] clay0205m                mbnb        #1 OPTIMAL       169.76 s obj 8092.4977 nodes 20462 MATCH pinned: 0 other load 0.03
+[31/84] stockcycle               mbnb        #1 OPTIMAL       253.38 s obj 119948.6722 nodes 23377 MATCH pinned: 0 other load 0.02
+[32/84] clay0304m                mbnb        #1 OPTIMAL       307.28 s obj 40262.3569 nodes 26360 MATCH pinned: 0 other load 0.02
+[33/84] flay05m                  mbnb        #1 OPTIMAL       312.54 s obj 64.4981 nodes 50499 MATCH pinned: 0 other load 0.02
+[34/84] procurement2mot          mbnb        #1 OPTIMAL       392.90 s obj 212.0708 nodes 9979 MATCH pinned: 0 other load 0.02
+[35/84] m6                       mbnb        #1 OPTIMAL       547.92 s obj 82.2569 nodes 34696 MATCH pinned: 0 other load 0.02
+[36/84] netmod_dol2              mbnb        #1 OPTIMAL      1158.22 s obj -0.5600 nodes 2243 MATCH pinned: 0 other load 0.02
+[37/84] unitcommit1              mbnb        #1 OPTIMAL      3254.07 s obj 578176.6316 nodes 54248 MATCH pinned: 0 other load 0.02
+[38/84] sssd16-07                mbnb        #1 OPTIMAL      2756.71 s obj 417188.7585 nodes 341155 MATCH pinned: 0 other load 0.02
+[39/84] rsyn0805m02m             mbnb        #1 OPTIMAL      2247.41 s obj 2238.3961 nodes 71802 MATCH pinned: 0 other load 0.02
+[40/84] tls4                     mbnb        #1 TIME_LIMIT   3601.89 s obj 8.3000 nodes 282615 INCONCLUSIVE pinned: 0 other load 0.02
+[41/84] fo7_ar3_1                mbnb        #1 TIME_LIMIT   3601.95 s obj 24.8504 nodes 191784 INCONCLUSIVE pinned: 0 other load 0.02
+[42/84] pedigree_sp_top4_350tr   mbnb        #1 OPTIMAL      2631.63 s obj -23003.3100 nodes 510447 MATCH pinned: 0 other load 0.02
+[43/84] smallinvDAXr3b200-220    mbnbparmpi  #2 OPTIMAL         2.77 s obj 156.6042644 nodes 1646 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.43
+[44/84] enpro56pb                mbnbparmpi  #2 OPTIMAL         3.47 s obj 263428.2849 nodes 699 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.41
+[45/84] portfol_classical050_1   mbnbparmpi  #2 OPTIMAL         4.82 s obj -0.09476013346 nodes 941 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.33
+[46/84] syn30m03m                mbnbparmpi  #2 OPTIMAL         6.88 s obj 654.1542699 nodes 101 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.29
+[47/84] squfl025-025             mbnbparmpi  #2 OPTIMAL        19.58 s obj 168.8071386 nodes 2500 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.12
+[48/84] slay10m                  mbnbparmpi  #2 ERROR          85.19 s obj 129579.8783 nodes 26670 ENGINE_ERROR pinned: 0 2 4 6 8 10 12 14 other load 0.05 (mpi: Error in solving, 11 failed twice (first: task 1000186))
+[49/84] batchs201210m            mbnbparmpi  #2 OPTIMAL       103.94 s obj 2295348.66 nodes 3384 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.04
+[50/84] p_ball_10b_5p_3d_m       mbnbparmpi  #2 OPTIMAL         4.38 s obj 44.0063064 nodes 610 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.35
+[51/84] clay0205m                mbnbparmpi  #2 OPTIMAL        36.51 s obj 8092.497728 nodes 14588 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.10
+[52/84] stockcycle               mbnbparmpi  #2 OPTIMAL        93.22 s obj 119948.6734 nodes 37604 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.05
+[53/84] clay0304m                mbnbparmpi  #2 OPTIMAL         7.34 s obj 40262.3632 nodes 2552 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.26
+[54/84] flay05m                  mbnbparmpi  #2 OPTIMAL        98.50 s obj 64.49805856 nodes 69493 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.05
+[55/84] procurement2mot          mbnbparmpi  #2 OPTIMAL       175.16 s obj 212.0707511 nodes 16086 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.05
+[56/84] m6                       mbnbparmpi  #2 OPTIMAL        36.33 s obj 82.25687222 nodes 10202 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.08
+[57/84] netmod_dol2              mbnbparmpi  #2 TIME_LIMIT   3610.68 s obj -0.5600083993 nodes 32868 INCONCLUSIVE pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[58/84] unitcommit1              mbnbparmpi  #2 OPTIMAL      1827.90 s obj 578176.6316 nodes 131200 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[59/84] sssd16-07                mbnbparmpi  #2 OPTIMAL       830.68 s obj 417188.7583 nodes 574608 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[60/84] rsyn0805m02m             mbnbparmpi  #2 OPTIMAL       215.84 s obj 2238.396033 nodes 24100 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.04
+[61/84] tls4                     mbnbparmpi  #2 OPTIMAL       818.42 s obj 8.3 nodes 283473 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[62/84] fo7_ar3_1                mbnbparmpi  #2 ERROR         964.92 s obj nan nodes  ERROR pinned: 0 2 4 6 8 10 12 14 other load 7.04 (mpi: no RESULT line, exit code 139)
+[63/84] pedigree_sp_top4_350tr   mbnbparmpi  #2 OPTIMAL       650.75 s obj -23003.31 nodes 461481 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[64/84] smallinvDAXr3b200-220    mbnbparmpi  #3 OPTIMAL         3.07 s obj 156.6042644 nodes 1637 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.41
+[65/84] enpro56pb                mbnbparmpi  #3 OPTIMAL         3.72 s obj 263428.2849 nodes 630 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.39
+[66/84] portfol_classical050_1   mbnbparmpi  #3 OPTIMAL         4.43 s obj -0.09476013345 nodes 966 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.35
+[67/84] syn30m03m                mbnbparmpi  #3 OPTIMAL         8.24 s obj 654.1542699 nodes 100 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.26
+[68/84] squfl025-025             mbnbparmpi  #3 OPTIMAL        19.03 s obj 168.8071386 nodes 2532 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.15
+[69/84] slay10m                  mbnbparmpi  #3 ERROR          86.29 s obj 129579.8783 nodes 26958 ENGINE_ERROR pinned: 0 2 4 6 8 10 12 14 other load 0.05 (mpi: Error in solving, 5 failed twice (first: task 1000099))
+[70/84] batchs201210m            mbnbparmpi  #3 OPTIMAL        98.62 s obj 2295348.66 nodes 3569 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.04
+[71/84] p_ball_10b_5p_3d_m       mbnbparmpi  #3 OPTIMAL         4.38 s obj 44.00630662 nodes 607 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.34
+[72/84] clay0205m                mbnbparmpi  #3 ERROR          37.06 s obj 8092.497729 nodes 14531 ENGINE_ERROR pinned: 0 2 4 6 8 10 12 14 other load 0.08 (mpi: Error in solving, 1 failed twice (first: task 1000343))
+[73/84] stockcycle               mbnbparmpi  #3 OPTIMAL       107.83 s obj 119948.6735 nodes 35686 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.05
+[74/84] clay0304m                mbnbparmpi  #3 OPTIMAL         7.13 s obj 40262.3632 nodes 2219 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.27
+[75/84] flay05m                  mbnbparmpi  #3 OPTIMAL       100.68 s obj 64.49805851 nodes 70426 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.05
+[76/84] procurement2mot          mbnbparmpi  #3 OPTIMAL       190.13 s obj 212.0707511 nodes 17519 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.04
+[77/84] m6                       mbnbparmpi  #3 OPTIMAL        35.28 s obj 82.25687232 nodes 8846 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.07
+[78/84] netmod_dol2              mbnbparmpi  #3 TIME_LIMIT   3609.70 s obj -0.5600083994 nodes 32713 INCONCLUSIVE pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[79/84] unitcommit1              mbnbparmpi  #3 OPTIMAL      1894.34 s obj 578176.6316 nodes 135361 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[80/84] sssd16-07                mbnbparmpi  #3 OPTIMAL       579.57 s obj 417188.7585 nodes 387406 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[81/84] rsyn0805m02m             mbnbparmpi  #3 OPTIMAL       422.88 s obj 2238.396032 nodes 46630 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[82/84] tls4                     mbnbparmpi  #3 OPTIMAL       845.93 s obj 8.3 nodes 289090 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+[83/84] fo7_ar3_1                mbnbparmpi  #3 ERROR         810.56 s obj nan nodes  ERROR pinned: 0 2 4 6 8 10 12 14 other load 7.04 (mpi: no RESULT line, exit code 139)
+[84/84] pedigree_sp_top4_350tr   mbnbparmpi  #3 OPTIMAL       659.87 s obj -23003.31 nodes 467942 MATCH pinned: 0 2 4 6 8 10 12 14 other load 0.03
+batch finished, see bench/pilot_20261226/summary.md

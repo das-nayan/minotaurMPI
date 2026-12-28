@@ -1,0 +1,7 @@
+instance,class,solver,rep,status,solved,verdict,wall,solver_wall,obj,bound,gap,nodes,tasks,task_retries,tasks_given_up,lib_obj,rel_diff,cpu_s,other_cores,pinned,exit_code,started,commit,build,mpi_env,note
+smallinvDAXr3b200-220,easy,mbnb,1,OPTIMAL,1,MATCH,6.13,6.09,156.6043,156.6043,0.0000,817,,,,156.6042679,2.05e-07,6.1,0.48,0,0,2026-12-26 17:48:15,8a1a60c-dirty,Release,none,
+smallinvDAXr3b200-220,easy,mbnbpar,1,OPTIMAL,1,MATCH,2.97,2.94,156.6043,156.6043,0.0000,838,,,,156.6042679,2.05e-07,6.8,0.07,0 2 4 6 8 10 12 14,0,2026-12-26 17:48:22,8a1a60c-dirty,Release,none,
+smallinvDAXr3b200-220,easy,mbnbparmpi,1,OPTIMAL,1,MATCH,2.72,2.40,156.6042644,156.6042644,0.0000,1668,18,0,0,156.6042679,-2.23e-08,19.5,0.16,0 2 4 6 8 10 12 14,0,2026-12-26 17:48:25,8a1a60c-dirty,Release,none,
+squfl025-025,easy,mbnb,1,OPTIMAL,1,MATCH,22.58,22.57,168.8071,168.8071,0.0000,762,,,,168.8072718,-1.02e-06,22.6,0.14,0,0,2026-12-26 17:48:27,8a1a60c-dirty,Release,none,
+squfl025-025,easy,mbnbpar,1,OPTIMAL,1,MATCH,23.36,23.28,168.8071,168.8071,0.0000,834,,,,168.8072718,-1.02e-06,28.6,0.13,0 2 4 6 8 10 12 14,0,2026-12-26 17:48:50,8a1a60c-dirty,Release,none,
+squfl025-025,easy,mbnbparmpi,1,OPTIMAL,1,MATCH,16.20,15.83,168.8071386,168.8071386,0.0000,2539,59,0,0,168.8072718,-7.89e-07,127.0,0.15,0 2 4 6 8 10 12 14,0,2026-12-26 17:49:13,8a1a60c-dirty,Release,none,

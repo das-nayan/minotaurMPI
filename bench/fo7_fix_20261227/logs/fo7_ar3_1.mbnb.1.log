@@ -1,0 +1,1010 @@
+# taskset -c 0 /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnb --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/fo7_ar3_1.nl
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/fo7_ar3_1.nl
+Environment: End of user provided options.
+
+mbnb: Minotaur version 0.4 patch 1 git revision v0.1
+mbnb: NLP based Branch-and-bound algorithm for convex MINLP
+mbnb: Visit https://minotaur-solver.github.io/ for details
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/fo7_ar3_1.nl
+AMPLInterface: problem type is MINLP
+AMPLInterface: time used in reading file = 0.00 seconds.
+Solver: time used in reading instance = 0.00
+No of variables: 112, integer variables: 42, binary variables: 0, constraints: 269
+mbnb: objective sense: minimize
+mbnb: time after constraint classification = 0.00
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+mbnb: time after presolve = 0.00
+BranchAndBound: starting branch-and-bound
+ 
+----------------------------------------------------------------------------------------------
+ Cpu(s)   Wall(s)              LB           UB        Gap%     Nodes-Proc     Nodes-Rem   #Sol
+----------------------------------------------------------------------------------------------
+     0         0             -inf          inf         inf              0             0      0
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+IpoptFunInterface: error in evaluating jacobian. Setting eval_within_bnds to True.
+     5         5       7.7943e+00          inf         inf            183           160      0
+    10        10       1.2022e+01          inf         inf            561           488      0
+    15        15       1.3568e+01          inf         inf            966           787      0
+    20        20       1.4319e+01          inf         inf           1361          1004      0
+    25        25       1.4836e+01          inf         inf           1742          1253      0
+    30        30       1.5262e+01          inf         inf           2140          1479      0
+    35        35       1.5531e+01          inf         inf           2508          1737      0
+    40        40       1.5587e+01          inf         inf           2888          2033      0
+    45        45       1.5628e+01          inf         inf           3250          2309      0
+    50        50       1.5628e+01          inf         inf           3602          2607      0
+IpoptEngine: restoration failed, assuming local infeasible.
+    55        55       1.5877e+01          inf         inf           3959          2876      0
+    60        60       1.5964e+01          inf         inf           4338          3071      0
+    65        65       1.6011e+01          inf         inf           4705          3392      0
+    70        70       1.6022e+01          inf         inf           5044          3657      0
+    75        75       1.6053e+01          inf         inf           5403          3906      0
+    80        80       1.6104e+01          inf         inf           5775          4172      0
+    85        85       1.6104e+01          inf         inf           6138          4437      0
+IpoptEngine: restoration failed, assuming local infeasible.
+    90        90       1.6187e+01          inf         inf           6477          4644      0
+    95        95       1.6222e+01          inf         inf           6804          4861      0
+   100       100       1.6267e+01          inf         inf           7111          5056      0
+   105       105       1.6269e+01          inf         inf           7438          5283      0
+   110       110       1.6269e+01          inf         inf           7808          5615      0
+   115       115       1.6269e+01          inf         inf           8171          5926      0
+   120       120       1.6315e+01          inf         inf           8530          6207      0
+   125       125       1.6526e+01          inf         inf           8861          6364      0
+   130       130       1.6609e+01          inf         inf           9239          6644      0
+   135       135       1.6629e+01          inf         inf           9597          6916      0
+   140       140       1.6629e+01          inf         inf           9947          7224      0
+   145       145       1.6629e+01          inf         inf          10280          7505      0
+   150       150       1.6629e+01          inf         inf          10658          7795      0
+   155       155       1.6629e+01          inf         inf          11007          8020      0
+   160       160       1.6656e+01          inf         inf          11380          8279      0
+   165       165       1.6689e+01          inf         inf          11723          8546      0
+   170       170       1.6700e+01          inf         inf          12066          8835      0
+   175       175       1.6719e+01          inf         inf          12415          9092      0
+   180       180       1.6806e+01          inf         inf          12762          9301      0
+   185       185       1.6850e+01          inf         inf          13116          9547      0
+   190       190       1.6855e+01          inf         inf          13490          9865      0
+   195       195       1.6899e+01          inf         inf          13833         10126      0
+   200       200       1.6949e+01          inf         inf          14184         10385      0
+   205       205       1.7032e+01          inf         inf          14504         10541      0
+   210       210       1.7248e+01          inf         inf          14832         10715      0
+   215       215       1.7279e+01          inf         inf          15171         10978      0
+   220       220       1.7292e+01          inf         inf          15506         11245      0
+   225       225       1.7356e+01          inf         inf          15840         11447      0
+   230       230       1.7372e+01          inf         inf          16193         11740      0
+   235       235       1.7384e+01          inf         inf          16533         11992      0
+   240       240       1.7412e+01          inf         inf          16850         12161      0
+   245       245       1.7455e+01          inf         inf          17188         12413      0
+   250       251       1.7498e+01          inf         inf          17500         12591      0
+   255       256       1.7554e+01          inf         inf          17821         12750      0
+   260       261       1.7572e+01          inf         inf          18152         12961      0
+   265       266       1.7599e+01          inf         inf          18492         13209      0
+   270       271       1.7700e+01          inf         inf          18816         13355      0
+   275       276       1.7732e+01          inf         inf          19157         13586      0
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+   280       281       1.7743e+01          inf         inf          19473         13814      0
+   286       286       1.7780e+01          inf         inf          19791         14040      0
+   291       291       1.7780e+01          inf         inf          20131         14310      0
+   296       296       1.7794e+01          inf         inf          20474         14535      0
+   301       301       1.7809e+01          inf         inf          20812         14813      0
+   306       306       1.7850e+01          inf         inf          21143         15046      0
+   311       311       1.7897e+01          inf         inf          21476         15313      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   316       316       1.7897e+01          inf         inf          21803         15600      0
+   321       321       1.7897e+01          inf         inf          22164         15869      0
+   326       326       1.7905e+01          inf         inf          22516         16147      0
+   331       331       1.7923e+01          inf         inf          22873         16430      0
+   336       336       1.7945e+01          inf         inf          23211         16648      0
+   341       341       1.7978e+01          inf         inf          23530         16829      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   346       346       1.8000e+01          inf         inf          23869         17064      0
+   351       351       1.8047e+01          inf         inf          24194         17275      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   356       356       1.8096e+01          inf         inf          24519         17480      0
+   361       361       1.8132e+01          inf         inf          24847         17724      0
+   366       366       1.8154e+01          inf         inf          25166         17967      0
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+   371       371       1.8200e+01          inf         inf          25483         18200      0
+   376       376       1.8217e+01          inf         inf          25836         18491      0
+   381       381       1.8242e+01          inf         inf          26172         18707      0
+   386       386       1.8273e+01          inf         inf          26481         18902      0
+   391       391       1.8318e+01          inf         inf          26808         19093      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   396       396       1.8326e+01          inf         inf          27118         19299      0
+   401       401       1.8340e+01          inf         inf          27438         19521      0
+   406       406       1.8361e+01          inf         inf          27730         19659      0
+   411       411       1.8361e+01          inf         inf          28067         19864      0
+   416       416       1.8385e+01          inf         inf          28358         20007      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   421       421       1.8401e+01          inf         inf          28628         20093      0
+   426       426       1.8413e+01          inf         inf          28956         20349      0
+   431       431       1.8413e+01          inf         inf          29266         20585      0
+   436       436       1.8442e+01          inf         inf          29604         20815      0
+   441       441       1.8452e+01          inf         inf          29942         21063      0
+   446       446       1.8472e+01          inf         inf          30268         21265      0
+   451       451       1.8513e+01          inf         inf          30594         21495      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   456       456       1.8532e+01          inf         inf          30896         21679      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   461       461       1.8535e+01          inf         inf          31235         21906      0
+   466       466       1.8546e+01          inf         inf          31551         22078      0
+   471       471       1.8584e+01          inf         inf          31874         22275      0
+   476       476       1.8612e+01          inf         inf          32217         22516      0
+   481       481       1.8612e+01          inf         inf          32562         22773      0
+   486       486       1.8612e+01          inf         inf          32864         22947      0
+   491       491       1.8624e+01          inf         inf          33205         23216      0
+   496       496       1.8640e+01          inf         inf          33528         23417      0
+   501       501       1.8702e+01          inf         inf          33869         23648      0
+   506       506       1.8703e+01          inf         inf          34229         23932      0
+   511       511       1.8725e+01          inf         inf          34524         24131      0
+   516       516       1.8753e+01          inf         inf          34829         24274      0
+   521       521       1.8802e+01          inf         inf          35142         24455      0
+   526       526       1.8805e+01          inf         inf          35487         24740      0
+   531       531       1.8808e+01          inf         inf          35830         25019      0
+   536       536       1.8821e+01          inf         inf          36148         25247      0
+   541       541       1.8832e+01          inf         inf          36459         25476      0
+   546       547       1.8837e+01          inf         inf          36716         25627      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   551       552       1.8851e+01          inf         inf          37052         25865      0
+   556       557       1.8923e+01          inf         inf          37374         26045      0
+IpoptEngine: restoration failed, assuming local infeasible.
+   561       562       1.8938e+01          inf         inf          37719         26282      0
+   566       567       1.8968e+01          inf         inf          38002         26469      0
+   571       572       1.8968e+01          inf         inf          38350         26765      0
+   576       577       1.9005e+01   4.0393e+01    5.30e+01          38656         26939      1
+   581       582       1.9040e+01   4.0393e+01    5.29e+01          38942         27099      1
+   586       587       1.9062e+01   4.0393e+01    5.28e+01          39264         27329      1
+   591       592       1.9075e+01   4.0393e+01    5.28e+01          39582         27549      1
+   596       597       1.9079e+01   4.0393e+01    5.28e+01          39919         27774      1
+IpoptEngine: restoration failed, assuming local infeasible.
+   601       602       1.9101e+01   4.0393e+01    5.27e+01          40233         27982      1
+   606       607       1.9122e+01   4.0393e+01    5.27e+01          40541         28116      1
+   611       612       1.9156e+01   4.0393e+01    5.26e+01          40846         28273      1
+   617       617       1.9164e+01   4.0393e+01    5.26e+01          41178         28499      1
+   622       622       1.9174e+01   4.0393e+01    5.25e+01          41381         28632      1
+   627       627       1.9179e+01   4.0393e+01    5.25e+01          41696         28831      1
+   632       632       1.9200e+01   4.0393e+01    5.25e+01          42010         29003      1
+   637       637       1.9239e+01   4.0393e+01    5.24e+01          42192         29137      1
+   642       642       1.9257e+01   4.0393e+01    5.23e+01          42501         29336      1
+   647       647       1.9293e+01   4.0393e+01    5.22e+01          42821         29538      1
+   652       652       1.9340e+01   4.0393e+01    5.21e+01          43140         29725      1
+   657       657       1.9367e+01   4.0393e+01    5.21e+01          43457         29916      1
+IpoptEngine: restoration failed, assuming local infeasible.
+   662       662       1.9400e+01   4.0393e+01    5.20e+01          43739         29970      1
+   667       667       1.9400e+01   4.0393e+01    5.20e+01          43994         29885      1
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+   672       672       1.9400e+01   4.0393e+01    5.20e+01          44230         29855      1
+   677       677       1.9400e+01   3.9337e+01    5.07e+01          44497         29820      2
+   682       682       1.9400e+01   3.8131e+01    4.91e+01          44759         29776      3
+IpoptEngine: restoration failed, assuming local infeasible.
+   687       687       1.9400e+01   3.7590e+01    4.84e+01          45025         29726      4
+IpoptEngine: restoration failed, assuming local infeasible.
+   692       692       1.9400e+01   3.7590e+01    4.84e+01          45286         29665      4
+IpoptEngine: restoration failed, assuming local infeasible.
+   697       697       1.9400e+01   3.7396e+01    4.81e+01          45543         29590      5
+   702       702       1.9400e+01   3.7396e+01    4.81e+01          45798         29543      5
+   707       707       1.9400e+01   3.7396e+01    4.81e+01          46042         29477      5
+   712       712       1.9400e+01   3.7396e+01    4.81e+01          46287         29442      5
+IpoptEngine: restoration failed, assuming local infeasible.
+   717       717       1.9400e+01   3.5774e+01    4.58e+01          46432         29403      6
+IpoptEngine: restoration failed, assuming local infeasible.
+   722       722       1.9400e+01   3.5774e+01    4.58e+01          46678         29327      6
+   727       727       1.9400e+01   3.5774e+01    4.58e+01          46936         29289      6
+   732       732       1.9400e+01   3.5774e+01    4.58e+01          47192         29233      6
+   737       737       1.9400e+01   3.5121e+01    4.48e+01          47440         29163      7
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+   742       742       1.9400e+01   3.5121e+01    4.48e+01          47687         29096      7
+   747       747       1.9400e+01   3.5121e+01    4.48e+01          47929         29066      7
+   752       752       1.9400e+01   3.5121e+01    4.48e+01          48179         29026      7
+IpoptEngine: restoration failed, assuming local infeasible.
+   757       757       1.9400e+01   3.5121e+01    4.48e+01          48399         28960      7
+IpoptEngine: restoration failed, assuming local infeasible.
+   762       762       1.9400e+01   3.4695e+01    4.41e+01          48655         28902      8
+   767       767       1.9400e+01   3.4695e+01    4.41e+01          48908         28835      8
+   772       772       1.9400e+01   3.4695e+01    4.41e+01          49123         28824      8
+   777       777       1.9400e+01   3.4695e+01    4.41e+01          49414         28815      8
+   782       782       1.9400e+01   3.4695e+01    4.41e+01          49742         28801      8
+   787       787       1.9400e+01   3.4695e+01    4.41e+01          49988         28737      8
+IpoptEngine: restoration failed, assuming local infeasible.
+   792       792       1.9400e+01   3.3718e+01    4.25e+01          50233         28678      9
+   797       797       1.9400e+01   3.3718e+01    4.25e+01          50479         28598      9
+   802       802       1.9400e+01   3.3718e+01    4.25e+01          50752         28553      9
+   807       807       1.9400e+01   3.3718e+01    4.25e+01          51001         28448      9
+   812       812       1.9400e+01   3.3718e+01    4.25e+01          51255         28402      9
+IpoptEngine: restoration failed, assuming local infeasible.
+   817       817       1.9400e+01   3.3718e+01    4.25e+01          51482         28323      9
+   822       823       1.9400e+01   3.3718e+01    4.25e+01          51728         28313      9
+   827       828       1.9400e+01   3.3718e+01    4.25e+01          51849         28276      9
+IpoptEngine: restoration failed, assuming local infeasible.
+   832       833       1.9400e+01   3.2664e+01    4.06e+01          52144         28145     12
+IpoptEngine: restoration failed, assuming local infeasible.
+   837       838       1.9400e+01   3.2664e+01    4.06e+01          52391         28074     12
+   842       843       1.9400e+01   3.2664e+01    4.06e+01          52621         28062     12
+   848       848       1.9400e+01   3.2664e+01    4.06e+01          52807         28004     12
+   853       853       1.9400e+01   3.2664e+01    4.06e+01          53050         27901     12
+IpoptEngine: restoration failed, assuming local infeasible.
+   858       858       1.9400e+01   3.2664e+01    4.06e+01          53225         27854     12
+IpoptEngine: restoration failed, assuming local infeasible.
+   863       863       1.9400e+01   3.2664e+01    4.06e+01          53490         27795     12
+   868       868       1.9400e+01   3.2664e+01    4.06e+01          53727         27780     12
+IpoptEngine: restoration failed, assuming local infeasible.
+   873       873       1.9400e+01   3.2664e+01    4.06e+01          53974         27777     12
+   878       879       1.9400e+01   3.2664e+01    4.06e+01          54237         27756     12
+   883       884       1.9400e+01   3.2664e+01    4.06e+01          54497         27716     12
+   888       889       1.9400e+01   3.2664e+01    4.06e+01          54751         27648     12
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+   893       894       1.9400e+01   3.2664e+01    4.06e+01          55015         27572     12
+IpoptEngine: restoration failed, assuming local infeasible.
+   898       899       1.9400e+01   3.2664e+01    4.06e+01          55290         27553     12
+   903       904       1.9400e+01   3.1891e+01    3.92e+01          55543         27516     13
+IpoptEngine: restoration failed, assuming local infeasible.
+   908       909       1.9400e+01   3.1891e+01    3.92e+01          55794         27445     13
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+   913       914       1.9400e+01   3.1891e+01    3.92e+01          56035         27350     13
+   918       919       1.9400e+01   3.1891e+01    3.92e+01          56283         27320     13
+IpoptEngine: restoration failed, assuming local infeasible.
+   923       924       1.9400e+01   3.1891e+01    3.92e+01          56536         27247     13
+   928       929       1.9400e+01   3.1891e+01    3.92e+01          56786         27183     13
+   933       934       1.9400e+01   3.1891e+01    3.92e+01          57034         27131     13
+   938       939       1.9400e+01   3.1891e+01    3.92e+01          57279         27084     13
+   943       944       1.9400e+01   3.1891e+01    3.92e+01          57533         27044     13
+   948       949       1.9400e+01   3.1891e+01    3.92e+01          57770         27001     13
+   953       954       1.9400e+01   3.1891e+01    3.92e+01          58040         26955     13
+   958       959       1.9400e+01   3.1891e+01    3.92e+01          58284         26875     13
+   963       964       1.9400e+01   3.1891e+01    3.92e+01          58551         26818     13
+IpoptEngine: restoration failed, assuming local infeasible.
+   968       969       1.9400e+01   3.1891e+01    3.92e+01          58777         26718     13
+   973       974       1.9400e+01   3.1891e+01    3.92e+01          59038         26673     13
+IpoptEngine: restoration failed, assuming local infeasible.
+   978       979       1.9400e+01   3.1891e+01    3.92e+01          59287         26618     13
+   983       984       1.9400e+01   3.1891e+01    3.92e+01          59523         26594     13
+   989       989       1.9400e+01   3.1891e+01    3.92e+01          59771         26576     13
+   994       994       1.9400e+01   3.1891e+01    3.92e+01          60001         26532     13
+   999       999       1.9400e+01   3.1891e+01    3.92e+01          60258         26525     13
+  1004      1004       1.9400e+01   3.1891e+01    3.92e+01          60490         26497     13
+IpoptEngine: restoration failed, assuming local infeasible.
+  1009      1009       1.9400e+01   3.1891e+01    3.92e+01          60726         26449     13
+  1014      1014       1.9400e+01   3.1891e+01    3.92e+01          60976         26403     13
+  1019      1019       1.9400e+01   3.1891e+01    3.92e+01          61226         26367     13
+  1024      1024       1.9400e+01   3.1891e+01    3.92e+01          61470         26331     13
+IpoptEngine: restoration failed, assuming local infeasible.
+  1029      1029       1.9400e+01   3.1891e+01    3.92e+01          61727         26286     13
+  1034      1034       1.9400e+01   3.1891e+01    3.92e+01          61973         26246     13
+IpoptEngine: restoration failed, assuming local infeasible.
+  1039      1039       1.9400e+01   3.1891e+01    3.92e+01          62228         26187     13
+  1044      1044       1.9400e+01   3.1891e+01    3.92e+01          62500         26147     13
+  1049      1049       1.9400e+01   3.1891e+01    3.92e+01          62759         26136     13
+IpoptEngine: restoration failed, assuming local infeasible.
+  1054      1054       1.9400e+01   3.1891e+01    3.92e+01          63004         26103     13
+  1059      1059       1.9400e+01   3.1891e+01    3.92e+01          63250         26063     13
+  1064      1064       1.9400e+01   3.1891e+01    3.92e+01          63501         26020     13
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1069      1069       1.9400e+01   3.1891e+01    3.92e+01          63735         25988     13
+  1074      1074       1.9400e+01   3.1607e+01    3.86e+01          64005         25978     14
+IpoptEngine: restoration failed, assuming local infeasible.
+  1079      1079       1.9400e+01   3.1607e+01    3.86e+01          64282         25963     14
+IpoptEngine: restoration failed, assuming local infeasible.
+  1084      1084       1.9400e+01   3.1212e+01    3.78e+01          64513         25930     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1089      1089       1.9400e+01   3.1212e+01    3.78e+01          64761         25898     15
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1094      1094       1.9400e+01   3.1212e+01    3.78e+01          64941         25862     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1099      1099       1.9400e+01   3.1212e+01    3.78e+01          65187         25818     15
+  1104      1104       1.9400e+01   3.1212e+01    3.78e+01          65457         25770     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1109      1109       1.9400e+01   3.1212e+01    3.78e+01          65721         25716     15
+  1114      1114       1.9400e+01   3.1212e+01    3.78e+01          65954         25709     15
+  1119      1119       1.9400e+01   3.1212e+01    3.78e+01          66210         25667     15
+  1124      1124       1.9400e+01   3.1212e+01    3.78e+01          66464         25623     15
+  1129      1129       1.9400e+01   3.1212e+01    3.78e+01          66715         25614     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1134      1134       1.9400e+01   3.1212e+01    3.78e+01          66956         25611     15
+  1139      1139       1.9400e+01   3.1212e+01    3.78e+01          67192         25591     15
+  1144      1145       1.9400e+01   3.1212e+01    3.78e+01          67461         25556     15
+  1149      1150       1.9400e+01   3.1212e+01    3.78e+01          67717         25496     15
+  1154      1155       1.9400e+01   3.1212e+01    3.78e+01          67958         25439     15
+  1159      1160       1.9400e+01   3.1212e+01    3.78e+01          68205         25388     15
+  1164      1165       1.9400e+01   3.1212e+01    3.78e+01          68475         25354     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1169      1170       1.9400e+01   3.1212e+01    3.78e+01          68720         25313     15
+  1174      1175       1.9400e+01   3.1212e+01    3.78e+01          68997         25304     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1179      1180       1.9400e+01   3.1212e+01    3.78e+01          69263         25266     15
+  1184      1185       1.9400e+01   3.1212e+01    3.78e+01          69516         25221     15
+  1189      1190       1.9400e+01   3.1212e+01    3.78e+01          69730         25195     15
+  1194      1195       1.9400e+01   3.1212e+01    3.78e+01          69980         25143     15
+  1201      1201       1.9400e+01   3.1212e+01    3.78e+01          70225         25086     15
+  1206      1206       1.9400e+01   3.1212e+01    3.78e+01          70490         25041     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1211      1211       1.9400e+01   3.1212e+01    3.78e+01          70731         24998     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1216      1216       1.9400e+01   3.1212e+01    3.78e+01          70996         24953     15
+  1221      1221       1.9400e+01   3.1212e+01    3.78e+01          71210         24897     15
+  1226      1226       1.9400e+01   3.1212e+01    3.78e+01          71452         24845     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1231      1231       1.9400e+01   3.1212e+01    3.78e+01          71716         24813     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1236      1236       1.9400e+01   3.1212e+01    3.78e+01          71876         24785     15
+  1241      1241       1.9400e+01   3.1212e+01    3.78e+01          72129         24782     15
+IpoptEngine: restoration failed, assuming local infeasible.
+  1246      1247       1.9400e+01   3.1212e+01    3.78e+01          72359         24756     15
+  1251      1252       1.9400e+01   3.1212e+01    3.78e+01          72612         24723     15
+  1256      1257       1.9400e+01   3.1212e+01    3.78e+01          72808         24669     15
+  1261      1262       1.9400e+01   3.1212e+01    3.78e+01          72949         24636     15
+  1266      1267       1.9400e+01   3.1212e+01    3.78e+01          73196         24617     15
+  1271      1272       1.9400e+01   3.1212e+01    3.78e+01          73459         24600     15
+  1276      1277       1.9400e+01   3.1212e+01    3.78e+01          73722         24603     15
+  1281      1282       1.9400e+01   3.1212e+01    3.78e+01          73975         24556     15
+  1286      1287       1.9400e+01   3.1212e+01    3.78e+01          74142         24549     15
+  1291      1292       1.9400e+01   3.1212e+01    3.78e+01          74370         24543     15
+  1296      1297       1.9400e+01   3.1212e+01    3.78e+01          74625         24530     15
+  1301      1302       1.9400e+01   3.1212e+01    3.78e+01          74881         24492     15
+  1306      1307       1.9400e+01   3.0524e+01    3.64e+01          75170         24479     16
+  1311      1312       1.9400e+01   3.0524e+01    3.64e+01          75427         24482     16
+IpoptEngine: restoration failed, assuming local infeasible.
+  1316      1317       1.9400e+01   3.0524e+01    3.64e+01          75659         24450     16
+  1321      1322       1.9400e+01   3.0524e+01    3.64e+01          75913         24422     16
+  1326      1327       1.9400e+01   3.0524e+01    3.64e+01          76171         24380     16
+  1331      1332       1.9400e+01   3.0524e+01    3.64e+01          76438         24365     16
+  1336      1337       1.9400e+01   3.0524e+01    3.64e+01          76687         24326     16
+  1341      1342       1.9400e+01   3.0524e+01    3.64e+01          76906         24287     16
+  1346      1347       1.9400e+01   3.0524e+01    3.64e+01          77167         24242     16
+  1351      1352       1.9400e+01   3.0524e+01    3.64e+01          77406         24163     16
+  1356      1357       1.9400e+01   3.0524e+01    3.64e+01          77655         24134     16
+  1361      1362       1.9400e+01   3.0524e+01    3.64e+01          77898         24121     16
+IpoptEngine: restoration failed, assuming local infeasible.
+  1366      1367       1.9400e+01   3.0524e+01    3.64e+01          78140         24077     16
+  1371      1372       1.9400e+01   3.0524e+01    3.64e+01          78408         24059     16
+IpoptEngine: restoration failed, assuming local infeasible.
+  1376      1377       1.9400e+01   3.0524e+01    3.64e+01          78557         24036     16
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1381      1382       1.9400e+01   3.0524e+01    3.64e+01          78812         24017     16
+  1386      1387       1.9400e+01   3.0524e+01    3.64e+01          79059         23956     16
+  1391      1392       1.9400e+01   3.0119e+01    3.56e+01          79339         23934     19
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1396      1397       1.9400e+01   3.0119e+01    3.56e+01          79577         23916     19
+  1401      1402       1.9400e+01   2.8900e+01    3.29e+01          79821         23870     20
+  1406      1407       1.9400e+01   2.8900e+01    3.29e+01          80066         23797     20
+IpoptEngine: restoration failed, assuming local infeasible.
+  1411      1412       1.9400e+01   2.8900e+01    3.29e+01          80293         23742     20
+  1416      1417       1.9400e+01   2.8900e+01    3.29e+01          80549         23670     20
+  1421      1422       1.9400e+01   2.8900e+01    3.29e+01          80805         23590     20
+IpoptEngine: restoration failed, assuming local infeasible.
+  1426      1427       1.9400e+01   2.8900e+01    3.29e+01          81043         23550     20
+  1431      1432       1.9400e+01   2.8900e+01    3.29e+01          81304         23477     20
+  1436      1437       1.9400e+01   2.8900e+01    3.29e+01          81561         23452     20
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1441      1442       1.9400e+01   2.8900e+01    3.29e+01          81826         23377     20
+IpoptEngine: restoration failed, assuming local infeasible.
+  1446      1447       1.9400e+01   2.8900e+01    3.29e+01          82072         23375     20
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1451      1452       1.9400e+01   2.8900e+01    3.29e+01          82297         23324     20
+  1456      1457       1.9400e+01   2.8900e+01    3.29e+01          82533         23256     20
+  1461      1462       1.9400e+01   2.8507e+01    3.19e+01          82806         23211     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1466      1467       1.9400e+01   2.8507e+01    3.19e+01          83048         23121     21
+  1471      1472       1.9400e+01   2.8507e+01    3.19e+01          83299         23020     21
+  1476      1477       1.9400e+01   2.8507e+01    3.19e+01          83527         22946     21
+  1482      1482       1.9400e+01   2.8507e+01    3.19e+01          83767         22846     21
+  1487      1487       1.9400e+01   2.8507e+01    3.19e+01          84010         22793     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1492      1492       1.9400e+01   2.8507e+01    3.19e+01          84260         22721     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1497      1497       1.9400e+01   2.8507e+01    3.19e+01          84509         22644     21
+  1502      1502       1.9400e+01   2.8507e+01    3.19e+01          84769         22588     21
+  1507      1507       1.9400e+01   2.8507e+01    3.19e+01          85016         22537     21
+  1512      1512       1.9400e+01   2.8507e+01    3.19e+01          85262         22465     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1517      1517       1.9400e+01   2.8507e+01    3.19e+01          85490         22417     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1522      1522       1.9400e+01   2.8507e+01    3.19e+01          85720         22349     21
+  1527      1527       1.9400e+01   2.8507e+01    3.19e+01          85967         22280     21
+  1532      1532       1.9400e+01   2.8507e+01    3.19e+01          86207         22196     21
+  1537      1537       1.9400e+01   2.8507e+01    3.19e+01          86446         22151     21
+  1542      1542       1.9400e+01   2.8507e+01    3.19e+01          86701         22122     21
+  1547      1547       1.9400e+01   2.8507e+01    3.19e+01          86939         22064     21
+  1552      1552       1.9400e+01   2.8507e+01    3.19e+01          87096         22029     21
+  1557      1557       1.9400e+01   2.8507e+01    3.19e+01          87357         21958     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1562      1562       1.9400e+01   2.8507e+01    3.19e+01          87603         21898     21
+  1567      1567       1.9400e+01   2.8507e+01    3.19e+01          87849         21862     21
+  1572      1572       1.9400e+01   2.8507e+01    3.19e+01          88110         21839     21
+  1577      1577       1.9400e+01   2.8507e+01    3.19e+01          88352         21785     21
+  1582      1583       1.9400e+01   2.8507e+01    3.19e+01          88602         21753     21
+  1587      1588       1.9400e+01   2.8507e+01    3.19e+01          88864         21709     21
+  1592      1593       1.9400e+01   2.8507e+01    3.19e+01          89045         21682     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1597      1598       1.9400e+01   2.8507e+01    3.19e+01          89293         21632     21
+  1602      1603       1.9400e+01   2.8507e+01    3.19e+01          89566         21599     21
+  1607      1608       1.9400e+01   2.8507e+01    3.19e+01          89833         21548     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1612      1613       1.9400e+01   2.8507e+01    3.19e+01          90056         21481     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1617      1618       1.9400e+01   2.8507e+01    3.19e+01          90310         21411     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1622      1623       1.9400e+01   2.8507e+01    3.19e+01          90557         21372     21
+  1627      1628       1.9400e+01   2.8507e+01    3.19e+01          90798         21301     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1632      1633       1.9400e+01   2.8507e+01    3.19e+01          91059         21248     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1637      1638       1.9400e+01   2.8507e+01    3.19e+01          91301         21198     21
+  1642      1643       1.9400e+01   2.8507e+01    3.19e+01          91543         21140     21
+  1647      1648       1.9400e+01   2.8507e+01    3.19e+01          91798         21061     21
+  1652      1653       1.9400e+01   2.8507e+01    3.19e+01          92070         21011     21
+  1657      1658       1.9400e+01   2.8507e+01    3.19e+01          92339         20976     21
+  1662      1663       1.9400e+01   2.8507e+01    3.19e+01          92604         20973     21
+  1667      1668       1.9400e+01   2.8507e+01    3.19e+01          92869         20940     21
+  1672      1673       1.9400e+01   2.8507e+01    3.19e+01          93129         20888     21
+  1677      1678       1.9400e+01   2.8507e+01    3.19e+01          93385         20884     21
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1682      1683       1.9400e+01   2.8507e+01    3.19e+01          93608         20825     21
+  1687      1688       1.9400e+01   2.8507e+01    3.19e+01          93857         20774     21
+  1692      1693       1.9400e+01   2.8507e+01    3.19e+01          94103         20732     21
+  1697      1698       1.9400e+01   2.8507e+01    3.19e+01          94380         20719     21
+  1702      1703       1.9400e+01   2.8507e+01    3.19e+01          94636         20685     21
+  1707      1708       1.9400e+01   2.8507e+01    3.19e+01          94867         20632     21
+  1712      1713       1.9400e+01   2.8507e+01    3.19e+01          95110         20607     21
+  1717      1718       1.9400e+01   2.8507e+01    3.19e+01          95382         20575     21
+  1722      1723       1.9400e+01   2.8507e+01    3.19e+01          95638         20519     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1727      1728       1.9400e+01   2.8507e+01    3.19e+01          95889         20490     21
+  1732      1733       1.9400e+01   2.8507e+01    3.19e+01          96149         20480     21
+  1737      1738       1.9400e+01   2.8507e+01    3.19e+01          96408         20425     21
+  1742      1743       1.9400e+01   2.8507e+01    3.19e+01          96659         20370     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1747      1748       1.9400e+01   2.8507e+01    3.19e+01          96909         20324     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1752      1753       1.9400e+01   2.8507e+01    3.19e+01          97166         20303     21
+  1757      1758       1.9400e+01   2.8507e+01    3.19e+01          97408         20239     21
+  1762      1763       1.9400e+01   2.8507e+01    3.19e+01          97662         20171     21
+  1767      1768       1.9400e+01   2.8507e+01    3.19e+01          97883         20114     21
+  1772      1773       1.9400e+01   2.8507e+01    3.19e+01          98116         20083     21
+  1777      1778       1.9400e+01   2.8507e+01    3.19e+01          98345         20010     21
+  1782      1783       1.9400e+01   2.8507e+01    3.19e+01          98599         19966     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1787      1788       1.9400e+01   2.8507e+01    3.19e+01          98846         19925     21
+  1792      1793       1.9400e+01   2.8507e+01    3.19e+01          99079         19886     21
+  1797      1798       1.9400e+01   2.8507e+01    3.19e+01          99323         19862     21
+  1802      1803       1.9400e+01   2.8507e+01    3.19e+01          99582         19867     21
+  1807      1808       1.9400e+01   2.8507e+01    3.19e+01          99825         19812     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1812      1813       1.9400e+01   2.8507e+01    3.19e+01         100085         19780     21
+  1817      1818       1.9400e+01   2.8507e+01    3.19e+01         100351         19774     21
+  1822      1823       1.9400e+01   2.8507e+01    3.19e+01         100620         19775     21
+  1827      1828       1.9400e+01   2.8507e+01    3.19e+01         100899         19782     21
+  1832      1833       1.9400e+01   2.8507e+01    3.19e+01         101170         19777     21
+  1837      1838       1.9400e+01   2.8507e+01    3.19e+01         101447         19768     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1842      1843       1.9400e+01   2.8507e+01    3.19e+01         101662         19733     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1848      1848       1.9400e+01   2.8507e+01    3.19e+01         101775         19692     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1853      1853       1.9400e+01   2.8507e+01    3.19e+01         102025         19682     21
+  1858      1858       1.9400e+01   2.8507e+01    3.19e+01         102276         19629     21
+  1863      1863       1.9400e+01   2.8507e+01    3.19e+01         102542         19623     21
+  1868      1868       1.9400e+01   2.8507e+01    3.19e+01         102793         19604     21
+IpoptEngine: restoration failed, assuming local infeasible.
+  1873      1874       1.9400e+01   2.8507e+01    3.19e+01         103036         19569     21
+  1878      1879       1.9400e+01   2.8273e+01    3.14e+01         103306         19531     23
+IpoptEngine: restoration failed, assuming local infeasible.
+  1883      1884       1.9400e+01   2.8273e+01    3.14e+01         103524         19515     23
+  1888      1889       1.9400e+01   2.8273e+01    3.14e+01         103783         19504     23
+  1893      1894       1.9400e+01   2.8273e+01    3.14e+01         104026         19493     23
+  1898      1899       1.9400e+01   2.8273e+01    3.14e+01         104278         19491     23
+IpoptEngine: restoration failed, assuming local infeasible.
+  1903      1904       1.9400e+01   2.8273e+01    3.14e+01         104551         19468     23
+  1908      1909       1.9400e+01   2.8273e+01    3.14e+01         104794         19453     23
+  1913      1914       1.9400e+01   2.8273e+01    3.14e+01         105041         19426     23
+  1918      1919       1.9400e+01   2.8273e+01    3.14e+01         105267         19388     23
+IpoptEngine: restoration failed, assuming local infeasible.
+  1923      1924       1.9400e+01   2.8273e+01    3.14e+01         105526         19323     23
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1928      1929       1.9400e+01   2.8273e+01    3.14e+01         105763         19296     23
+  1933      1934       1.9400e+01   2.8273e+01    3.14e+01         106022         19267     23
+  1938      1939       1.9400e+01   2.8273e+01    3.14e+01         106283         19274     23
+  1943      1944       1.9400e+01   2.8273e+01    3.14e+01         106534         19239     23
+  1948      1949       1.9400e+01   2.8273e+01    3.14e+01         106778         19213     23
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1953      1954       1.9400e+01   2.8273e+01    3.14e+01         107036         19209     23
+  1958      1959       1.9400e+01   2.8273e+01    3.14e+01         107284         19183     23
+  1963      1964       1.9400e+01   2.8273e+01    3.14e+01         107538         19153     23
+  1968      1969       1.9400e+01   2.8273e+01    3.14e+01         107797         19122     23
+  1973      1974       1.9400e+01   2.8273e+01    3.14e+01         108074         19105     23
+  1978      1979       1.9400e+01   2.8273e+01    3.14e+01         108326         19069     23
+  1983      1984       1.9400e+01   2.8273e+01    3.14e+01         108585         19028     23
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  1988      1989       1.9400e+01   2.8273e+01    3.14e+01         108825         19000     23
+  1993      1994       1.9400e+01   2.8273e+01    3.14e+01         109100         18977     23
+  1998      1999       1.9400e+01   2.8273e+01    3.14e+01         109341         18932     23
+  2003      2004       1.9400e+01   2.8273e+01    3.14e+01         109588         18897     23
+  2008      2009       1.9400e+01   2.7386e+01    2.92e+01         109854         18873     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2013      2014       1.9400e+01   2.7386e+01    2.92e+01         110084         18865     24
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2018      2019       1.9400e+01   2.7386e+01    2.92e+01         110325         18812     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2023      2024       1.9400e+01   2.7386e+01    2.92e+01         110602         18757     24
+  2028      2029       1.9400e+01   2.7386e+01    2.92e+01         110870         18711     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2033      2034       1.9400e+01   2.7386e+01    2.92e+01         111095         18692     24
+  2038      2039       1.9400e+01   2.7386e+01    2.92e+01         111359         18624     24
+  2043      2044       1.9400e+01   2.7386e+01    2.92e+01         111615         18590     24
+  2048      2049       1.9400e+01   2.7386e+01    2.92e+01         111879         18512     24
+  2053      2054       1.9400e+01   2.7386e+01    2.92e+01         112030         18479     24
+  2058      2059       1.9400e+01   2.7386e+01    2.92e+01         112281         18440     24
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2063      2064       1.9400e+01   2.7386e+01    2.92e+01         112533         18386     24
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2068      2069       1.9400e+01   2.7386e+01    2.92e+01         112767         18320     24
+  2073      2074       1.9400e+01   2.7386e+01    2.92e+01         113020         18255     24
+  2078      2079       1.9400e+01   2.7386e+01    2.92e+01         113278         18217     24
+  2083      2084       1.9400e+01   2.7386e+01    2.92e+01         113521         18168     24
+  2088      2089       1.9400e+01   2.7386e+01    2.92e+01         113781         18096     24
+  2093      2094       1.9400e+01   2.7386e+01    2.92e+01         114050         18065     24
+  2098      2099       1.9400e+01   2.7386e+01    2.92e+01         114304         18013     24
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2103      2104       1.9400e+01   2.7386e+01    2.92e+01         114554         17933     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2108      2109       1.9400e+01   2.7386e+01    2.92e+01         114812         17909     24
+  2113      2114       1.9400e+01   2.7386e+01    2.92e+01         115053         17874     24
+  2118      2119       1.9400e+01   2.7386e+01    2.92e+01         115315         17820     24
+  2123      2124       1.9400e+01   2.7386e+01    2.92e+01         115597         17798     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2128      2129       1.9400e+01   2.7386e+01    2.92e+01         115858         17781     24
+  2133      2134       1.9400e+01   2.7386e+01    2.92e+01         116124         17759     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2138      2139       1.9400e+01   2.7386e+01    2.92e+01         116367         17728     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2143      2144       1.9400e+01   2.7386e+01    2.92e+01         116620         17703     24
+  2148      2149       1.9400e+01   2.7386e+01    2.92e+01         116868         17677     24
+  2153      2154       1.9400e+01   2.7386e+01    2.92e+01         117108         17635     24
+  2158      2159       1.9400e+01   2.7386e+01    2.92e+01         117368         17591     24
+  2163      2164       1.9400e+01   2.7386e+01    2.92e+01         117617         17574     24
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2168      2169       1.9400e+01   2.7386e+01    2.92e+01         117869         17526     24
+  2173      2174       1.9400e+01   2.7386e+01    2.92e+01         118107         17494     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2178      2179       1.9400e+01   2.7386e+01    2.92e+01         118345         17448     24
+  2183      2184       1.9400e+01   2.7386e+01    2.92e+01         118529         17410     24
+  2188      2189       1.9400e+01   2.7386e+01    2.92e+01         118799         17374     24
+  2193      2194       1.9400e+01   2.7386e+01    2.92e+01         119059         17364     24
+  2198      2199       1.9400e+01   2.7386e+01    2.92e+01         119305         17328     24
+  2203      2205       1.9400e+01   2.7386e+01    2.92e+01         119532         17303     24
+  2209      2210       1.9400e+01   2.7386e+01    2.92e+01         119773         17280     24
+  2214      2215       1.9400e+01   2.7386e+01    2.92e+01         120038         17251     24
+  2219      2220       1.9400e+01   2.7386e+01    2.92e+01         120254         17249     24
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2224      2225       1.9400e+01   2.7386e+01    2.92e+01         120468         17249     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2229      2230       1.9400e+01   2.7386e+01    2.92e+01         120687         17244     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2234      2235       1.9400e+01   2.7386e+01    2.92e+01         120916         17245     24
+  2239      2240       1.9400e+01   2.7386e+01    2.92e+01         121046         17241     24
+  2244      2245       1.9400e+01   2.7386e+01    2.92e+01         121309         17212     24
+  2249      2250       1.9400e+01   2.7386e+01    2.92e+01         121564         17183     24
+  2254      2255       1.9400e+01   2.7386e+01    2.92e+01         121742         17181     24
+  2259      2260       1.9400e+01   2.7386e+01    2.92e+01         121990         17151     24
+  2264      2265       1.9400e+01   2.7386e+01    2.92e+01         122219         17142     24
+IpoptEngine: restoration failed, assuming local infeasible.
+  2269      2270       1.9400e+01   2.7386e+01    2.92e+01         122483         17096     24
+  2274      2275       1.9400e+01   2.7386e+01    2.92e+01         122740         17053     24
+  2279      2280       1.9400e+01   2.7386e+01    2.92e+01         122998         17037     24
+  2284      2285       1.9400e+01   2.6753e+01    2.75e+01         123252         16991     25
+  2289      2290       1.9400e+01   2.6753e+01    2.75e+01         123491         16938     25
+IpoptEngine: restoration failed, assuming local infeasible.
+  2294      2295       1.9400e+01   2.6753e+01    2.75e+01         123716         16885     25
+  2299      2300       1.9400e+01   2.6753e+01    2.75e+01         123971         16860     25
+  2304      2305       1.9400e+01   2.6753e+01    2.75e+01         124131         16812     25
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2309      2310       1.9400e+01   2.6753e+01    2.75e+01         124398         16795     25
+  2314      2315       1.9400e+01   2.6753e+01    2.75e+01         124611         16798     25
+IpoptEngine: restoration failed, assuming local infeasible.
+  2319      2320       1.9400e+01   2.6753e+01    2.75e+01         124840         16769     25
+IpoptEngine: restoration failed, assuming local infeasible.
+  2324      2325       1.9400e+01   2.6753e+01    2.75e+01         125079         16740     25
+IpoptEngine: restoration failed, assuming local infeasible.
+  2329      2330       1.9400e+01   2.6753e+01    2.75e+01         125353         16686     25
+IpoptEngine: restoration failed, assuming local infeasible.
+  2334      2335       1.9400e+01   2.5678e+01    2.45e+01         125587         16636     27
+  2339      2340       1.9400e+01   2.5678e+01    2.45e+01         125834         16533     27
+IpoptEngine: restoration failed, assuming local infeasible.
+  2344      2345       1.9400e+01   2.5678e+01    2.45e+01         126088         16419     27
+IpoptEngine: restoration failed, assuming local infeasible.
+  2349      2350       1.9400e+01   2.5678e+01    2.45e+01         126332         16339     27
+IpoptEngine: restoration failed, assuming local infeasible.
+  2354      2355       1.9400e+01   2.5678e+01    2.45e+01         126528         16247     27
+  2359      2360       1.9400e+01   2.5678e+01    2.45e+01         126766         16175     27
+  2364      2365       1.9400e+01   2.5678e+01    2.45e+01         127044         16151     27
+  2369      2370       1.9400e+01   2.5678e+01    2.45e+01         127280         16077     27
+IpoptEngine: restoration failed, assuming local infeasible.
+  2374      2375       1.9400e+01   2.5678e+01    2.45e+01         127534         16023     27
+  2379      2380       1.9400e+01   2.5678e+01    2.45e+01         127787         15914     27
+  2384      2385       1.9400e+01   2.5678e+01    2.45e+01         128036         15865     27
+  2389      2390       1.9400e+01   2.5678e+01    2.45e+01         128300         15789     27
+  2394      2395       1.9400e+01   2.5678e+01    2.45e+01         128568         15719     27
+  2399      2400       1.9400e+01   2.5678e+01    2.45e+01         128838         15673     27
+  2404      2405       1.9400e+01   2.5678e+01    2.45e+01         129081         15676     27
+  2409      2410       1.9400e+01   2.5678e+01    2.45e+01         129331         15674     27
+  2414      2415       1.9400e+01   2.5678e+01    2.45e+01         129585         15618     27
+  2419      2420       1.9400e+01   2.5678e+01    2.45e+01         129840         15559     27
+  2424      2425       1.9400e+01   2.5678e+01    2.45e+01         130095         15488     27
+IpoptEngine: restoration failed, assuming local infeasible.
+  2429      2430       1.9400e+01   2.5678e+01    2.45e+01         130334         15417     27
+  2434      2435       1.9400e+01   2.5678e+01    2.45e+01         130566         15339     27
+  2439      2440       1.9400e+01   2.5678e+01    2.45e+01         130814         15261     27
+  2444      2445       1.9400e+01   2.5678e+01    2.45e+01         131047         15232     27
+  2449      2450       1.9400e+01   2.5678e+01    2.45e+01         131335         15188     27
+  2454      2455       1.9400e+01   2.5678e+01    2.45e+01         131606         15175     27
+  2459      2460       1.9400e+01   2.5678e+01    2.45e+01         131865         15144     27
+  2464      2465       1.9400e+01   2.5678e+01    2.45e+01         132113         15136     27
+  2469      2470       1.9400e+01   2.5678e+01    2.45e+01         132376         15087     27
+  2474      2475       1.9400e+01   2.5678e+01    2.45e+01         132643         15064     27
+  2479      2480       1.9400e+01   2.5678e+01    2.45e+01         132898         15033     27
+  2484      2485       1.9400e+01   2.5678e+01    2.45e+01         133153         14970     27
+  2489      2491       1.9400e+01   2.5678e+01    2.45e+01         133431         14950     27
+  2494      2496       1.9400e+01   2.5678e+01    2.45e+01         133705         14912     27
+  2499      2501       1.9400e+01   2.5678e+01    2.45e+01         133968         14857     27
+  2504      2506       1.9400e+01   2.5678e+01    2.45e+01         134214         14791     27
+  2509      2511       1.9400e+01   2.5678e+01    2.45e+01         134427         14778     27
+IpoptEngine: restoration failed, assuming local infeasible.
+  2514      2516       1.9400e+01   2.5678e+01    2.45e+01         134680         14723     27
+  2519      2521       1.9400e+01   2.5678e+01    2.45e+01         134948         14713     27
+  2524      2526       1.9400e+01   2.5678e+01    2.45e+01         135215         14714     27
+  2529      2531       1.9400e+01   2.5678e+01    2.45e+01         135502         14679     27
+  2534      2536       1.9400e+01   2.5678e+01    2.45e+01         135748         14645     27
+  2539      2541       1.9400e+01   2.5678e+01    2.45e+01         136019         14638     27
+  2544      2546       1.9400e+01   2.5678e+01    2.45e+01         136154         14637     27
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2549      2551       1.9400e+01   2.5678e+01    2.45e+01         136392         14637     27
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2555      2556       1.9400e+01   2.5678e+01    2.45e+01         136630         14631     27
+  2560      2561       1.9400e+01   2.5678e+01    2.45e+01         136900         14555     27
+  2565      2566       1.9400e+01   2.5678e+01    2.45e+01         137168         14491     27
+  2570      2571       1.9400e+01   2.5678e+01    2.45e+01         137436         14441     27
+  2575      2576       1.9400e+01   2.5678e+01    2.45e+01         137719         14410     27
+  2580      2581       1.9400e+01   2.5678e+01    2.45e+01         137983         14364     27
+  2585      2586       1.9400e+01   2.5678e+01    2.45e+01         138235         14268     27
+  2590      2591       1.9400e+01   2.5678e+01    2.45e+01         138483         14196     27
+  2595      2596       1.9400e+01   2.5678e+01    2.45e+01         138684         14153     27
+  2600      2601       1.9400e+01   2.5678e+01    2.45e+01         138952         14107     27
+  2605      2606       1.9400e+01   2.5678e+01    2.45e+01         139204         14097     27
+  2610      2611       1.9400e+01   2.5678e+01    2.45e+01         139461         14044     27
+  2615      2616       1.9400e+01   2.5678e+01    2.45e+01         139734         13993     27
+  2620      2621       1.9400e+01   2.5678e+01    2.45e+01         140005         13918     27
+  2625      2626       1.9400e+01   2.5678e+01    2.45e+01         140137         13888     27
+  2630      2631       1.9400e+01   2.5678e+01    2.45e+01         140393         13854     27
+  2635      2636       1.9400e+01   2.5678e+01    2.45e+01         140654         13851     27
+IpoptEngine: restoration failed, assuming local infeasible.
+  2640      2641       1.9400e+01   2.5678e+01    2.45e+01         140925         13820     27
+IpoptEngine: restoration failed, assuming local infeasible.
+  2645      2646       1.9400e+01   2.4850e+01    2.19e+01         141200         13769     28
+  2650      2651       1.9400e+01   2.4850e+01    2.19e+01         141439         13728     28
+  2655      2656       1.9400e+01   2.4850e+01    2.19e+01         141694         13643     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2660      2661       1.9400e+01   2.4850e+01    2.19e+01         141948         13599     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2665      2666       1.9400e+01   2.4850e+01    2.19e+01         142177         13508     28
+  2670      2671       1.9400e+01   2.4850e+01    2.19e+01         142438         13409     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2675      2676       1.9400e+01   2.4850e+01    2.19e+01         142699         13356     28
+  2680      2681       1.9400e+01   2.4850e+01    2.19e+01         142946         13283     28
+  2685      2686       1.9400e+01   2.4850e+01    2.19e+01         143164         13193     28
+  2690      2691       1.9400e+01   2.4850e+01    2.19e+01         143405         13110     28
+  2695      2696       1.9400e+01   2.4850e+01    2.19e+01         143669         13026     28
+  2700      2701       1.9400e+01   2.4850e+01    2.19e+01         143910         12963     28
+  2705      2706       1.9400e+01   2.4850e+01    2.19e+01         144155         12916     28
+  2710      2711       1.9400e+01   2.4850e+01    2.19e+01         144399         12850     28
+  2715      2716       1.9400e+01   2.4850e+01    2.19e+01         144645         12766     28
+  2720      2721       1.9400e+01   2.4850e+01    2.19e+01         144872         12709     28
+  2725      2726       1.9400e+01   2.4850e+01    2.19e+01         145120         12679     28
+  2730      2731       1.9400e+01   2.4850e+01    2.19e+01         145384         12673     28
+  2735      2736       1.9400e+01   2.4850e+01    2.19e+01         145630         12613     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2740      2741       1.9400e+01   2.4850e+01    2.19e+01         145877         12588     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2745      2746       1.9400e+01   2.4850e+01    2.19e+01         146119         12574     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2750      2751       1.9400e+01   2.4850e+01    2.19e+01         146367         12564     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2755      2756       1.9400e+01   2.4850e+01    2.19e+01         146613         12512     28
+  2760      2761       1.9400e+01   2.4850e+01    2.19e+01         146858         12471     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2765      2766       1.9400e+01   2.4850e+01    2.19e+01         147113         12404     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2770      2771       1.9400e+01   2.4850e+01    2.19e+01         147356         12387     28
+  2775      2776       1.9400e+01   2.4850e+01    2.19e+01         147614         12385     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2780      2781       1.9400e+01   2.4850e+01    2.19e+01         147827         12386     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2785      2786       1.9400e+01   2.4850e+01    2.19e+01         148072         12349     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2790      2791       1.9400e+01   2.4850e+01    2.19e+01         148290         12337     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2795      2796       1.9400e+01   2.4850e+01    2.19e+01         148513         12340     28
+  2800      2801       1.9400e+01   2.4850e+01    2.19e+01         148769         12306     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2805      2806       1.9400e+01   2.4850e+01    2.19e+01         148976         12215     28
+  2812      2813       1.9400e+01   2.4850e+01    2.19e+01         149203         12196     28
+  2817      2818       1.9400e+01   2.4850e+01    2.19e+01         149475         12172     28
+  2822      2823       1.9400e+01   2.4850e+01    2.19e+01         149723         12172     28
+  2827      2828       1.9400e+01   2.4850e+01    2.19e+01         149979         12132     28
+  2832      2833       1.9400e+01   2.4850e+01    2.19e+01         150124         12077     28
+  2837      2838       1.9400e+01   2.4850e+01    2.19e+01         150387         12050     28
+  2842      2843       1.9400e+01   2.4850e+01    2.19e+01         150606         12035     28
+  2847      2848       1.9400e+01   2.4850e+01    2.19e+01         150861         11970     28
+  2852      2853       1.9400e+01   2.4850e+01    2.19e+01         151134         11917     28
+  2857      2858       1.9400e+01   2.4850e+01    2.19e+01         151415         11872     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2862      2863       1.9400e+01   2.4850e+01    2.19e+01         151650         11855     28
+  2867      2868       1.9400e+01   2.4850e+01    2.19e+01         151883         11790     28
+  2872      2873       1.9400e+01   2.4850e+01    2.19e+01         152129         11710     28
+  2877      2878       1.9400e+01   2.4850e+01    2.19e+01         152375         11688     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2882      2883       1.9400e+01   2.4850e+01    2.19e+01         152639         11632     28
+  2887      2888       1.9400e+01   2.4850e+01    2.19e+01         152887         11562     28
+  2892      2893       1.9400e+01   2.4850e+01    2.19e+01         153160         11563     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2897      2898       1.9400e+01   2.4850e+01    2.19e+01         153437         11568     28
+  2902      2903       1.9400e+01   2.4850e+01    2.19e+01         153695         11524     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2907      2908       1.9400e+01   2.4850e+01    2.19e+01         153927         11510     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2912      2913       1.9400e+01   2.4850e+01    2.19e+01         154157         11492     28
+  2917      2918       1.9400e+01   2.4850e+01    2.19e+01         154409         11494     28
+  2922      2923       1.9400e+01   2.4850e+01    2.19e+01         154662         11477     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2927      2928       1.9400e+01   2.4850e+01    2.19e+01         154906         11427     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  2932      2933       1.9400e+01   2.4850e+01    2.19e+01         155121         11404     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  2937      2938       1.9400e+01   2.4850e+01    2.19e+01         155356         11377     28
+  2942      2943       1.9400e+01   2.4850e+01    2.19e+01         155589         11354     28
+  2947      2948       1.9400e+01   2.4850e+01    2.19e+01         155781         11358     28
+  2952      2953       1.9400e+01   2.4850e+01    2.19e+01         156042         11313     28
+  2957      2958       1.9400e+01   2.4850e+01    2.19e+01         156310         11265     28
+  2962      2963       1.9400e+01   2.4850e+01    2.19e+01         156574         11219     28
+  2967      2968       1.9400e+01   2.4850e+01    2.19e+01         156716         11201     28
+  2972      2973       1.9400e+01   2.4850e+01    2.19e+01         156987         11124     28
+  2978      2979       1.9400e+01   2.4850e+01    2.19e+01         157191         11086     28
+  2983      2984       1.9400e+01   2.4850e+01    2.19e+01         157439         11040     28
+  2988      2989       1.9400e+01   2.4850e+01    2.19e+01         157701         10992     28
+  2993      2994       1.9400e+01   2.4850e+01    2.19e+01         157896         10985     28
+  2998      2999       1.9400e+01   2.4850e+01    2.19e+01         158136         10953     28
+  3003      3004       1.9400e+01   2.4850e+01    2.19e+01         158374         10953     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3008      3009       1.9400e+01   2.4850e+01    2.19e+01         158598         10943     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3013      3014       1.9400e+01   2.4850e+01    2.19e+01         158844         10903     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3018      3019       1.9400e+01   2.4850e+01    2.19e+01         159089         10890     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3023      3024       1.9400e+01   2.4850e+01    2.19e+01         159319         10890     28
+  3028      3029       1.9400e+01   2.4850e+01    2.19e+01         159560         10873     28
+  3033      3034       1.9400e+01   2.4850e+01    2.19e+01         159812         10871     28
+  3038      3039       1.9400e+01   2.4850e+01    2.19e+01         160068         10867     28
+  3043      3044       1.9400e+01   2.4850e+01    2.19e+01         160323         10862     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3048      3049       1.9400e+01   2.4850e+01    2.19e+01         160568         10859     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3053      3055       1.9400e+01   2.4850e+01    2.19e+01         160825         10856     28
+  3058      3060       1.9400e+01   2.4850e+01    2.19e+01         161061         10854     28
+  3063      3065       1.9400e+01   2.4850e+01    2.19e+01         161324         10855     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3068      3070       1.9400e+01   2.4850e+01    2.19e+01         161580         10853     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3073      3075       1.9400e+01   2.4850e+01    2.19e+01         161816         10853     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3078      3080       1.9400e+01   2.4850e+01    2.19e+01         162078         10799     28
+  3083      3085       1.9400e+01   2.4850e+01    2.19e+01         162357         10730     28
+  3088      3090       1.9400e+01   2.4850e+01    2.19e+01         162593         10728     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3093      3095       1.9400e+01   2.4850e+01    2.19e+01         162864         10701     28
+  3098      3100       1.9400e+01   2.4850e+01    2.19e+01         163148         10657     28
+  3103      3105       1.9400e+01   2.4850e+01    2.19e+01         163402         10653     28
+  3108      3110       1.9400e+01   2.4850e+01    2.19e+01         163678         10637     28
+  3113      3115       1.9400e+01   2.4850e+01    2.19e+01         163926         10589     28
+  3118      3120       1.9400e+01   2.4850e+01    2.19e+01         164181         10542     28
+  3123      3125       1.9400e+01   2.4850e+01    2.19e+01         164429         10486     28
+  3128      3130       1.9400e+01   2.4850e+01    2.19e+01         164715         10466     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3133      3135       1.9400e+01   2.4850e+01    2.19e+01         164956         10421     28
+  3138      3140       1.9400e+01   2.4850e+01    2.19e+01         165206         10335     28
+  3143      3145       1.9400e+01   2.4850e+01    2.19e+01         165464         10307     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3148      3150       1.9400e+01   2.4850e+01    2.19e+01         165698         10279     28
+  3153      3155       1.9400e+01   2.4850e+01    2.19e+01         165953         10234     28
+  3158      3160       1.9400e+01   2.4850e+01    2.19e+01         166216         10193     28
+  3163      3165       1.9400e+01   2.4850e+01    2.19e+01         166483         10158     28
+  3168      3170       1.9400e+01   2.4850e+01    2.19e+01         166728         10147     28
+  3173      3175       1.9400e+01   2.4850e+01    2.19e+01         166998         10121     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3178      3180       1.9400e+01   2.4850e+01    2.19e+01         167244         10095     28
+  3183      3185       1.9400e+01   2.4850e+01    2.19e+01         167456         10095     28
+  3188      3190       1.9400e+01   2.4850e+01    2.19e+01         167699         10098     28
+  3193      3195       1.9400e+01   2.4850e+01    2.19e+01         167946         10073     28
+  3198      3200       1.9400e+01   2.4850e+01    2.19e+01         168210         10021     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3203      3205       1.9400e+01   2.4850e+01    2.19e+01         168468          9987     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3208      3210       1.9400e+01   2.4850e+01    2.19e+01         168730          9955     28
+  3213      3215       1.9400e+01   2.4850e+01    2.19e+01         169007          9920     28
+  3218      3220       1.9400e+01   2.4850e+01    2.19e+01         169277          9860     28
+  3223      3225       1.9400e+01   2.4850e+01    2.19e+01         169531          9804     28
+  3228      3230       1.9400e+01   2.4850e+01    2.19e+01         169827          9758     28
+  3233      3235       1.9400e+01   2.4850e+01    2.19e+01         170072          9719     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3238      3240       1.9400e+01   2.4850e+01    2.19e+01         170328          9685     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3243      3245       1.9400e+01   2.4850e+01    2.19e+01         170560          9615     28
+  3248      3250       1.9400e+01   2.4850e+01    2.19e+01         170738          9571     28
+  3253      3255       1.9400e+01   2.4850e+01    2.19e+01         170993          9572     28
+  3259      3260       1.9400e+01   2.4850e+01    2.19e+01         171263          9572     28
+  3264      3265       1.9400e+01   2.4850e+01    2.19e+01         171511          9570     28
+  3269      3270       1.9400e+01   2.4850e+01    2.19e+01         171762          9549     28
+  3274      3275       1.9400e+01   2.4850e+01    2.19e+01         171982          9523     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3279      3280       1.9400e+01   2.4850e+01    2.19e+01         172183          9496     28
+  3284      3285       1.9400e+01   2.4850e+01    2.19e+01         172450          9483     28
+  3289      3290       1.9400e+01   2.4850e+01    2.19e+01         172724          9487     28
+  3294      3295       1.9400e+01   2.4850e+01    2.19e+01         172981          9484     28
+  3299      3300       1.9400e+01   2.4850e+01    2.19e+01         173236          9477     28
+  3304      3305       1.9400e+01   2.4850e+01    2.19e+01         173472          9453     28
+  3309      3310       1.9400e+01   2.4850e+01    2.19e+01         173720          9409     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3314      3315       1.9400e+01   2.4850e+01    2.19e+01         173966          9369     28
+  3319      3320       1.9400e+01   2.4850e+01    2.19e+01         174231          9322     28
+  3324      3325       1.9400e+01   2.4850e+01    2.19e+01         174497          9288     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3329      3330       1.9400e+01   2.4850e+01    2.19e+01         174764          9259     28
+  3334      3335       1.9400e+01   2.4850e+01    2.19e+01         175028          9201     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3339      3340       1.9400e+01   2.4850e+01    2.19e+01         175277          9170     28
+  3344      3345       1.9400e+01   2.4850e+01    2.19e+01         175511          9110     28
+  3349      3350       1.9400e+01   2.4850e+01    2.19e+01         175770          9103     28
+  3354      3355       1.9400e+01   2.4850e+01    2.19e+01         176017          9076     28
+  3359      3360       1.9400e+01   2.4850e+01    2.19e+01         176304          9047     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3364      3365       1.9400e+01   2.4850e+01    2.19e+01         176585          8998     28
+  3369      3370       1.9400e+01   2.4850e+01    2.19e+01         176856          8991     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3374      3375       1.9400e+01   2.4850e+01    2.19e+01         177134          8973     28
+  3379      3380       1.9400e+01   2.4850e+01    2.19e+01         177378          8953     28
+  3384      3385       1.9400e+01   2.4850e+01    2.19e+01         177650          8933     28
+  3389      3390       1.9400e+01   2.4850e+01    2.19e+01         177912          8889     28
+  3394      3395       1.9400e+01   2.4850e+01    2.19e+01         178162          8887     28
+  3399      3400       1.9400e+01   2.4850e+01    2.19e+01         178403          8886     28
+  3404      3405       1.9400e+01   2.4850e+01    2.19e+01         178641          8886     28
+  3409      3410       1.9400e+01   2.4850e+01    2.19e+01         178888          8885     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3414      3415       1.9400e+01   2.4850e+01    2.19e+01         179158          8887     28
+  3419      3420       1.9400e+01   2.4850e+01    2.19e+01         179415          8842     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3424      3425       1.9400e+01   2.4850e+01    2.19e+01         179661          8778     28
+  3429      3430       1.9400e+01   2.4850e+01    2.19e+01         179928          8769     28
+  3434      3435       1.9400e+01   2.4850e+01    2.19e+01         180191          8768     28
+  3439      3440       1.9400e+01   2.4850e+01    2.19e+01         180461          8780     28
+  3444      3445       1.9400e+01   2.4850e+01    2.19e+01         180714          8775     28
+  3449      3450       1.9400e+01   2.4850e+01    2.19e+01         180982          8719     28
+IpoptEngine: restoration failed, assuming local infeasible.
+IpoptEngine: restoration failed, assuming local infeasible.
+  3454      3455       1.9400e+01   2.4850e+01    2.19e+01         181218          8673     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3459      3460       1.9400e+01   2.4850e+01    2.19e+01         181465          8602     28
+  3464      3465       1.9400e+01   2.4850e+01    2.19e+01         181708          8551     28
+  3469      3470       1.9400e+01   2.4850e+01    2.19e+01         181947          8510     28
+  3474      3476       1.9400e+01   2.4850e+01    2.19e+01         182210          8445     28
+  3479      3481       1.9400e+01   2.4850e+01    2.19e+01         182471          8430     28
+  3484      3486       1.9400e+01   2.4850e+01    2.19e+01         182732          8389     28
+  3489      3491       1.9400e+01   2.4850e+01    2.19e+01         182993          8352     28
+  3494      3496       1.9400e+01   2.4850e+01    2.19e+01         183235          8320     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3499      3501       1.9400e+01   2.4850e+01    2.19e+01         183485          8312     28
+  3504      3506       1.9400e+01   2.4850e+01    2.19e+01         183743          8310     28
+  3509      3511       1.9400e+01   2.4850e+01    2.19e+01         183975          8312     28
+  3514      3516       1.9400e+01   2.4850e+01    2.19e+01         184230          8311     28
+  3519      3521       1.9400e+01   2.4850e+01    2.19e+01         184456          8313     28
+  3524      3526       1.9400e+01   2.4850e+01    2.19e+01         184696          8309     28
+  3529      3531       1.9400e+01   2.4850e+01    2.19e+01         184949          8306     28
+  3534      3536       1.9400e+01   2.4850e+01    2.19e+01         185197          8308     28
+  3539      3541       1.9400e+01   2.4850e+01    2.19e+01         185451          8312     28
+  3544      3546       1.9400e+01   2.4850e+01    2.19e+01         185699          8308     28
+  3549      3551       1.9400e+01   2.4850e+01    2.19e+01         185948          8309     28
+  3554      3556       1.9400e+01   2.4850e+01    2.19e+01         186194          8309     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3559      3561       1.9400e+01   2.4850e+01    2.19e+01         186413          8310     28
+IpoptEngine: restoration failed, assuming local infeasible.
+  3564      3566       1.9400e+01   2.4850e+01    2.19e+01         186647          8312     28
+  3569      3571       1.9400e+01   2.4850e+01    2.19e+01         186919          8310     28
+  3574      3576       1.9400e+01   2.4850e+01    2.19e+01         187161          8306     28
+  3579      3581       1.9400e+01   2.4850e+01    2.19e+01         187401          8308     28
+  3584      3586       1.9400e+01   2.4850e+01    2.19e+01         187620          8305     28
+  3589      3591       1.9400e+01   2.4850e+01    2.19e+01         187881          8304     28
+  3594      3596       1.9400e+01   2.4850e+01    2.19e+01         188136          8239     28
+  3599      3601       1.9400e+01   2.4850e+01    2.19e+01         188398          8231     28
+  3600      3602       1.9400e+01   2.4850e+01    2.19e+01         188446          8239     28
+----------------------------------------------------------------------------------------------
+ 
+BranchAndBound: stopping branch-and-bound
+BranchAndBound: nodes processed = 188300
+BranchAndBound: nodes created   = 196685
+mbnb: best solution value = 24.8504
+mbnb: best bound estimate from remaining nodes = 19.3998
+mbnb: gap = 5.4506
+mbnb: gap percentage = 21.9336
+mbnb: cpu time used (s) = 3600.01
+mbnb: wall time used (s) = 3601.69
+mbnb: status of branch-and-bound = Reached time limit

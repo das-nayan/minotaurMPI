@@ -1,0 +1,133 @@
+# mpirun -np 2 -x MPI_TASKS_PER_WORKER -x MPI_TIMING -x MPI_HANG_GRACE=120 --bind-to none /home/nayan/Desktop/minotaurMPI/minotaur/bench/measure_20261227/pin_rank.sh /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbparmpi --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+[DEBUG] MPI Rank = 0/2, PID = 125705
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+BnbParMPI: Minotaur MPI Distributed Solver (Version 0.4 patch 1 git revision v0.1)
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+[DEBUG] MPI Rank = 1/2, PID = 125706
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+BnbParMPI: Executing on 2 MPI ranks
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+[Worker 1] ready
+Presolver: Finished presolving.
+[Master] partitioning
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Worker 1] task 0 (0 bounds, UB=inf)
+[Master] 1 subproblems after 1 relaxations, incumbent=inf
+[Master] 1 subproblems, 1 workers, initial UB=inf, donation ON
+[Master] Task 0 (lb=-0.65, 0 bounds, UB sent=inf) -> worker 1
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] Incumbent update -0.33 from worker 1, relaying
+[Worker 1] found incumbent -0.33
+[Master] Incumbent update -0.46 from worker 1, relaying
+[Worker 1] found incumbent -0.46
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.49 from worker 1, relaying
+[Worker 1] found incumbent -0.49
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.51 from worker 1, relaying
+[Worker 1] found incumbent -0.51
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.51 from worker 1, relaying
+[Worker 1] found incumbent -0.51
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.55 from worker 1, relaying
+[Worker 1] found incumbent -0.55
+[Master] Incumbent update -0.55 from worker 1, relaying
+[Worker 1] found incumbent -0.55
+[Master] Incumbent update -0.56 from worker 1, relaying
+[Worker 1] found incumbent -0.56
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.56 from worker 1, relaying
+[Worker 1] found incumbent -0.56
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 1] task 0 brancher: calls=1359 strBrCalls=3332 strTime=653.34 importedReliable=0
+[Master] Result task 0 from worker 1: UB=-0.56 nodes=2243
+
+========== LOAD BALANCING ==========
+Donation requests sent : 0
+Empty replies          : 0
+Donations received     : 0
+Nodes donated          : 0
+Pruned at dispatch     : 0
+Incumbent relays       : 0
+Tasks retried / failed : 0 / 0
+Worker 1 idle (parked) s : 0.00
+====================================
+
+========== RESULTS ==========
+Task 0 (worker 1): Optimal solution found  UB=-0.56  nodes=2243
+Pruned at dispatch : 0
+Best objective     : -0.56
+=============================
+
+========== PER-TASK REPORT ==========
+Task  Worker Processed Created   Termination    LocalObj  LocalBound Outcome
+0     1      2243      2707      tree exhausted -0.56     exhausted  OPTIMAL (new incumbent)
+BnbParMPI: best solution value = -0.5600
+BnbParMPI: best bound estimate = -0.5600
+BnbParMPI: gap = 0.0000
+BnbParMPI: gap percentage = 0.0000%
+BnbParMPI: wall time used (s) = 1155.03
+BnbParMPI: process time used (s) = 1154.63
+BnbParMPI: status of branch-and-bound: Optimal solution found
+[Worker 1] task 0 done: nodes=2243 hadInc=0 finalUB=-0.56 updates received=0 published=9
+[Worker 1] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 1] timing: wall=1155.03 idleFirst=0.235016 idle=0 idleEnd=3.9544e-05 comm=0.00959353 task=1154.8 setup=0.0040204 tree=1154.79 teardown=0.0018696 process=1154.75 brancher=653.523 failed=0 nlp=1152.29 nlpSB=653.33 cpu=1154.78 solves=5581 solvesSB=3332 iters=138399 itersSB=79191 nodes=2243 tasks=1
+
+RESULT instance=netmod_dol2 np=2 status=OPTIMAL obj=-0.5600084002 bound=-0.5600084002 gap=0 nodes=2244 tasks=1 wall=1155.72

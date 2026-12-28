@@ -1,0 +1,229 @@
+# mpirun -np 8 -x MPI_HANG_GRACE=120 --bind-to none /home/nayan/Desktop/minotaurMPI/minotaur/bench/e3_20261228/pin_rank.sh /home/nayan/Desktop/minotaurMPI/minotaur/buildRelease/bin/mbnbparmpi --time_limit 3600.0 --nlp_engine ipopt --qp_engine None /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+[DEBUG] MPI Rank = 0/8, PID = 249058
+[DEBUG] MPI Rank = 3/8, PID = 249061
+[DEBUG] MPI Rank = 5/8, PID = 249063
+[DEBUG] MPI Rank = 2/8, PID = 249060
+[DEBUG] MPI Rank = 6/8, PID = 249064
+[DEBUG] MPI Rank = 7/8, PID = 249068
+[DEBUG] MPI Rank = 1/8, PID = 249059
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+BnbParMPI: Minotaur MPI Distributed Solver (Version 0.4 patch 1 git revision mpiv0.2-3-ge3d4ef0)
+[DEBUG] MPI Rank = 4/8, PID = 249062
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+Environment: User provided options:
+  time_limit = 3600
+  nlp_engine = ipopt
+  qp_engine = none
+  problem_file = /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+Environment: End of user provided options.
+
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: reading .nl file /home/nayan/Desktop/minotaurMPI/minotaur/MINLPLib/minlplib_nl/minlplib/nl/netmod_dol2.nl
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+AMPLInterface: problem type is MIQP
+AMPLInterface: time used in reading file = 0.01 seconds.
+Solver: time used in reading instance = 0.01
+BnbParMPI: Executing on 8 MPI ranks
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Presolving ... 
+Presolver: Finished presolving.
+[Worker 7] ready
+Presolver: Finished presolving.
+[Worker 5] ready
+Presolver: Finished presolving.
+[Worker 3] ready
+Presolver: Finished presolving.
+[Worker 6] ready
+Presolver: Finished presolving.
+[Worker 4] ready
+Presolver: Finished presolving.
+[Worker 2] ready
+Presolver: Finished presolving.
+[Worker 1] ready
+Presolver: Finished presolving.
+[Master] partitioning
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] ramp-up brancher: calls=13 strBrCalls=520 strTime=137.824 variables with pseudocosts=260 bounds not sent=592
+[Master] 14 subproblems after 14 relaxations, incumbent=inf
+[Master] 14 subproblems, 7 workers, initial UB=inf, donation ON
+[Master] Task 1 (lb=-0.64, 7 bounds, UB sent=inf) -> worker 1
+[Master] Task 2 (lb=-0.64, 7 bounds, UB sent=inf) -> worker 2
+[Master] Task 3 (lb=-0.62, 2 bounds, UB sent=inf) -> worker 3
+[Master] Task 4 (lb=-0.62, 2 bounds, UB sent=inf) -> worker 4
+[Master] Task 5 (lb=-0.61, 5 bounds, UB sent=inf) -> worker 5
+[Master] Task 6 (lb=-0.61, 5 bounds, UB sent=inf) -> worker 6
+[Worker 2] task 2 (7 bounds, UB=inf)
+[Worker 1] task 1 (7 bounds, UB=inf)
+[Master] Task 7 (lb=-0.61, 3 bounds, UB sent=inf) -> worker 7
+[Worker 3] task 3 (2 bounds, UB=inf)
+[Worker 5] task 5 (5 bounds, UB=inf)
+[Worker 6] task 6 (5 bounds, UB=inf)
+[Worker 4] task 4 (2 bounds, UB=inf)
+[Worker 7] task 7 (3 bounds, UB=inf)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+[Master] Incumbent update -0.52 from worker 7, relaying
+[Worker 7] found incumbent -0.52
+[Worker 4] using incumbent -0.52
+[Worker 3] using incumbent -0.52
+[Worker 5] using incumbent -0.52
+[Worker 2] using incumbent -0.52
+[Worker 1] using incumbent -0.52
+[Worker 6] using incumbent -0.52
+[Master] Incumbent update -0.53 from worker 7, relaying
+[Worker 7] found incumbent -0.53
+[Worker 4] using incumbent -0.53
+[Worker 5] using incumbent -0.53
+[Worker 3] using incumbent -0.53
+[Worker 6] using incumbent -0.53
+[Worker 1] using incumbent -0.53
+[Worker 2] using incumbent -0.53
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.54 from worker 7, relaying
+[Worker 7] found incumbent -0.54
+[Worker 4] using incumbent -0.54
+[Worker 1] using incumbent -0.54
+[Worker 2] using incumbent -0.54
+[Worker 6] using incumbent -0.54
+[Worker 5] using incumbent -0.54
+[Worker 3] using incumbent -0.54
+[Master] Incumbent update -0.54 from worker 4, relaying
+[Worker 4] found incumbent -0.54
+[Worker 7] using incumbent -0.54
+[Worker 2] using incumbent -0.54
+[Worker 5] using incumbent -0.54
+[Worker 6] using incumbent -0.54
+[Worker 1] using incumbent -0.54
