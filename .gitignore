@@ -36,3 +36,4 @@
 /build-incus/
 /MINLPLib/
 /.vscode/
+/bench/*/
