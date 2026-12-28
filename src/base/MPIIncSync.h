@@ -8,6 +8,7 @@
 #include "MPITag.h"
 #include "MPISubproblem.h"
 #include "MPIOutbox.h"
+#include "MPITiming.h"
 #include "BndProcessor.h"
 #include "Engine.h"
 #include "Node.h"
@@ -41,6 +42,7 @@ struct IncSync {
     double interval, lastCheck;      // seconds between receive checks; time of the last one
 
     MPIOutbox* outbox;               // the worker's
+    Timing timing;                   // of this worker, off unless MPI_TIMING is set
 
     IncSync(int r, MPIOutbox* o)
         : rank(r), nvars(0), known(INFINITY), received(0), published(0),
@@ -133,11 +135,11 @@ public:
     SyncPCBProcessor(EnvPtr env, EnginePtr e, HandlerVector h, ProblemPtr orig, IncSync* s)
         : PCBProcessor(env, e, h, orig), eng_(e), sync_(s) {}
     void process(NodePtr n, RelaxationPtr r, SolutionPoolPtr sp) override {
-        sync_->drain();
-        sync_->inject(sp);
-        PCBProcessor::process(n, r, sp);
+        Timing& t = sync_->timing;
+        { TimeIn c(t, t.comm); sync_->drain(); sync_->inject(sp); }
+        { TimeIn c(t, t.process); PCBProcessor::process(n, r, sp); }
         checkEngine(n, eng_);
-        sync_->publish(sp);
+        { TimeIn c(t, t.comm); sync_->publish(sp); }
     }
     bool foundNewSolution() override {
         return sync_->injected || PCBProcessor::foundNewSolution();
@@ -152,11 +154,11 @@ public:
     SyncBndProcessor(EnvPtr env, EnginePtr e, HandlerVector h, IncSync* s)
         : BndProcessor(env, e, h), eng_(e), sync_(s) {}
     void process(NodePtr n, RelaxationPtr r, SolutionPoolPtr sp) override {
-        sync_->drain();
-        sync_->inject(sp);
-        BndProcessor::process(n, r, sp);
+        Timing& t = sync_->timing;
+        { TimeIn c(t, t.comm); sync_->drain(); sync_->inject(sp); }
+        { TimeIn c(t, t.process); BndProcessor::process(n, r, sp); }
         checkEngine(n, eng_);
-        sync_->publish(sp);
+        { TimeIn c(t, t.comm); sync_->publish(sp); }
     }
     bool foundNewSolution() override {
         return sync_->injected || BndProcessor::foundNewSolution();

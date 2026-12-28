@@ -56,6 +56,7 @@ mpirun -np 5 ./bin/mbnbparmpi --nlp_engine ipopt $NL/<inst>.nl        # ours: 1 
 | `MPI_DONATE_INTERVAL=s` | F8: at most one donation per worker every s seconds (default 0.2). |
 | `MPI_DONATE_BATCH=k` | F8: nodes per donation (default 16); at least 2 per parked worker, at most half of the open nodes. `2 / 0 / 1` for the three gives the old behaviour. |
 | `MPI_HANG_GRACE=s` | F5: rank 0 aborts the run this many seconds after `--time_limit` if a worker doesn't answer (default 120). Must be longer than the slowest node. `bench_mpi.py` sets it from `--grace`. |
+| `MPI_TIMING=1` | Each worker prints a `timing:` line at the end (setup, NLP solves, strong branching, idle, communication; `MPITiming.h`). Off by default. |
 | `MPI_NO_PC_REUSE=1` | E1: pass empty peer pseudocosts. |
 | `MPI_PC_CAP=0` | E1: use imported counts uncapped. By default they are capped at `thresh_-1` (averages kept). Ignored with `MPI_NO_PC_REUSE`. |
 
@@ -325,6 +326,18 @@ Results on pedigree, w=1, same two tasks in every run:
   - Wider check: 199 instances at np 9, and 199 at np 2 with one task. No hangs caused by termination counting.
 - **filter-sqp gives wrong optima on convex instances; Ipopt doesn't.** With filter-sqp, 10 cvxnonsep and portfol instances were wrong. Rerun with Ipopt for both solvers (120 s, np 2 and 9), 9 of them match the library in both solvers: cvxnonsep_nsig20r, pcon20/30/40, psig20r/30r/40r, portfol_buyin, portfol_card. So these were engine errors. **portfol_roundlot is still open:** neither solver finds a solution in 120 s.
   - cvxnonsep_nsig20r (library 80.949295), np 2: filter-sqp 80.9569, Ipopt 80.94928, each the same with our driver and with `BranchAndBound`.
+
+## Measurements after the pilot (2026-12-27, `bench/measure_20261227/`)
+Release, Ipopt, P-cores, single runs. Tables: `report.md` (from `report.py`), `extra.txt`. No solver behaviour was changed.
+- **Crash fix (`e3d4ef0`):** an infeasible point with nothing to branch on (Ipopt diverged, "unbounded") now fails the task instead of crashing. Test: `scripts/mpi_tests/nocand.sh`. `fo7_ar3_1` now ends with the optimal value but unproven (1-4 tasks given up).
+- **Reporting:** such runs get `ENGINE_ERROR`. `bench_pilot.py rejudge DIR` re-applies the verdict rules to saved logs. The summary has a class "optimal value found, not proven" and counts nodes `mbnb` pruned after engine errors.
+- **Where 7 workers spend their time** (flay05m, procurement2mot, sssd16-07, unitcommit1): 94-97% in NLP solves (5-19% of all time is strong branching), 2-5% idle, at most 0.4% task setup, at most 0.1% communication. Throughput is 3.8-5.3 times `mbnb`.
+- **Main loss: each Ipopt iteration is 1.23-1.36 times slower than in `mbnb`.** Eight copies of `mbnb` at once are 1.16-1.28 times slower too, so most of it is the machine, not our code. With one worker the time per iteration equals `mbnb`'s. Clock speed or memory: not measured.
+- **Second loss: strong branching**, 12-56 times more solves per node than `mbnb`. Donated tasks do 76-81% of it but hold only 2-23% of the nodes.
+- **Tree size** (netmod_dol2, slay10m, batchs201210m, squfl025-025): one worker with one task gives exactly `mbnb`'s nodes + 1. Two tasks: 1.12-1.14 times (squfl025-025 2.28). Seven workers: 2.5-14.7 times.
+  - At least 79% of the 7-worker nodes are in the 14 ramp-up tasks, not in donated ones.
+  - **The 14-way split alone makes the trees grow** (2026-12-28; one worker, `MPI_TASKS_PER_WORKER=14`, so no parallel search): squfl025-025 2.48 times `mbnb`'s nodes, batchs201210m 2.19, slay10m 14.7, netmod_dol2 more than 6.1 (1 h limit, still in its first task, optimal value found but not proven).
+  - A late good incumbent is only part of it: on slay10m the 8 tasks that started with the optimal value still needed 21,152 nodes (4.3 times `mbnb`'s whole tree). Not separated yet: the ramp-up's most-fractional branching, and each task starting with few pseudocosts.
 
 ## Roadmap after E1
 - **E2:** pseudocost delta exchange through the master, sent with every task and donation (count-weighted sums).

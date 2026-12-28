@@ -78,14 +78,18 @@ namespace Minotaur {
 
         void MPIWorker::run(ProblemPtr p, EnvPtr env) {
             std::cout << "[Worker " << rank_ << "] ready\n";
+            Timing& t = sync_.timing;
+            if (t.on) t.begin = Timing::now();
             while (true) {
-                outbox_.send(0, std::vector<double>(1, rank_), MPITag::REQ_WORK);
+                { TimeIn c(t, t.comm); outbox_.send(0, std::vector<double>(1, rank_), MPITag::REQ_WORK); }
+                double waited = 0;
 
                 std::vector<double> buf;
                 int tag;
                 while (true) {                       // handle messages while idle
                     MPI_Status st;
-                    MPI_Probe(0, MPI_ANY_TAG, MPI_COMM_WORLD, &st);
+                    { TimeIn c(t, waited); MPI_Probe(0, MPI_ANY_TAG, MPI_COMM_WORLD, &st); }
+                    TimeIn c(t, t.comm);
                     int cnt; MPI_Get_count(&st, MPI_DOUBLE, &cnt);
                     buf.resize(cnt);
                     MPI_Recv(buf.data(), cnt, MPI_DOUBLE, 0, st.MPI_TAG,
@@ -99,11 +103,13 @@ namespace Minotaur {
                     break;
                 }
 
+                if (t.on) (tag == toInt(MPITag::TERMINATE) ? t.idleEnd : t.tasks ? t.idle : t.idleFirst) += waited;
                 if (tag == toInt(MPITag::TERMINATE)) {
                     outbox_.waitAll();       // the master has received everything by now
                     std::cout << "[Worker " << rank_ << "] terminating, donated "
                             << donatedTotal_ << " nodes in total, at most "
                             << outbox_.peak() << " sends pending\n";
+                    if (t.on) std::cout << "[Worker " + std::to_string(rank_) + "] " + t.line() + "\n";
                     break;
                 }
 
@@ -117,6 +123,8 @@ namespace Minotaur {
 
                 SubResult r;
                 std::string failure;
+                ++t.tasks;
+                const double taskStart = t.on ? Timing::now() : 0, cpuStart = t.on ? env->getTime() : 0;
                 try {
                     r = solveSubproblem_(p, env, sub, inc);
                 } catch (const std::exception& e) {
@@ -124,6 +132,13 @@ namespace Minotaur {
                 } catch (...) {
                     failure = "unknown exception";
                 }
+                if (t.on) {
+                    const double used = Timing::now() - taskStart;
+                    t.task += used;
+                    t.cpu += env->getTime() - cpuStart;
+                    if (!failure.empty()) t.failed += used;
+                }
+                TimeIn c(t, t.comm);
                 if (!failure.empty()) {
                     std::cerr << "[Worker " + std::to_string(rank_) + "] task " +
                                  std::to_string(sub.id) + " failed: " + failure + "\n" << std::flush;
@@ -189,6 +204,8 @@ namespace Minotaur {
         SubResult MPIWorker::solveSubproblem_(ProblemPtr p, EnvPtr env,
                                       const Subproblem& sub, const Incumbent& inc) {
             OptionDBPtr options = env->getOptions();
+            Timing& timing = sync_.timing;
+            const double setupStart = timing.on ? Timing::now() : 0;
 
             // 1. apply the branching bound to the local problem copy. The guard restores
             // it at the end, also if the task fails. After a failure, the solver objects
@@ -283,7 +300,7 @@ namespace Minotaur {
                 if (impTU[i] >= thresh && impTD[i] >= thresh) ++impReliable;
 
             MPIReliabilityBrancher* br = new MPIReliabilityBrancher(env, handlers,
-                &impTU, &impTD, &impSU, &impSD);
+                &impTU, &impTD, &impSU, &impSD, &timing);
             br->setEngine(engine);
             br->setThresh(thresh);
             // ParReliabilityBrancher stores nodesProc + 1 as the last strong-branching
@@ -309,6 +326,8 @@ namespace Minotaur {
             nr->setRelaxation(rel);
             nr->setEngine(engine);
 
+            if (timing.on) timing.setup += Timing::now() - setupStart;
+
             // 6. solve the whole sub-tree
             // hadInc must describe the initial incumbent, not one received during solving.
             const bool hadIncAtStart = inc.has();
@@ -316,6 +335,7 @@ namespace Minotaur {
             const char* drvEnv = getenv("MPI_USE_DRIVER");
             const bool useDriver = !(drvEnv && std::string(drvEnv) == "0");
 
+            const double treeStart = timing.on ? Timing::now() : 0;
             SolveStatus st = NotStarted;
             double lb = 0, ub = INFINITY;
             UInt nodes = 0, created = 0, open = 0;
@@ -328,6 +348,7 @@ namespace Minotaur {
                 drv->setBase(sub.bounds);
                 drv->setDeadline(deadline_);
                 drv->setHook([this](MPISubtreeSolver& d) {
+                    TimeIn c(sync_.timing, sync_.timing.comm);
                     if (!donateReq_) donateReq_ = pollDonateReq_();
                     if (!donateReq_ || !d.canDonate()) return;           // wait for a safe point
                     // Keep the request until there is enough to give and the last
@@ -379,6 +400,8 @@ namespace Minotaur {
                 sol = bab->getSolution();
             }
 
+            if (timing.on) timing.tree += Timing::now() - treeStart;
+            TimeIn teardown(timing, timing.teardown);
             if (st == SolveError || st == NotStarted)
                 throw TaskFailure("tree search ended with an error");
 
@@ -404,6 +427,18 @@ namespace Minotaur {
                     << " strBrCalls=" << (long)statValue(brStats.str(), "times relaxation solved")
                     << " strTime=" << statValue(brStats.str(), "time in solving relaxations")
                     << " importedReliable=" << impReliable << "\n";
+
+            if (timing.on) {                                // engine statistics, as printed by Ipopt
+                std::ostringstream es;
+                engine->writeStats(es);
+                timing.nlp      += statValue(es.str(), "total time in solving");
+                timing.nlpSB    += statValue(es.str(), "time in str branching");
+                timing.solves   += (long)statValue(es.str(), "total calls");
+                timing.solvesSB += (long)statValue(es.str(), "strong branching calls");
+                timing.iters    += (long)statValue(es.str(), "total iterations");
+                timing.itersSB  += (long)statValue(es.str(), "strong br iterations");
+                timing.nodes    += nodes;
+            }
 
             r.improved = sync_.ownFound ? 1 : 0;
             // read the solution BEFORE bab/drv (which own the pool) are deleted

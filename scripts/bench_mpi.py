@@ -32,9 +32,12 @@ Verdict per instance:
                 error of either solver.
   HANG          a run had to be aborted or killed. The exit code is 1 only if it was
                 mbnbparmpi. Contradictions found in its output take precedence.
-  ENGINE_ERROR  mbnbparmpi reports ERROR only because the engine failed twice in a node of
-                the same task. mbnb silently prunes such a node as infeasible and may
-                report OPTIMAL: ours checks more strictly, this is not a wrong answer.
+  ENGINE_ERROR  mbnbparmpi reports ERROR only because the engine failed twice in the same
+                task: an engine error in a node, or Ipopt's "diverging iterates"
+                (ProvenUnbounded) with a point that leaves nothing to branch on. mbnb
+                silently prunes a node with an engine error as infeasible and may report
+                OPTIMAL: ours checks more strictly, this is not a wrong answer. If the
+                engine claims an optimal point there instead, the verdict stays ERROR.
                 Listed separately, does not change the exit code.
   SOLVER_ERROR  mbnb is wrong, alone or together with mbnbparmpi: a bug in Minotaur
                 itself, e.g. nemhaus. Flagged, but does not change the exit code.
@@ -118,10 +121,16 @@ def engine_opts(a):
     return ["--nlp_engine", a.nlp_engine, "--qp_engine", "None"]
 
 
+ENGINE_FAILURES = {
+    "engine error in a node",
+    "infeasible point with nothing to branch on (engine status: ProvenUnbounded)",
+}
+
+
 def only_engine_errors(text, given_up):
-    """True if every failure of the tasks given up was an engine error in a node."""
+    """True if every failure of the tasks given up was the engine's fault."""
     why = [re.findall(rf"\b{t} failed: (.*)", text) for t in given_up]
-    return all(w and set(w) == {"engine error in a node"} for w in why)
+    return all(w and set(w) <= ENGINE_FAILURES for w in why)
 
 
 def mpi_cmd(nl, a):

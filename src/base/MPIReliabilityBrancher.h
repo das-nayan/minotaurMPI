@@ -21,8 +21,8 @@ class MPIReliabilityBrancher : public ParReliabilityBrancher {
 public:
   MPIReliabilityBrancher(EnvPtr e, HandlerVector& h,
                          const UIntVector* tu, const UIntVector* td,
-                         const DoubleVector* su, const DoubleVector* sd)
-    : ParReliabilityBrancher(e, h), ptu_(tu), ptd_(td), psu_(su), psd_(sd), nodes_(0),
+                         const DoubleVector* su, const DoubleVector* sd, Timing* t)
+    : ParReliabilityBrancher(e, h), ptu_(tu), ptd_(td), psu_(su), psd_(sd), nodes_(0), timing_(t),
       hands_(h), eng_(0), intTol_(e->getOptions()->findDouble("int_tol")->getValue()) {}
 
   using ParReliabilityBrancher::findBranches;
@@ -31,6 +31,7 @@ public:
 
   Branches findBranches(RelaxationPtr rel, NodePtr node, ConstSolutionPtr sol,
                         SolutionPoolPtr sp, BrancherStatus& st, ModVector& mods) {
+    TimeIn total(*timing_, timing_->brancher);
     checkCandidates_(rel, sol);
     ++nodes_;                                   // monotonic node counter for the 50-node cooldown
     const size_t n = rel->getNumVars();
@@ -40,6 +41,7 @@ public:
 
 private:
   const UIntVector *ptu_, *ptd_; const DoubleVector *psu_, *psd_; UInt nodes_;
+  Timing* timing_;
   HandlerVector hands_;
   EnginePtr eng_;
   double intTol_;

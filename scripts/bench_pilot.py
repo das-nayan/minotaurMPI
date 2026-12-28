@@ -170,26 +170,36 @@ def gap_percent(obj, bound):
     return 0.0 if obj == bound else 100 * abs(obj - bound) / max(abs(obj), 1e-10)
 
 
-def one_run(solver, nl, cls, rep, a, wrapper):
-    log = a.out / "logs" / f"{nl.stem}.{solver}.{rep}.log"
-    started = time.strftime("%Y-%m-%d %H:%M:%S")
-    rc, wall, cpu, other, pinned = execute(command(solver, nl, a, wrapper), log,
-                                           a.time_limit + a.grace + bm.KILL_MARGIN, solver, a.cpus)
+def judge_run(solver, rc, wall, log, ref, a):
+    """Reads the log of one run. Returns (result, verdict, note, the solver's own wall time)."""
     if solver == "mbnbparmpi":
         r, note = bm.read_mpi(rc, wall, log, a)
     else:
         r, note = bm.read_mbnb(rc, wall, log, a)
-    text = log.read_text(errors="replace")
-    ref = a.library[nl.stem]
     verdict, why = verdict_of(solver, r, ref, a.tol)
     solver_wall, r["wall"] = r["wall"], wall
     late = bm.enforce_limit(solver, r, a.time_limit)
     if late and verdict == "MATCH":
         verdict = "INCONCLUSIVE"
+    return r, verdict, "; ".join(x for x in (why, note, late) if x), solver_wall
+
+
+def is_solved(r, verdict):
+    return int(r["status"] in bm.SOLVED and verdict == "MATCH")
+
+
+def one_run(solver, nl, cls, rep, a, wrapper):
+    log = a.out / "logs" / f"{nl.stem}.{solver}.{rep}.log"
+    started = time.strftime("%Y-%m-%d %H:%M:%S")
+    rc, wall, cpu, other, pinned = execute(command(solver, nl, a, wrapper), log,
+                                           a.time_limit + a.grace + bm.KILL_MARGIN, solver, a.cpus)
+    ref = a.library[nl.stem]
+    r, verdict, note, solver_wall = judge_run(solver, rc, wall, log, ref, a)
+    text = log.read_text(errors="replace")
     obj, bound, lib = float(r["obj"]), float(r["bound"]), ref["primal"]
     return {
         "instance": nl.stem, "class": cls, "solver": solver, "rep": rep, "status": r["status"],
-        "solved": int(r["status"] in bm.SOLVED and verdict == "MATCH"), "verdict": verdict,
+        "solved": is_solved(r, verdict), "verdict": verdict,
         "wall": f"{wall:.2f}", "solver_wall": solver_wall, "obj": r["obj"], "bound": r["bound"],
         "gap": f"{gap_percent(obj, bound):.4f}", "nodes": r["nodes"], "tasks": r.get("tasks", ""),
         "task_retries": len(re.findall(r"TASK FAILED: .*will be retried", text)) if solver == "mbnbparmpi" else "",
@@ -197,7 +207,7 @@ def one_run(solver, nl, cls, rep, a, wrapper):
         "lib_obj": lib, "rel_diff": f"{(obj - lib) / max(abs(lib), 1e-10):.2e}" if math.isfinite(obj) else "",
         "cpu_s": f"{cpu:.1f}", "other_cores": f"{other:.2f}", "pinned": pinned,
         "exit_code": "killed" if rc is None else rc, "started": started, "commit": a.commit,
-        "build": a.build, "mpi_env": a.mpi_env, "note": "; ".join(x for x in (why, note, late) if x)}
+        "build": a.build, "mpi_env": a.mpi_env, "note": note}
 
 
 def output_of(*cmd):
@@ -302,6 +312,36 @@ def run_batch(a):
     print(f"batch finished, see {a.out / 'summary.md'}", flush=True)
 
 
+def rejudge(a):
+    """Reads all logs of a finished batch again with the present rules, and updates the
+    verdicts in results.csv. Prints what changed; the first results.csv is kept."""
+    results = a.out / "results.csv"
+    rows, fixed = load(results), json.loads((a.out / "settings.json").read_text())["fixed"]
+    a.time_limit, a.tol, a.np = fixed["time_limit"], fixed["tol"], len(fixed["cpus"])
+    library = bm.load_library(bm.ROOT / "MINLPLib/minlplib_sol.txt", bm.ROOT / "MINLPLib/instancedata.csv")
+    changed = 0
+    for row in rows:
+        rc = None if row["exit_code"] == "killed" else int(row["exit_code"])
+        log = a.out / "logs" / f"{row['instance']}.{row['solver']}.{row['rep']}.log"
+        r, verdict, note, _ = judge_run(row["solver"], rc, float(row["wall"]), log, library[row["instance"]], a)
+        new = dict(status=r["status"], verdict=verdict, solved=str(is_solved(r, verdict)), note=note)
+        diff = [f"{k} {row[k]} -> {v}" for k, v in new.items() if row[k] != v]
+        if diff:
+            changed += 1
+            print(f"{row['instance']} {row['solver']} #{row['rep']}: {'; '.join(diff)}")
+            row.update(new)
+    print(f"{changed} of {len(rows)} runs changed")
+    if changed:
+        old = a.out / "results_before_rejudge.csv"
+        if not old.exists():
+            old.write_bytes(results.read_bytes())
+        with open(results, "w", newline="") as f:
+            w = csv.DictWriter(f, COLUMNS)
+            w.writeheader()
+            w.writerows(rows)
+    summarize(a.out)
+
+
 # ---------------------------------------------------------------- summary
 
 def load(path):
@@ -358,6 +398,28 @@ def node_ratio(d):
     """Nodes of mbnbparmpi / nodes of mbnb, or None unless both solved the instance."""
     s, m = d["mbnb"], d["mbnbparmpi"]
     return m["nodes"] / s["nodes"] if s["solved"] and m["solved"] and s["nodes"] else None
+
+
+def found_not_proven(r, tol):
+    """The run has the library's optimal value, but no proof: stopped by the time limit, or
+    tasks lost to engine failures. Not solved, but not a wrong answer or a crash either."""
+    return (r["verdict"] in ("INCONCLUSIVE", "ENGINE_ERROR") and
+            abs(float(r["obj"]) - float(r["lib_obj"])) <= bm.slack(tol, float(r["obj"]), float(r["lib_obj"])))
+
+
+def outcome_counts(rows, tol):
+    """[solved, optimal value found but not proven, no optimal value, error] for these runs."""
+    k = [0, 0, 0, 0]
+    for r in rows:
+        k[0 if r["solved"] == "1" else 1 if found_not_proven(r, tol) else
+          2 if r["verdict"] in ("INCONCLUSIVE", "ENGINE_ERROR") else 3] += 1
+    return k
+
+
+def engine_prunes(out, r):
+    """Nodes that mbnb pruned as infeasible because the engine reported an error there."""
+    log = out / "logs" / f"{r['instance']}.mbnb.{r['rep']}.log"
+    return len(re.findall(r"engine reports error, pruning node", log.read_text(errors="replace")))
 
 
 HEAD = ["instance", "class", "mbnb (s)", "mpi median (s)", "mpi min - max (s)", "mpi runs solved", "speedup",
@@ -443,6 +505,9 @@ def summarize(out):
         text += ["\n## Solved instances\n\n", table(["", *SOLVERS], [
             ["instances solved", *(f"{sum(data[i][s]['solved'] for i in names)} of {len(names)}" for s in SOLVERS)],
             ["runs solved", *(f"{sum(data[i][s]['k'] for i in names)} of {sum(data[i][s]['n'] for i in names)}" for s in SOLVERS)]]),
+            "\n## Outcome of all runs\n\n",
+            table(["solver", "solved", "optimal value found, not proven", "optimal value not found", "error, crash or hang"],
+                  [[s, *outcome_counts([r for i in names for r in data[i][s]["runs"]], fixed["tol"])] for s in SOLVERS]),
             f"\n## Wall time, shifted geometric mean (s, shift {SHIFT:g} s)\n\n",
             table(["", "instances", *SOLVERS], averages(data, names)),
             f"\n## Node ratio (mbnbparmpi / mbnb)\n\nOf the {len(ratios)} instances solved by both, "
@@ -458,6 +523,16 @@ def summarize(out):
     if refs:
         text += ["\n## Reference instance, not in any aggregate\n\nLinear after presolve: both solvers use the LP engine, not Ipopt.\n\n",
                  table(HEAD, instance_rows(data, refs, limit))]
+    found = [r for r in rows if found_not_proven(r, fixed["tol"])]
+    text += ["\n## Optimal value found, not proven\n\nThe objective agrees with MINLPLib, but the run did not prove it. These runs "
+             "count as unsolved above. They are neither wrong answers nor crashes.\n\n",
+             table(["instance", "solver", "rep", "why", "wall (s)", "gap", "failed tasks", "tasks"],
+                   [[r["instance"], r["solver"], r["rep"], "time limit" if r["verdict"] == "INCONCLUSIVE" else "engine failures",
+                     r["wall"], r["gap"] + "%", r["tasks_given_up"] or "-", r["tasks"] or "-"] for r in found]) if found else "None.\n"]
+    pruned = [(r["instance"], n) for r in rows if r["solver"] == "mbnb" for n in [engine_prunes(out, r)] if n]
+    text += ["\n## Nodes mbnb pruned after an engine error\n\nmbnb treats such a node as infeasible, without a proof, and may still "
+             "report OPTIMAL. mbnbparmpi gives up the task instead.\n\n",
+             table(["instance", "nodes"], pruned) if pruned else "None.\n"]
     other = [r for r in rows if r["verdict"] != "MATCH"]
     text += ["\n## Runs that are not MATCH\n\n",
              table(["instance", "solver", "rep", "status", "verdict", "gap", "task retries", "reason"],
@@ -493,8 +568,13 @@ def main():
     r.add_argument("--nl-dir", type=Path, default=bm.ROOT / "MINLPLib/minlplib_nl/minlplib/nl")
     s = sub.add_parser("summary", help="write summary.md again")
     s.add_argument("out", type=Path)
+    j = sub.add_parser("rejudge", help="apply the present verdict rules to the logs of a finished batch")
+    j.add_argument("out", type=Path)
     a = p.parse_args()
-    if a.what == "summary":
+    if a.what == "rejudge":
+        rejudge(a)
+        print(a.out / "summary.md")
+    elif a.what == "summary":
         summarize(a.out)
         print(a.out / "summary.md")
     else:
