@@ -1,0 +1,8 @@
+instance,variant,status,verdict,wall,obj,bound,nodes,tasks,nlp_fail,fb_tried,fb_ok,nlp_fail_sb,fb_ok_sb,cpu_s,other_cores,pinned,exit_code,started,note
+slay10m,fallback_w7,ERROR,ENGINE_ERROR,61.11,129579.8783,119642.3768,13260,657,7,7,5,5,5,486.4,0.10,0 2 4 6 8 10 12 14,0,2026-12-28 18:27:13,"mpi: Error in solving, 1 failed twice (first: task 1000041)"
+clay0205m,fallback_w7,OPTIMAL,MATCH,29.40,8092.497728,8092.497728,14025,558,3,3,3,0,0,232.9,0.17,0 2 4 6 8 10 12 14,0,2026-12-28 18:28:14,
+stockcycle,fallback_w7,OPTIMAL,MATCH,126.45,119948.6735,119948.6735,46921,635,29,29,29,19,19,1008.9,0.07,0 2 4 6 8 10 12 14,0,2026-12-28 18:28:43,
+fo7_ar3_1,fallback_w7,ERROR,ENGINE_ERROR,1184.98,22.51746581,22.17490283,245909,7334,51,51,46,4,4,9478.0,0.06,0 2 4 6 8 10 12 14,0,2026-12-28 18:30:50,"mpi: Error in solving, 1 failed twice (first: task 1006532)"
+slay10m,off_w7,OPTIMAL,MATCH,58.02,129579.8783,129579.8783,12618,760,4,0,0,4,0,461.9,0.09,0 2 4 6 8 10 12 14,0,2026-12-28 18:50:35,
+clay0205m,off_w7,ERROR,ENGINE_ERROR,28.45,8092.497728,3189.999009,11109,596,4,0,0,1,0,225.1,0.11,0 2 4 6 8 10 12 14,0,2026-12-28 18:51:33,"mpi: Error in solving, 1 failed twice (first: task 5)"
+stockcycle,off_w7,ERROR,ENGINE_ERROR,189.76,119948.6735,117916.2013,53784,618,186,0,0,178,0,1515.6,0.06,0 2 4 6 8 10 12 14,0,2026-12-28 18:52:01,"mpi: Error in solving, 3 failed twice (first: task 1000034)"

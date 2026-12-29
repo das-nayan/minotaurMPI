@@ -578,6 +578,7 @@ Pseudocosts BnbParMPI::rampUp_(ProblemPtr p, size_t target, int maxNodes, double
     drv.setDeadline(env_->getOptions()->findDouble("time_limit")->getValue());
     drv.solve();
 
+    engine_.add(sync.engine);
     rampNodes_ += drv.numProcNodes();
     if (drv.getUb() < INFINITY && drv.getSolution()) {
         const double* px = drv.getSolution()->getPrimal();
@@ -614,8 +615,9 @@ void BnbParMPI::runMaster_(ProblemPtr p) {
     EngineFactory efac(env_);
     p->calculateSize();
     EnginePtr engine = 0;
+    Timing noTiming;
     if (p->isLinear()) engine = efac.getLPEngine();
-    if (!engine)       engine = efac.getNLPEngine();
+    if (!engine)       engine = newNLPEngine(env_, &engine_, &noTiming, "[Master] ");
 
     // Construct and configure the NLP relaxation, following serial Bnb.
     RelaxationPtr rel = new Relaxation(p, env_);
@@ -649,8 +651,10 @@ void BnbParMPI::runMaster_(ProblemPtr p) {
     const bool mostFrac = ru && std::string(ru) == "mostfrac";
     if (ru && !mostFrac)
         std::cerr << me_ << "ignoring invalid MPI_RAMPUP='" << ru << "' (only: mostfrac)\n";
-    const char* noPC = getenv("MPI_NO_MASTER_PC");
-    const bool sendPC = !(noPC && std::string(noPC) != "0");
+    // MPI_MASTER_PC=1 sends the pseudocosts learned here with every task. Off by default:
+    // no benefit measured (bench/e3_20261228).
+    const char* mpc = getenv("MPI_MASTER_PC");
+    const bool sendPC = mpc && std::string(mpc) != "0";
     Pseudocosts masterPC;
 
     Incumbent inc;
@@ -724,6 +728,7 @@ void BnbParMPI::runMaster_(ProblemPtr p) {
     coord.setHangTime(MPI_Wtime() + hangTimeLeft());
     coord.run();
     hung_ = coord.hung();
+    engine_.add(coord.engineCounts());
     coord.printStats();
 
     std::cout << "\n========== RESULTS ==========\n";
@@ -860,6 +865,9 @@ void BnbParMPI::printResult(const std::string& fname, SolveStatus status) const 
       << " bound=" << objSense_ * lb + 0.0
       << " gap=" << gap
       << " nodes=" << nodes_ << " tasks=" << tasks_ << " ramp_nodes=" << rampNodes_
+      << " nlp_fail=" << engine_.failures << " fb_tried=" << engine_.retries
+      << " fb_ok=" << engine_.rescued << " nlp_fail_sb=" << engine_.failuresSB
+      << " fb_ok_sb=" << engine_.rescuedSB
       << std::fixed << std::setprecision(2) << " ramp_time=" << rampTime_ << " wall=" << env_->getWTime() << "\n";
     std::cout << o.str() << std::flush;
 }

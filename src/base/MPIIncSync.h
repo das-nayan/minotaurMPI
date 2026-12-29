@@ -43,6 +43,7 @@ struct IncSync {
 
     MPIOutbox* outbox;               // the worker's
     Timing timing;                   // of this worker, off unless MPI_TIMING is set
+    EngineCounts engine;             // of the current task
 
     IncSync(int r, MPIOutbox* o)
         : rank(r), nvars(0), known(INFINITY), received(0), published(0),
@@ -79,6 +80,7 @@ struct IncSync {
             absorb(m);
         }
         received = published = 0;
+        engine = EngineCounts();
     }
 
     // Pull all pending updates from the master, at most once per `interval` seconds.

@@ -162,6 +162,7 @@ void MPILoadCoordinator::run() {
             r.worker = src;
             r.lb = std::max(r.lb, taskLb_[src]);    // never weaker than the parent's bound
             results_.push_back(r);
+            engine_.add(r.engine);
             std::cout << "[Master] Result task " << r.taskId << " from worker "
                       << src << ": UB=" << r.ub << " nodes=" << r.nodes << "\n";
             if (r.inc.has() && r.ub < inc_.value) {
@@ -172,7 +173,9 @@ void MPILoadCoordinator::run() {
 
         } else if (tag == toInt(MPITag::TASK_FAILED)) {
             busy_[src] = 0;
-            Subproblem s = unpackFailed(buf);
+            EngineCounts c;
+            Subproblem s = unpackFailed(buf, c);
+            engine_.add(c);
             s.lb = taskLb_[src];
             ++s.tries;
             // Nodes it donated before failing are solved twice, which is harmless.

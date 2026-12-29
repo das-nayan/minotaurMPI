@@ -16,6 +16,22 @@ struct Subproblem {
     Subproblem() : id(0), tries(0), lb(-INFINITY) {}
 };
 
+// Failed NLP solves and what the fallback made of them (MPIIpoptEngine.h).
+struct EngineCounts {
+    long failures = 0, retries = 0, rescued = 0;     // all solves
+    long failuresSB = 0, rescuedSB = 0;              // the strong-branching part of them
+    void add(const EngineCounts& c) {
+        failures += c.failures; retries += c.retries; rescued += c.rescued;
+        failuresSB += c.failuresSB; rescuedSB += c.rescuedSB;
+    }
+    void pack(std::vector<double>& m) const {
+        for (long v : {failures, retries, rescued, failuresSB, rescuedSB}) m.push_back((double)v);
+    }
+    void unpack(const std::vector<double>& m, size_t& k) {
+        for (long* v : {&failures, &retries, &rescued, &failuresSB, &rescuedSB}) *v = (long)m[k++];
+    }
+};
+
 struct Incumbent {
     double value;
     std::vector<double> x;             // primal vector, empty if none
@@ -28,6 +44,7 @@ struct SubResult {
     int hadInc;
     int open;                          // nodes left unsolved when the task was stopped
     double lb, ub;                     // lb: smallest bound among them, INFINITY if none
+    EngineCounts engine;
     Incumbent inc;
 
     SubResult() : taskId(0), worker(0), status(0), nodes(0), created(0),
@@ -88,14 +105,16 @@ inline void unpackTask(const std::vector<double>& m, Subproblem& s, Incumbent& i
     if (has) inc.x.assign(m.begin() + k, m.end());
 }
 
-// result: [id,status,lb,ub,nodes,created,engineProblems,improved,hadInc,open,hasSol,x...]
+// result: [id,status,lb,ub,nodes,created,engineProblems,improved,hadInc,open,
+//          5 engine counts,hasSol,x...]
 inline std::vector<double> packResult(const SubResult& r) {
     std::vector<double> m = {
         (double)r.taskId, (double)r.status, r.lb, r.ub,
         (double)r.nodes, (double)r.created, (double)r.engineProblems,
-        (double)r.improved, (double)r.hadInc, (double)r.open,
-        r.inc.has() ? 1.0 : 0.0
+        (double)r.improved, (double)r.hadInc, (double)r.open
     };
+    r.engine.pack(m);
+    m.push_back(r.inc.has() ? 1.0 : 0.0);
 
     if (r.inc.has())
         m.insert(m.end(), r.inc.x.begin(), r.inc.x.end());
@@ -118,24 +137,28 @@ inline SubResult unpackResult(const std::vector<double>& m) {
 
     r.open = (int)m[9];
 
-    if (m[10] != 0.0) {
-        r.inc.x.assign(m.begin() + 11, m.end());
+    size_t k = 10;
+    r.engine.unpack(m, k);
+    if (m[k++] != 0.0) {
+        r.inc.x.assign(m.begin() + k, m.end());
         r.inc.value = r.ub;
     }
 
     return r;
 }
 
-// failed task: [id, tries before this one, nB, (var,isUpper,value)*nB]
-inline std::vector<double> packFailed(const Subproblem& s) {
+// failed task: [id, tries before this one, nB, (var,isUpper,value)*nB,
+//               5 engine counts]
+inline std::vector<double> packFailed(const Subproblem& s, const EngineCounts& c) {
     std::vector<double> m = {(double)s.id, (double)s.tries, (double)s.bounds.size()};
     for (const auto& b : s.bounds) {
         m.push_back(b.var); m.push_back(b.isUpper); m.push_back(b.value);
     }
+    c.pack(m);
     return m;
 }
 
-inline Subproblem unpackFailed(const std::vector<double>& m) {
+inline Subproblem unpackFailed(const std::vector<double>& m, EngineCounts& c) {
     Subproblem s;
     size_t k = 0;
     s.id = (int)m[k++];
@@ -144,6 +167,7 @@ inline Subproblem unpackFailed(const std::vector<double>& m) {
     for (auto& b : s.bounds) {
         b.var = (int)m[k++]; b.isUpper = (int)m[k++]; b.value = m[k++];
     }
+    c.unpack(m, k);
     return s;
 }
 

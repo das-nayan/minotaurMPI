@@ -1,0 +1,8 @@
+[1/7] slay10m fallback_w7 ERROR 61.1 s nodes 13260 ENGINE_ERROR pinned 0 2 4 6 8 10 12 14 other 0.10 mpi: Error in solving, 1 failed twice (first: task 1000041)
+[2/7] clay0205m fallback_w7 OPTIMAL 29.4 s nodes 14025 MATCH pinned 0 2 4 6 8 10 12 14 other 0.17 
+[3/7] stockcycle fallback_w7 OPTIMAL 126.4 s nodes 46921 MATCH pinned 0 2 4 6 8 10 12 14 other 0.07 
+[4/7] fo7_ar3_1 fallback_w7 ERROR 1185.0 s nodes 245909 ENGINE_ERROR pinned 0 2 4 6 8 10 12 14 other 0.06 mpi: Error in solving, 1 failed twice (first: task 1006532)
+[5/7] slay10m off_w7 OPTIMAL 58.0 s nodes 12618 MATCH pinned 0 2 4 6 8 10 12 14 other 0.09 
+[6/7] clay0205m off_w7 ERROR 28.4 s nodes 11109 ENGINE_ERROR pinned 0 2 4 6 8 10 12 14 other 0.11 mpi: Error in solving, 1 failed twice (first: task 5)
+[7/7] stockcycle off_w7 ERROR 189.8 s nodes 53784 ENGINE_ERROR pinned 0 2 4 6 8 10 12 14 other 0.06 mpi: Error in solving, 3 failed twice (first: task 1000034)
+finished

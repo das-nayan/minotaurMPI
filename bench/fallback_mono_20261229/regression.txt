@@ -1,0 +1,35 @@
+np 2 sweep, 99 convex instances, 5 s: before (part A build, no fallback) -> fallback with mu_strategy monotone. Differences and all instances with failed solves:
+ball_mk2_10 | status OPTIMAL -> TIME_LIMIT obj -9.989994604e-08 -> inf nodes 2048 -> 1976 verdict MATCH -> INCONCLUSIVE | wall 4.79 5.00 | fail/tried/ok 0 0 0 sb 0 0
+ball_mk3_10 | nodes 1942 -> 1678 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+ball_mk4_05 | nodes 1483 -> 1261 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+clay0203hfsg | nodes 137 -> 144 | wall 5.00 5.04 | fail/tried/ok 0 0 0 sb 0 0
+clay0203m | nodes 402 -> 406 | wall 5.01 5.00 | fail/tried/ok 0 0 0 sb 0 0
+clay0204m | nodes 570 -> 587 | wall 5.00 5.01 | fail/tried/ok 0 0 0 sb 0 0
+clay0303m | nodes 467 -> 485 | wall 5.01 5.01 | fail/tried/ok 0 0 0 sb 0 0
+flay04m | nodes 628 -> 624 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+jit1 | nodes 10 -> 12 | wall 0.15 0.21 | fail/tried/ok 1 1 1 sb 1 1
+portfol_roundlot | nodes 852 -> 822 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+sssd08-04 | obj 189189.2286 -> 190967.0263 nodes 456 -> 438 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+sssd12-05 | nodes 307 -> 294 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+sssd15-04 | nodes 411 -> 360 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+sssd20-04 | nodes 361 -> 352 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+identical 85 of 99
+
+The 13 instances that hit the 5 s limit in at least one of the builds, again with a node limit of 150 per task:
+same ball_mk2_10 ('ERROR', 'inf', '-8.883745304', '302', '2')  fail 0 wall 1.21 1.15
+same ball_mk3_10 ('ERROR', 'inf', '-9.121093546', '302', '2')  fail 0 wall 1.38 1.05
+same ball_mk4_05 ('ERROR', 'inf', '2.253066289', '153', '2')  fail 0 wall 0.99 0.71
+same clay0203hfsg ('ERROR', '41573.26041', '4665.466774', '175', '2')  fail 0 wall 8.29 9.68
+same clay0203m ('ERROR', '41709.74968', '3729.998826', '259', '2')  fail 0 wall 4.99 5.03
+same clay0204m ('ERROR', '6624.997915', '3024.999062', '302', '2')  fail 0 wall 6.00 6.10
+same clay0303m ('ERROR', '28351.39932', '2399.999643', '302', '2')  fail 0 wall 6.11 6.54
+same flay04m ('ERROR', '54.40587683', '41.95235157', '302', '2')  fail 0 wall 4.44 3.85
+same portfol_roundlot ('ERROR', 'inf', '0.02829021456', '302', '2')  fail 0 wall 3.17 2.99
+same sssd08-04 ('ERROR', '183251.4092', '181496.9233', '302', '2')  fail 0 wall 4.80 4.50
+same sssd12-05 ('ERROR', '302994.5439', '257522.7347', '302', '2')  fail 0 wall 7.03 7.91
+same sssd15-04 ('ERROR', '206590.6057', '204930.9748', '302', '2')  fail 0 wall 5.30 5.69
+same sssd20-04 ('ERROR', '350160.2968', '347591.7736', '302', '2')  fail 0 wall 6.56 6.53
+identical 13/13
+
+ball_mk2_10 with a 30 s limit (before: 2048 nodes, 2 tasks, 4.79 s):
+RESULT instance=ball_mk2_10 np=2 status=OPTIMAL obj=-9.989994604e-08 bound=-9.989994604e-08 gap=0 nodes=2048 tasks=2 ramp_nodes=2 nlp_fail=0 fb_tried=0 fb_ok=0 nlp_fail_sb=0 fb_ok_sb=0 ramp_time=0.04 wall=4.83

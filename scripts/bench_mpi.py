@@ -73,7 +73,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULT_KEYS = ["np", "status", "obj", "bound", "gap", "nodes", "tasks", "wall"]
-COLUMNS = (["instance", "engine", "build"] + RESULT_KEYS +
+# Failed NLP solves, second tries with the fallback options, and how many of those worked;
+# _sb = the strong-branching part. Empty for logs from before 2026-12-28.
+FALLBACK_KEYS = ["nlp_fail", "fb_tried", "fb_ok", "nlp_fail_sb", "fb_ok_sb"]
+COLUMNS = (["instance", "engine", "build"] + RESULT_KEYS + FALLBACK_KEYS +
            ["mbnb_status", "mbnb_obj", "mbnb_bound", "mbnb_nodes", "mbnb_wall",
             "speedup", "convex", "lib_obj", "lib_bound", "wrong", "verdict", "note"])
 KILL_MARGIN = 30      # seconds the script waits beyond --grace, for mbnbparmpi's own abort
@@ -363,6 +366,7 @@ def solve_one(nl, a):
                lib_obj=ref["primal"] if ref else "", lib_bound=ref["dual"] if ref else "",
                note="; ".join(n for n in (reason, note_m, note_s, *late) if n))
     row.update({k: m[k] for k in RESULT_KEYS})
+    row.update({k: m.get(k, "") for k in FALLBACK_KEYS})
     row.update({f"mbnb_{k}": s[k] for k in ("status", "obj", "bound", "nodes", "wall")})
     both = m["status"] == s["status"] == "OPTIMAL"
     row["speedup"] = (f"{float(s['wall']) / float(m['wall']):.2f}"

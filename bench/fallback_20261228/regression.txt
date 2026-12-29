@@ -1,0 +1,29 @@
+np 2 sweep, 99 convex instances, 5 s: before (part A build) -> with fallback. Differences and all instances with failed solves:
+ball_mk3_10 | nodes 1942 -> 1466 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+ball_mk4_05 | nodes 1483 -> 1611 | wall 5.00 5.00 | fail/tried/ok 0 0 0 sb 0 0
+clay0203hfsg | nodes 137 -> 158 | wall 5.00 5.02 | fail/tried/ok 0 0 0 sb 0 0
+clay0203m | status TIME_LIMIT -> OPTIMAL nodes 402 -> 451 verdict INCONCLUSIVE -> MATCH | wall 5.01 4.50 | fail/tried/ok 0 0 0 sb 0 0
+clay0204m | nodes 570 -> 603 | wall 5.00 5.01 | fail/tried/ok 0 0 0 sb 0 0
+flay04m | nodes 628 -> 650 | wall 5.00 5.01 | fail/tried/ok 0 0 0 sb 0 0
+jit1 | nodes 10 -> 12 | wall 0.15 0.15 | fail/tried/ok 1 1 1 sb 1 1
+portfol_roundlot | nodes 852 -> 865 | wall 5.00 5.01 | fail/tried/ok 0 0 0 sb 0 0
+sssd08-04 | nodes 456 -> 463 | wall 5.00 5.01 | fail/tried/ok 0 0 0 sb 0 0
+sssd12-05 | nodes 307 -> 344 | wall 5.00 5.01 | fail/tried/ok 0 0 0 sb 0 0
+sssd15-04 | nodes 411 -> 407 | wall 5.00 5.01 | fail/tried/ok 0 0 0 sb 0 0
+sssd20-04 | nodes 361 -> 352 | wall 5.00 5.01 | fail/tried/ok 0 0 0 sb 0 0
+identical 87 of 99
+
+The 12 instances that hit the 5 s limit, again with a node limit of 150 per task:
+same ball_mk3_10 ('ERROR', 'inf', '-9.121093546', '302', '2')  fail 0 wall 1.00 1.04
+same ball_mk4_05 ('ERROR', 'inf', '2.253066289', '153', '2')  fail 0 wall 0.76 0.78
+same clay0203hfsg ('ERROR', '41573.26041', '4665.466774', '175', '2')  fail 0 wall 9.17 8.86
+same clay0203m ('ERROR', '41709.74968', '3729.998826', '259', '2')  fail 0 wall 3.99 3.92
+same clay0204m ('ERROR', '6624.997915', '3024.999062', '302', '2')  fail 0 wall 3.59 4.56
+same clay0303m ('ERROR', '28351.39932', '2399.999643', '302', '2')  fail 0 wall 5.42 5.06
+same flay04m ('ERROR', '54.40587683', '41.95235157', '302', '2')  fail 0 wall 4.87 5.05
+same portfol_roundlot ('ERROR', 'inf', '0.02829021456', '302', '2')  fail 0 wall 3.27 2.29
+same sssd08-04 ('ERROR', '183251.4092', '181496.9233', '302', '2')  fail 0 wall 5.71 4.67
+same sssd12-05 ('ERROR', '302994.5439', '257522.7347', '302', '2')  fail 0 wall 8.58 7.26
+same sssd15-04 ('ERROR', '206590.6057', '204930.9748', '302', '2')  fail 0 wall 7.58 6.11
+same sssd20-04 ('ERROR', '350160.2968', '347591.7736', '302', '2')  fail 0 wall 7.83 7.01
+identical 12/12

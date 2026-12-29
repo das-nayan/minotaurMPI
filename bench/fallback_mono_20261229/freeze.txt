@@ -1,0 +1,21 @@
+Frozen build, 2026-12-29. Release, Ipopt 3.14.13 with MUMPS. Based on commit a60b9798e5c5d0849612406802b56ad4073adca4 plus uncommitted changes.
+Check from the repository root with: grep -E '^[0-9a-f]{64} ' bench/fallback_mono_20261229/freeze.txt | sha256sum -c
+
+Binaries (copy, git-ignored; bin/ loads the library from buildRelease/lib unless LD_LIBRARY_PATH is set):
+3816871823ca06a4dd93f7ad8b577db39318793e4b537a089c2a862c8f41ab6e  buildRelease/frozen_20261229/bin/mbnb
+5b981d416bca23af874506409c715dbc69a8404d81baa4745492ce07326fa052  buildRelease/frozen_20261229/bin/mbnbparmpi
+b72e6a12f68bccef74efcba9362c3c3096f2082b8d9631bb2e113b87a9c83bad  buildRelease/frozen_20261229/lib/libminotaur.so
+
+Sources that differ from that commit:
+dd4488b74fd4139d88ba2f8bda73a6eb0ecc8938930dbefb346c9e74fb21597d  src/base/MPIIncSync.h
+8b42e80cba5e977e66a9d163577c3fd086b29828afe088670cdc29bf79ccfded  src/base/MPIIpoptEngine.cpp
+33743b9583e356267f27503dc1f214efa83c32fa46c7b98b07193f6c97130402  src/base/MPIIpoptEngine.h
+dea6a78b964b10eb25e4673acad02cb5edd8058cfc36ba75ef2df02ed682dd4d  src/base/MPILoadCoordinator.cpp
+fb41dd30bf09090870fa93e6c1bba9993a5704aa219d9bc3d1ef82cd80d606e3  src/base/MPILoadCoordinator.h
+32cafd7164ca0853638ad8d8ddb73a32cf1ba96f42bd3f101750557016b3e76a  src/base/MPISubproblem.h
+4945f3147c4c36ae5e7cdefdf216217ca49a79ff9fa89ce26cc6efadc73898a8  src/base/MPISubtreeSetup.h
+f79bd46c2cc3d9c5f70a6cd91fc6049c50b0ba3d14218ad736c281ab3000e098  src/base/MPITiming.h
+d1045e8e2081dc125f2cb20394520a33e7585017e757f12415d3df5abd61363f  src/base/MPIWorker.cpp
+d1e0eacc9c61ef479972f9711e0c9b76b6c9cb0d8924e476001fb4d785f5ad49  src/CMakeLists.txt
+7107633849afde27f21b289dab5185c5916fed996141d06c1079907a8ed2be79  src/solvers/BnbParMPI.cpp
+581fae38b78cf01a76df69aa779be085eef0e81138fb404c3ed775cabda6141c  src/solvers/BnbParMPI.h

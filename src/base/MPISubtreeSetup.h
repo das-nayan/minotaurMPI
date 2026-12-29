@@ -9,6 +9,7 @@
 #include "LinearHandler.h"
 #include "LPEngine.h"
 #include "MPIIncSync.h"
+#include "MPIIpoptEngine.h"
 #include "MPINlPresHandler.h"
 #include "MPIPseudocosts.h"
 #include "MPIReliabilityBrancher.h"
@@ -74,7 +75,9 @@ struct SubtreeSetup {
         // engine
         EngineFactory efac(env);
         if (p->isLinear()) engine = efac.getLPEngine();
-        if (!engine)       engine = efac.getNLPEngine();
+        if (!engine)       engine = newNLPEngine(env, &sync->engine, &sync->timing,
+                                sync->rank ? "[Worker " + std::to_string(sync->rank) + "] "
+                                           : std::string("[Master] "));
         if (!engine) throw TaskFailure("no engine available");
 
         // handlers

@@ -227,3 +227,1074 @@ PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or en
 [Worker 5] using incumbent -0.54
 [Worker 6] using incumbent -0.54
 [Worker 1] using incumbent -0.54
+[Worker 3] using incumbent -0.54
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 4] found incumbent -0.54
+[Master] Incumbent update -0.54 from worker 4, relaying
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 2] using incumbent -0.54
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 5] using incumbent -0.54
+[Worker 6] using incumbent -0.54
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 1] using incumbent -0.54
+[Worker 3] using incumbent -0.54
+[Worker 7] using incumbent -0.54
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 4] task 4 brancher: calls=132 strBrCalls=1414 strTime=373.878 importedReliable=0
+[Worker 4] task 4 done: nodes=136 hadInc=0 finalUB=-0.54 updates received=3 published=2
+[Master] Result task 4 from worker 4: UB=-0.54 nodes=136
+[Master] Task 8 (lb=-0.61, 3 bounds, UB sent=-0.54) -> worker 4
+[Worker 4] task 8 (3 bounds, UB=-0.54)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 6] task 6 brancher: calls=107 strBrCalls=1452 strTime=400.981 importedReliable=0
+[Master] Result task 6 from worker 6: UB=-0.54 nodes=128
+[Worker 6] task 6 done: nodes=128 hadInc=0 finalUB=-0.54 updates received=5 published=0
+[Master] Task 9 (lb=-0.60, 6 bounds, UB sent=-0.54) -> worker 6
+[Worker 6] task 9 (6 bounds, UB=-0.54)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 7] task 7 brancher: calls=119 strBrCalls=1576 strTime=435.594 importedReliable=0
+[Worker 7] task 7 done: nodes=173 hadInc=0 finalUB=-0.54 updates received=2 published=3
+[Master] Result task 7 from worker 7: UB=-0.54 nodes=173
+[Master] Task 10 (lb=-0.60, 6 bounds, UB sent=-0.54) -> worker 7
+[Worker 7] task 10 (6 bounds, UB=-0.54)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 7] task 10 brancher: calls=14 strBrCalls=162 strTime=44.716 importedReliable=0
+[Worker 7] task 10 done: nodes=7 hadInc=1 finalUB=-0.54 updates received=0 published=0
+[Master] Result task 10 from worker 7: UB=-0.54 nodes=7
+[Master] Task 11 (lb=-0.60, 7 bounds, UB sent=-0.54) -> worker 7
+[Worker 7] task 11 (7 bounds, UB=-0.54)
+[Worker 3] task 3 brancher: calls=119 strBrCalls=1828 strTime=504.417 importedReliable=0
+[Master] Result task 3 from worker 3: UB=-0.54 nodes=174
+[Master] Task 12 (lb=-0.60, 7 bounds, UB sent=-0.54) -> worker 3
+[Worker 3] task 3 done: nodes=174 hadInc=0 finalUB=-0.54 updates received=5 published=0
+[Worker 3] task 12 (7 bounds, UB=-0.54)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 3] task 12 brancher: calls=50 strBrCalls=512 strTime=142.63 importedReliable=0
+[Worker 3] task 12 done: nodes=81 hadInc=1 finalUB=-0.54 updates received=0 published=0
+[Master] Result task 12 from worker 3: UB=-0.54 nodes=81
+[Master] Task 13 (lb=-0.57, 4 bounds, UB sent=-0.54) -> worker 3
+[Worker 3] task 13 (4 bounds, UB=-0.54)
+[Worker 3] found incumbent -0.55
+[Master] Incumbent update -0.55 from worker 3, relaying
+[Worker 4] using incumbent -0.55
+[Worker 5] using incumbent -0.55
+[Worker 7] using incumbent -0.55
+[Worker 1] using incumbent -0.55
+[Worker 2] using incumbent -0.55
+[Worker 6] using incumbent -0.55
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.55 from worker 3, relaying
+[Worker 3] found incumbent -0.55
+[Worker 6] using incumbent -0.55
+[Worker 5] using incumbent -0.55
+[Worker 2] using incumbent -0.55
+[Worker 1] using incumbent -0.55
+[Worker 7] using incumbent -0.55
+[Worker 3] found incumbent -0.55
+[Master] Incumbent update -0.55 from worker 3, relaying
+[Worker 3] task 13 brancher: calls=26 strBrCalls=266 strTime=70.5511 importedReliable=0
+[Master] Result task 13 from worker 3: UB=-0.55 nodes=34
+[Master] Task 14 (lb=-0.57, 4 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 13 done: nodes=34 hadInc=1 finalUB=-0.55 updates received=0 published=3
+[Worker 3] task 14 (4 bounds, UB=-0.55)
+[Worker 4] using incumbent -0.55
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 5] using incumbent -0.55
+[Worker 1] using incumbent -0.55
+[Worker 6] using incumbent -0.55
+[Worker 7] using incumbent -0.55
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 2] using incumbent -0.55
+[Worker 3] task 14 brancher: calls=3 strBrCalls=54 strTime=14.5982 importedReliable=0
+[Worker 3] task 14 done: nodes=3 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Master] Result task 14 from worker 3: UB=-0.55 nodes=3
+[Master] REQ_DONATE -> worker 1 (1 parked)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+  donated node lb=-0.60 path bounds=8
+  donated node lb=-0.60 path bounds=8
+  donated node lb=-0.60 path bounds=6
+  donated node lb=-0.59 path bounds=9
+  donated node lb=-0.59 path bounds=9
+  donated node lb=-0.59 path bounds=6
+  donated node lb=-0.59 path bounds=6
+  donated node lb=-0.59 path bounds=7
+  donated node lb=-0.59 path bounds=10
+  donated node lb=-0.59 path bounds=6
+  donated node lb=-0.59 path bounds=11
+  donated node lb=-0.59 path bounds=7
+  donated node lb=-0.59 path bounds=8
+  donated node lb=-0.59 path bounds=7
+  donated node lb=-0.59 path bounds=8
+  donated node lb=-0.59 path bounds=10
+[Worker 1] donated 16 nodes, 324 open left
+[Master] DONATE 16 from worker 1, pool=16
+[Master] Task 1000000 (lb=-0.60, 15 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000000 (15 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 4] task 8 brancher: calls=308 strBrCalls=1190 strTime=331.633 importedReliable=0
+[Worker 4] task 8 done: nodes=590 hadInc=1 finalUB=-0.55 updates received=3 published=0
+[Master] Result task 8 from worker 4: UB=-0.55 nodes=590
+[Master] Task 1000001 (lb=-0.60, 15 bounds, UB sent=-0.55) -> worker 4
+[Worker 4] task 1000001 (15 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.55 from worker 7, relaying
+[Worker 7] found incumbent -0.55
+[Worker 7] task 11 brancher: calls=181 strBrCalls=1150 strTime=317.977 importedReliable=0
+[Master] Result task 11 from worker 7: UB=-0.55 nodes=308
+[Worker 7] task 11 done: nodes=308 hadInc=1 finalUB=-0.55 updates received=3 published=1
+[Master] Task 1000002 (lb=-0.60, 13 bounds, UB sent=-0.55) -> worker 7
+[Worker 7] task 1000002 (13 bounds, UB=-0.55)
+[Worker 6] using incumbent -0.55
+[Worker 2] using incumbent -0.55
+[Worker 3] using incumbent -0.55
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 5] using incumbent -0.55
+[Worker 1] using incumbent -0.55
+[Worker 4] using incumbent -0.55
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 5] task 5 brancher: calls=509 strBrCalls=2628 strTime=729.569 importedReliable=0
+[Master] Result task 5 from worker 5: UB=-0.55 nodes=857
+[Master] Task 1000003 (lb=-0.59, 16 bounds, UB sent=-0.55) -> worker 5
+[Worker 5] task 5 done: nodes=857 hadInc=0 finalUB=-0.55 updates received=9 published=0
+[Worker 5] task 1000003 (16 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 4] task 1000001 brancher: calls=577 strBrCalls=1000 strTime=266.312 importedReliable=0
+[Worker 4] task 1000001 done: nodes=1139 hadInc=1 finalUB=-0.55 updates received=1 published=0
+[Worker 4] task 1000004 (16 bounds, UB=-0.55)
+[Master] Result task 1000001 from worker 4: UB=-0.55 nodes=1139
+[Master] Task 1000004 (lb=-0.59, 16 bounds, UB sent=-0.55) -> worker 4
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 3] task 1000000 brancher: calls=777 strBrCalls=976 strTime=269.022 importedReliable=0
+[Master] Result task 1000000 from worker 3: UB=-0.55 nodes=1548
+[Master] Task 1000005 (lb=-0.59, 13 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000000 done: nodes=1548 hadInc=1 finalUB=-0.55 updates received=1 published=0
+[Worker 3] task 1000005 (13 bounds, UB=-0.55)
+[Worker 3] task 1000005 brancher: calls=2 strBrCalls=18 strTime=5.24102 importedReliable=0
+[Worker 3] task 1000005 done: nodes=1 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Master] Result task 1000005 from worker 3: UB=-0.55 nodes=1
+[Master] Task 1000006 (lb=-0.59, 13 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000006 (13 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 3] task 1000006 brancher: calls=77 strBrCalls=550 strTime=154.081 importedReliable=0
+[Master] Result task 1000006 from worker 3: UB=-0.55 nodes=133
+[Master] Task 1000007 (lb=-0.59, 14 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000006 done: nodes=133 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 3] task 1000007 (14 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 7] task 1000002 brancher: calls=1117 strBrCalls=948 strTime=258.569 importedReliable=0
+[Master] Result task 1000002 from worker 7: UB=-0.55 nodes=2231
+[Master] Task 1000008 (lb=-0.59, 17 bounds, UB sent=-0.55) -> worker 7
+[Worker 7] task 1000002 done: nodes=2231 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 7] task 1000008 (17 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 3] task 1000007 brancher: calls=58 strBrCalls=656 strTime=176.43 importedReliable=0
+[Master] Result task 1000007 from worker 3: UB=-0.55 nodes=83
+[Master] Task 1000009 (lb=-0.59, 13 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000007 done: nodes=83 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 3] task 1000009 (13 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Master] Incumbent update -0.55 from worker 1, relaying
+[Worker 1] found incumbent -0.55
+[Worker 5] using incumbent -0.55
+[Worker 4] using incumbent -0.55
+[Worker 6] using incumbent -0.55
+[Worker 2] using incumbent -0.55
+[Worker 7] using incumbent -0.55
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 3] using incumbent -0.55
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 4] task 1000004 brancher: calls=789 strBrCalls=840 strTime=220.611 importedReliable=0
+[Master] Result task 1000004 from worker 4: UB=-0.55 nodes=1358
+[Master] Task 1000010 (lb=-0.59, 18 bounds, UB sent=-0.55) -> worker 4
+[Worker 4] task 1000004 done: nodes=1358 hadInc=1 finalUB=-0.55 updates received=1 published=0
+[Worker 4] task 1000010 (18 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 3] task 1000009 brancher: calls=526 strBrCalls=760 strTime=207.888 importedReliable=0
+[Master] Result task 1000009 from worker 3: UB=-0.55 nodes=1047
+[Master] Task 1000011 (lb=-0.59, 14 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000009 done: nodes=1047 hadInc=1 finalUB=-0.55 updates received=1 published=0
+[Worker 3] task 1000011 (14 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 3] task 1000011 brancher: calls=1 strBrCalls=30 strTime=7.93605 importedReliable=0
+[Master] Result task 1000011 from worker 3: UB=-0.55 nodes=1
+[Master] Task 1000012 (lb=-0.59, 15 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000011 done: nodes=1 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 3] task 1000012 (15 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 4] task 1000010 brancher: calls=509 strBrCalls=800 strTime=211.286 importedReliable=0
+[Master] Result task 1000010 from worker 4: UB=-0.55 nodes=945
+[Master] Task 1000013 (lb=-0.59, 14 bounds, UB sent=-0.55) -> worker 4
+[Worker 4] task 1000010 done: nodes=945 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 4] task 1000013 (14 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 3] task 1000012 brancher: calls=563 strBrCalls=768 strTime=211.484 importedReliable=0
+[Master] Result task 1000012 from worker 3: UB=-0.55 nodes=1125
+[Master] Task 1000014 (lb=-0.59, 15 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000012 done: nodes=1125 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 3] task 1000014 (15 bounds, UB=-0.55)
+[Worker 3] task 1000014 brancher: calls=0 strBrCalls=0 strTime=0 importedReliable=0
+[Master] Result task 1000014 from worker 3: UB=-0.55 nodes=1
+[Master] Task 1000015 (lb=-0.59, 17 bounds, UB sent=-0.55) -> worker 3
+[Worker 3] task 1000014 done: nodes=1 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 3] task 1000015 (17 bounds, UB=-0.55)
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+PCBProcessor: node lb lower than parent's lb. Relaxation may not be convex or engine has an issue.
+[Worker 6] task 9 brancher: calls=4652 strBrCalls=1560 strTime=428.606 importedReliable=0
+[Master] Result task 9 from worker 6: UB=-0.55 nodes=8297
+[Worker 6] task 9 done: nodes=8297 hadInc=1 finalUB=-0.55 updates received=5 published=0
+[Worker 7] task 1000008 brancher: calls=2934 strBrCalls=836 strTime=221.986 importedReliable=0
+[Master] Result task 1000008 from worker 7: UB=-0.55 nodes=4560
+[Worker 7] task 1000008 done: nodes=4560 hadInc=1 finalUB=-0.55 updates received=1 published=0
+[Worker 5] task 1000003 brancher: calls=4209 strBrCalls=1014 strTime=266.69 importedReliable=0
+[Master] Result task 1000003 from worker 5: UB=-0.55 nodes=7216
+[Worker 5] task 1000003 done: nodes=7216 hadInc=1 finalUB=-0.55 updates received=1 published=0
+[Worker 1] task 1 brancher: calls=6926 strBrCalls=2956 strTime=824.578 importedReliable=0
+[Master] Result task 1 from worker 1: UB=-0.55 nodes=8670
+[Worker 1] task 1 done: nodes=8670 hadInc=0 finalUB=-0.55 updates received=9 published=1
+[Worker 3] task 1000015 brancher: calls=368 strBrCalls=726 strTime=187.292 importedReliable=0
+[Master] Result task 1000015 from worker 3: UB=-0.55 nodes=524
+[Worker 3] task 1000015 done: nodes=524 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 4] task 1000013 brancher: calls=1542 strBrCalls=860 strTime=230.562 importedReliable=0
+[Master] Result task 1000013 from worker 4: UB=-0.55 nodes=1888
+[Worker 4] task 1000013 done: nodes=1888 hadInc=1 finalUB=-0.55 updates received=0 published=0
+[Worker 2] task 2 brancher: calls=5858 strBrCalls=2938 strTime=817.144 importedReliable=0
+[Worker 2] task 2 done: nodes=8248 hadInc=0 finalUB=-0.55 updates received=10 published=0
+[Worker 2] terminating, donated 0 nodes in total, at most 1 sends pending
+[Worker 6] terminating, donated 0 nodes in total, at most 1 sends pending
+[Worker 7] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 4] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 5] terminating, donated 0 nodes in total, at most 1 sends pending
+[Worker 3] terminating, donated 0 nodes in total, at most 2 sends pending
+[Worker 1] terminating, donated 16 nodes in total, at most 2 sends pending
+[Master] Result task 2 from worker 2: UB=-0.55 nodes=8248
+[Master] Left unsolved: 0 tasks in the pool (min bound inf), 7 tasks stopped early with 11684 open nodes (min bound -0.57)
+
+========== LOAD BALANCING ==========
+Donation requests sent : 1
+Empty replies          : 0
+Donations received     : 1
+Nodes donated          : 16
+Pruned at dispatch     : 0
+Incumbent relays       : 60
+Tasks retried / failed : 0 / 0
+Worker 1 idle (parked) s : 0.17
+Worker 2 idle (parked) s : 0.00
+Worker 3 idle (parked) s : 6.19
+Worker 4 idle (parked) s : 0.09
+Worker 5 idle (parked) s : 0.17
+Worker 6 idle (parked) s : 0.25
+Worker 7 idle (parked) s : 0.24
+====================================
+
+========== RESULTS ==========
+Task 4 (worker 4): Optimal solution found  UB=-0.54  nodes=136
+Task 6 (worker 6): Optimal solution found  UB=-0.54  nodes=128
+Task 7 (worker 7): Optimal solution found  UB=-0.54  nodes=173
+Task 10 (worker 7): Optimal solution found  UB=-0.54  nodes=7
+Task 3 (worker 3): Optimal solution found  UB=-0.54  nodes=174
+Task 12 (worker 3): Optimal solution found  UB=-0.54  nodes=81
+Task 13 (worker 3): Optimal solution found  UB=-0.55  nodes=34
+Task 14 (worker 3): Optimal solution found  UB=-0.55  nodes=3
+Task 8 (worker 4): Optimal solution found  UB=-0.55  nodes=590
+Task 11 (worker 7): Optimal solution found  UB=-0.55  nodes=308
+Task 5 (worker 5): Optimal solution found  UB=-0.55  nodes=857
+Task 1000001 (worker 4): Optimal solution found  UB=-0.55  nodes=1139
+Task 1000000 (worker 3): Optimal solution found  UB=-0.55  nodes=1548
+Task 1000005 (worker 3): Optimal solution found  UB=-0.55  nodes=1
+Task 1000006 (worker 3): Optimal solution found  UB=-0.55  nodes=133
+Task 1000002 (worker 7): Optimal solution found  UB=-0.55  nodes=2231
+Task 1000007 (worker 3): Optimal solution found  UB=-0.55  nodes=83
+Task 1000004 (worker 4): Optimal solution found  UB=-0.55  nodes=1358
+Task 1000009 (worker 3): Optimal solution found  UB=-0.55  nodes=1047
+Task 1000011 (worker 3): Optimal solution found  UB=-0.55  nodes=1
+Task 1000010 (worker 4): Optimal solution found  UB=-0.55  nodes=945
+Task 1000012 (worker 3): Optimal solution found  UB=-0.55  nodes=1125
+Task 1000014 (worker 3): Optimal solution found  UB=-0.55  nodes=1
+Task 9 (worker 6): Reached time limit  UB=-0.55  nodes=8297
+Task 1000008 (worker 7): Reached time limit  UB=-0.55  nodes=4560
+Task 1000003 (worker 5): Reached time limit  UB=-0.55  nodes=7216
+Task 1 (worker 1): Reached time limit  UB=-0.55  nodes=8670
+Task 1000015 (worker 3): Reached time limit  UB=-0.55  nodes=524
+Task 1000013 (worker 4): Reached time limit  UB=-0.55  nodes=1888
+Task 2 (worker 2): Reached time limit  UB=-0.55  nodes=8248
+Pruned at dispatch : 0
+Best objective     : -0.55
+=============================
+
+========== PER-TASK REPORT ==========
+Task  Worker Processed Created   Termination    LocalObj  LocalBound Outcome
+4     4      136       165       tree exhausted -0.5448   exhausted  OPTIMAL (new incumbent)
+6     6      128       159       tree exhausted -0.5448   exhausted  INFEASIBLE (no engine problems)
+7     7      173       203       tree exhausted -0.5448   exhausted  OPTIMAL (new incumbent)
+10    7      7         7         tree exhausted -0.5448   exhausted  PRUNED BY INCUMBENT
+3     3      174       201       tree exhausted -0.5448   exhausted  INFEASIBLE (no engine problems)
+12    3      81        81        tree exhausted -0.5448   exhausted  PRUNED BY INCUMBENT
+13    3      34        37        tree exhausted -0.5476   exhausted  OPTIMAL (new incumbent)
+14    3      3         3         tree exhausted -0.5476   exhausted  PRUNED BY INCUMBENT
+8     4      590       603       tree exhausted -0.5476   exhausted  PRUNED BY INCUMBENT
+11    7      308       361       tree exhausted -0.5501   exhausted  OPTIMAL (new incumbent)
+5     5      857       983       tree exhausted -0.5501   exhausted  INFEASIBLE (no engine problems)
+1000001 4      1139      1139      tree exhausted -0.5501   exhausted  PRUNED BY INCUMBENT
+1000000 3      1548      1549      tree exhausted -0.5501   exhausted  PRUNED BY INCUMBENT
+1000005 3      1         1         tree exhausted -0.5501   exhausted  PRUNED BY INCUMBENT
+1000006 3      133       133       tree exhausted -0.5501   exhausted  PRUNED BY INCUMBENT
+1000002 7      2231      2231      tree exhausted -0.5501   exhausted  PRUNED BY INCUMBENT
+1000007 3      83        83        tree exhausted -0.5501   exhausted  PRUNED BY INCUMBENT
+1000004 4      1358      1553      tree exhausted -0.5535   exhausted  PRUNED BY INCUMBENT
+1000009 3      1047      1047      tree exhausted -0.5535   exhausted  PRUNED BY INCUMBENT
+1000011 3      1         1         tree exhausted -0.5535   exhausted  PRUNED BY INCUMBENT
+1000010 4      945       945       tree exhausted -0.5535   exhausted  PRUNED BY INCUMBENT
+1000012 3      1125      1125      tree exhausted -0.5535   exhausted  PRUNED BY INCUMBENT
+1000014 3      1         1         tree exhausted -0.5535   exhausted  PRUNED BY INCUMBENT
+9     6      8297      9283      time limit     -0.5535   -0.554865  STOPPED EARLY (not exhausted)
+1000008 7      4560      5865      time limit     -0.5535   -0.562601  STOPPED EARLY (not exhausted)
+1000003 5      7216      8419      time limit     -0.5535   -0.557667  STOPPED EARLY (not exhausted)
+1     1      8670      13841     time limit     -0.5535   -0.572912  OPTIMAL (new incumbent)
+1000015 3      524       699       time limit     -0.5535   -0.570051  STOPPED EARLY (not exhausted)
+1000013 4      1888      3007      time limit     -0.5535   -0.567370  STOPPED EARLY (not exhausted)
+2     2      8248      11693     time limit     -0.5535   -0.566235  STOPPED EARLY (not exhausted)
+BnbParMPI: best solution value = -0.5535
+BnbParMPI: best bound estimate = -0.5729
+BnbParMPI: gap = 0.0194
+BnbParMPI: gap percentage = 3.5075%
+BnbParMPI: wall time used (s) = 3599.49
+BnbParMPI: process time used (s) = 3598.98
+BnbParMPI: status of branch-and-bound: Reached time limit
+
+RESULT instance=netmod_dol2 np=8 status=TIME_LIMIT obj=-0.5534983851 bound=-0.5729123386 gap=3.507493248 nodes=51520 tasks=30 ramp_nodes=14 ramp_time=141.77 wall=3600.32

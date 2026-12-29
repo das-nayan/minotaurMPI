@@ -132,7 +132,7 @@ namespace Minotaur {
                 if (!failure.empty()) {
                     std::cerr << "[Worker " + std::to_string(rank_) + "] task " +
                                  std::to_string(sub.id) + " failed: " + failure + "\n" << std::flush;
-                    outbox_.send(0, packFailed(sub), MPITag::TASK_FAILED);
+                    outbox_.send(0, packFailed(sub, sync_.engine), MPITag::TASK_FAILED);
                     if (donateReq_) {
                         sendDonation_(std::vector<Subproblem>());
                         donateReq_ = false;
@@ -283,6 +283,7 @@ namespace Minotaur {
             r.nodes   = (int)nodes;
             r.created = (int)created;
             r.open    = (int)open;
+            r.engine  = sync_.engine;
 
             std::ostringstream stats;
             nproc->writeStats(stats);                       // node-processor counters

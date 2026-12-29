@@ -29,6 +29,8 @@ public:
     const Incumbent& incumbent() const { return inc_; }
     int prunedAtDispatch() const { return pruned_; }
     int relayedUpdates() const { return relayed_; }
+    /// Failed NLP solves on the workers, in finished and in failed tasks.
+    const EngineCounts& engineCounts() const { return engine_; }
 
     /// Global lower bound after run(): the smallest bound of any unsolved part
     /// of the tree (tasks left in the pool, tasks stopped early or given up, tasks
@@ -48,6 +50,7 @@ private:
     std::vector<SubResult> results_;
     std::vector<Subproblem> failed_;     // failed twice: given up
     int retries_ = 0;
+    EngineCounts engine_;
     Incumbent inc_;
     Pseudocosts pc_;
     int pruned_, relayed_, nextId_, rr_;

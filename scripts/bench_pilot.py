@@ -40,8 +40,8 @@ import bench_mpi as bm
 
 SOLVERS = ("mbnb", "mbnbparmpi")
 COLUMNS = ["instance", "class", "solver", "rep", "status", "solved", "verdict", "wall", "solver_wall",
-           "obj", "bound", "gap", "nodes", "tasks", "task_retries", "tasks_given_up", "lib_obj",
-           "rel_diff", "cpu_s", "other_cores", "pinned", "exit_code", "started", "commit", "build",
+           "obj", "bound", "gap", "nodes", "tasks", "task_retries", "tasks_given_up",
+           *bm.FALLBACK_KEYS, "lib_obj", "rel_diff", "cpu_s", "other_cores", "pinned", "exit_code", "started", "commit", "build",
            "mpi_env", "note"]
 SHIFT = 10.0                  # seconds, for the shifted geometric mean
 OUTLIER = "clay0304m"         # its much smaller parallel tree must not carry the headline
@@ -204,6 +204,7 @@ def one_run(solver, nl, cls, rep, a, wrapper):
         "gap": f"{gap_percent(obj, bound):.4f}", "nodes": r["nodes"], "tasks": r.get("tasks", ""),
         "task_retries": len(re.findall(r"TASK FAILED: .*will be retried", text)) if solver == "mbnbparmpi" else "",
         "tasks_given_up": len(re.findall(r"TASK FAILED: .*given up", text)) if solver == "mbnbparmpi" else "",
+        **{k: r.get(k, "") for k in bm.FALLBACK_KEYS},
         "lib_obj": lib, "rel_diff": f"{(obj - lib) / max(abs(lib), 1e-10):.2e}" if math.isfinite(obj) else "",
         "cpu_s": f"{cpu:.1f}", "other_cores": f"{other:.2f}", "pinned": pinned,
         "exit_code": "killed" if rc is None else rc, "started": started, "commit": a.commit,

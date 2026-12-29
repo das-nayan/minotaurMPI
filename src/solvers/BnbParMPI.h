@@ -105,6 +105,7 @@ namespace Minotaur {
       long nodes_;   // nodes processed by the workers + ramp-up relaxations
       long tasks_;   // tasks solved by the workers
       long rampNodes_ = 0;      // the ramp-up part of nodes_
+      MPI::EngineCounts engine_;   // failed NLP solves and fallbacks, whole run
       double rampTime_ = 0;     // wall time until the first task could be sent
 
       /// Gap in percent, same formula as TreeManager::getPerGap()

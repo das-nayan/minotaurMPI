@@ -80,6 +80,7 @@ set (MINOTAUR_SOURCES
      base/MPIEnvironment.cpp
      base/MPINodeSerializer.cpp
      base/MPITestSerializer.cpp
+     base/MPIIpoptEngine.cpp
      base/MPIWorker.cpp
      base/MPILoadCoordinator.cpp	
      base/MultilinearTermsHandler.cpp
@@ -230,6 +231,7 @@ set (MINOTAUR_HEADERS
      base/MPICommunicatorInterface.h
      base/MPICommunicator.h
      base/MPINodeSerializer.h
+     base/MPIIpoptEngine.h
      base/MPIWorker.h
      base/MPILoadCoordinator.h
      base/MPIWorkerResult.h

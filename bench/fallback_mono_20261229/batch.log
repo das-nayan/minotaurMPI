@@ -1,0 +1,8 @@
+[1/4] slay10m mono_w7.1 OPTIMAL 67.1 s nodes 13200 MATCH pinned 0 2 4 6 8 10 12 14 other 0.34 
+[2/4] slay10m mono_w7.2 OPTIMAL 68.5 s nodes 13251 MATCH pinned 0 2 4 6 8 10 12 14 other 0.39 
+[3/4] slay10m mono_w7.3 OPTIMAL 81.7 s nodes 16947 MATCH pinned 0 2 4 6 8 10 12 14 other 0.32 
+[4/4] fo7_ar3_1 mono_w7.1 OPTIMAL 1128.0 s nodes 241245 MATCH pinned 0 2 4 6 8 10 12 14 other 0.17 
+finished
+[5/6] clay0205m mono_w7.1 OPTIMAL 25.4 s nodes 13953 MATCH pinned 0 2 4 6 8 10 12 14 other 0.42 
+[6/6] stockcycle mono_w7.1 OPTIMAL 132.4 s nodes 51571 MATCH pinned 0 2 4 6 8 10 12 14 other 0.33 
+finished

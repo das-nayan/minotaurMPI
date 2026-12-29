@@ -1,0 +1,34 @@
+{
+ "fixed": {
+  "time_limit": 3600.0,
+  "reps": 1,
+  "grace": 120,
+  "tol": 0.0001,
+  "cpus": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14
+  ],
+  "build": "Release",
+  "mpi_env": "",
+  "engine": "ipopt",
+  "sha256": {
+   "mbnb": "3816871823ca06a4",
+   "mbnbparmpi": "5b981d416bca23af",
+   "libminotaur.so": "b72e6a12f68bccef"
+  }
+ },
+ "info": {
+  "excluded": {},
+  "commit": "mpiv0.3-2-ga60b979-dirty",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700",
+  "kernel": "7.0.0-56-generic",
+  "governor": "powersave",
+  "open_mpi": "mpirun (Open MPI) 4.1.6"
+ }
+}

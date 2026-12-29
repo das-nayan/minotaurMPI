@@ -22,6 +22,7 @@ struct Timing {
     double teardown = 0;         // statistics and deleting everything
     double process = 0;          // NodeProcessor::process, brancher included
     double brancher = 0;         // findBranches, strong-branching solves included
+    double fallback = 0;         // second Ipopt solves after a failure (not in nlp)
     double failed = 0;           // tasks that ended in a TaskFailure (also in task)
     // From the engine's own statistics. Its clock is CPU time, which equals wall time
     // if the rank has a core to itself (compare cpu with task).
@@ -40,7 +41,7 @@ struct Timing {
         o << "timing: wall=" << now() - begin << " idleFirst=" << idleFirst << " idle=" << idle
           << " idleEnd=" << idleEnd << " comm=" << comm << " task=" << task << " setup=" << setup
           << " tree=" << tree << " teardown=" << teardown << " process=" << process
-          << " brancher=" << brancher << " failed=" << failed << " nlp=" << nlp
+          << " brancher=" << brancher << " failed=" << failed << " fallback=" << fallback << " nlp=" << nlp
           << " nlpSB=" << nlpSB << " cpu=" << cpu << " solves=" << solves
           << " solvesSB=" << solvesSB << " iters=" << iters << " itersSB=" << itersSB
           << " nodes=" << nodes << " tasks=" << tasks;

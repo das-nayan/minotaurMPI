@@ -58,7 +58,8 @@ mpirun -np 5 ./bin/mbnbparmpi --nlp_engine ipopt $NL/<inst>.nl        # ours: 1 
 | `MPI_HANG_GRACE=s` | F5: rank 0 aborts the run this many seconds after `--time_limit` if a worker doesn't answer (default 120). Must be longer than the slowest node. `bench_mpi.py` sets it from `--grace`. |
 | `MPI_TIMING=1` | Each worker prints a `timing:` line at the end (setup, NLP solves, strong branching, idle, communication; `MPITiming.h`). Off by default. |
 | `MPI_RAMPUP=mostfrac` | E3, ablation only: the old ramp-up, which branches on the most fractional variable. |
-| `MPI_NO_MASTER_PC=1` | E3, ablation only: the master's pseudocosts are not sent with the tasks. |
+| `MPI_MASTER_PC=1` | E3, ablation only: send the master's pseudocosts with every task. **Off by default since 2026-12-28** (no benefit measured). Before that it was on, and `MPI_NO_MASTER_PC=1` turned it off; `bench/e3_20261228/run.py` uses the old switch. |
+| `MPI_NLP_FALLBACK=0` | Turn off the second Ipopt solve after a failure (`MPIIpoptEngine`, on by default since 2026-12-28). Failures are still counted. |
 | `MPI_NO_PC_REUSE=1` | E1: pass empty peer pseudocosts (also ignores the master's). |
 | `MPI_PC_CAP=0` | E1: use imported counts uncapped. By default they are capped at `thresh_-1` (averages kept). Ignored with `MPI_NO_PC_REUSE`. |
 
@@ -78,6 +79,7 @@ Locations: MPI files in `src/base/`, solver files (`BnbParMPI*`) in `src/solvers
 | `IncumbentHeur` (in `MPIWorker.cpp`) | A `Heuristic` that adds the known incumbent to the pool before the root (via `addPreRootHeur`). |
 | `MPISubtreeSolver.h` | Our copy of the `BranchAndBound::solve()` + `processRoot_` loop, with a per-node hook, `canDonate()`, `donate(k, out)`, `toSub_()` (bound path), and safe teardown. |
 | `MPISubtreeSetup.h` | Engine, handlers, node processor, brancher and relaxer for one tree search, like `Bnb::getBab_()`. Used by the worker for each task and by the master's ramp-up. |
+| `MPIIpoptEngine` (`.h`/`.cpp`) | Subclass of `IpoptEngine` that solves a failed NLP once more with fixed fallback options. `newNLPEngine()` creates it for the master's root solve, ramp-up and all tasks. |
 | `MPIPseudocosts.h` | `Pseudocosts`: counts and weighted sums per variable (`add`, `cap`, `learnedBy(brancher)`). |
 | `MPIReliabilityBrancher.h` | E1: subclass of `ParReliabilityBrancher`. Overrides the 6-arg `findBranches` and forwards to the 11-arg one with zero-padded peer arrays and a monotonic `nodes_` counter. |
 | `MPINlPresHandler.h` | Subclass of `NlPresHandler` used in the workers. Overrides `simplePresolve` to subtract the objective constant from the incumbent value (see "Core bugs"). |
@@ -89,7 +91,7 @@ Locations: MPI files in `src/base/`, solver files (`BnbParMPI*`) in `src/solvers
 2. **Master ramp-up (`runMaster_`, `rampUp_`; new in E3):** solve the root relaxation separately first (infeasible, unbounded, integral, or only one task wanted: no tree needed). Then run the workers' own tree loop and reliability brancher from the root, best-first, until the tasks-per-worker target is open (`MPISubtreeSolver::setRampUp`). So the root is solved twice, and both solves count as nodes.
    - The open nodes become tasks, smallest bound first and in creation order on ties. **The order on ties matters:** siblings have equal bounds, the brancher creates the preferred child first, and Minotaur's heap returns the newest first. With the wrong order, slay05m took 294 nodes instead of 62.
    - If a node fails in ramp-up, ramp-up stops and the open nodes, the failed one included, go to the workers.
-   - The master's pseudocosts go out with every task. A worker adds them to a copy of its own history, then applies the cap; they are never stored in its history, so they are not counted twice.
+   - With `MPI_MASTER_PC=1`, the master's pseudocosts go out with every task. A worker adds them to a copy of its own history, then applies the cap; they are never stored in its history, so they are not counted twice.
    - Tasks carry only branching bounds. Fixings that presolve and strong branching found at the ancestors are not sent (`bounds not sent=` in the log); same as for donations.
 3. **Coordinator loop:**
    - `REQ_WORK`: send the best-bound task with the incumbent. If the pool is empty, park the worker and send `REQ_DONATE` (hint = number parked) to one busy worker.
@@ -225,7 +227,7 @@ Results on pedigree, w=1, same two tasks in every run:
 **Next step (owner decides):** start E3, or first make tasks hold several nodes (see F8).
 
 **Stage F, started 2026-12-23: status, bound and RESULT line.**
-- Every run ends with one line from rank 0: `RESULT instance= np= status= obj= bound= gap= nodes= tasks= wall=`. Status is `OPTIMAL`, `INFEASIBLE`, `UNBOUNDED`, `TIME_LIMIT`, `HANG` or `ERROR`. Node and solution limits give `ERROR` (reason on stderr). `gap` is in percent, `nodes` includes the ramp-up relaxations, and `wall` counts from program start.
+- Every run ends with one line from rank 0: `RESULT instance= np= status= obj= bound= gap= nodes= tasks= ... wall=`; since 2026-12-28 also `nlp_fail= fb_tried= fb_ok= nlp_fail_sb= fb_ok_sb=` (failed NLP solves, fallbacks tried and successful, and the strong-branching part). Status is `OPTIMAL`, `INFEASIBLE`, `UNBOUNDED`, `TIME_LIMIT`, `HANG` or `ERROR`. Node and solution limits give `ERROR` (reason on stderr). `gap` is in percent, `nodes` includes the ramp-up relaxations, and `wall` counts from program start.
 - `MPILoadCoordinator::status()` and `lowerBound()` account for tasks left in the pool and tasks stopped early. **Before this, stopped runs were reported as optimal with gap 0.**
 - `--time_limit` is wall time from program start on rank 0. The master hands out no task after the deadline.
 - **F4, deadline per task (2026-12-24).** Each task carries the seconds left (not a clock time, since clocks differ between nodes). The driver checks the wall clock after every node (`setDeadline`, `env->getWTime()`, no MPI). A stopped task returns the smallest bound of its open nodes and their number. The global bound is the minimum over the pool, the stopped tasks and the incumbent. The master prints a `Left unsolved:` line.
@@ -346,6 +348,46 @@ Release, Ipopt, P-cores, single runs. Tables: `report.md` (from `report.py`), `e
   - At least 79% of the 7-worker nodes are in the 14 ramp-up tasks, not in donated ones.
   - **The 14-way split alone makes the trees grow** (2026-12-28; one worker, `MPI_TASKS_PER_WORKER=14`, so no parallel search): squfl025-025 2.48 times `mbnb`'s nodes, batchs201210m 2.19, slay10m 14.7, netmod_dol2 more than 6.1 (1 h limit, still in its first task, optimal value found but not proven).
   - A late good incumbent is only part of it: on slay10m the 8 tasks that started with the optimal value still needed 21,152 nodes (4.3 times `mbnb`'s whole tree). Not separated yet: the ramp-up's most-fractional branching, and each task starting with few pseudocosts.
+
+## E3 results (2026-12-28, `bench/e3_20261228/report.md`)
+Release, Ipopt, P-cores, single runs. Nodes relative to `mbnb`:
+
+| Instance | 14 tasks, old | 14 tasks, new ramp-up only | 14 tasks, E3 | 7 workers, old (3 runs) | 7 workers, E3 |
+|---|---|---|---|---|---|
+| squfl025-025 | 2.48 | 0.67 | 0.66 | 3.28-3.36 | 1.64 |
+| batchs201210m | 2.19 | 1.00 | 1.02 | 2.54-2.68 | 2.43 |
+| slay10m | 14.69 | 1.17 | 2.30 | 5.45-5.51 (failed tasks) | 5.58 (1 failed task) |
+| netmod_dol2 | > 6.11 (time limit) | not run | > 6.12 (time limit) | 9.66-14.65 | > 22.97 (time limit) |
+
+- **The new ramp-up did the work.** The master's pseudocosts changed little on two instances and doubled slay10m's tree (one run).
+- **Goal only partly met:** within 1.5 times the 1-task tree on 2 of 4 instances, and strong branching with 7 workers did not drop in general (squfl025-025 -40%, batchs201210m +13%, slay10m +29%).
+- **Ramp-up is now slow and serial:** 24 s of 118 s on batchs201210m, 142 s on netmod_dol2, and the workers wait. On batchs201210m, 11 of the 13 tasks sent had a bound above the optimal value, and one task held 944 of the 1,131 nodes in ramp-up tasks.
+- Strong branching at the root can't be interrupted, so short time limits overrun more (netmod_dol2, 2 s limit: 11.7 s).
+- **Ipopt can hang inside one iteration** (clay0203m, np 9, rarely). Three recorded solves hang every time in serial `mbnb` too. The F5 watchdog ends such runs. Recording and replay tool: `buildDev/e3_1228/trace.cpp`.
+
+## Ipopt fallback (2026-12-29, `bench/fallback_mono_20261229/`: `report.md`, `regression.txt`, `freeze.txt`)
+- **The build is frozen since 2026-12-29 (owner).** Don't change solver code or the fallback options without asking. Source and binary checksums are in `freeze.txt`; a copy of the binaries is in `buildRelease/frozen_20261229/`.
+- **What it does:** when an NLP solve fails, `MPIIpoptEngine` solves it once more with a new Ipopt object: cold start, `mu_strategy monotone` (core: adaptive), 10,000 iterations (core: 3,000). If that works, the result replaces the failed one; if not, everything goes on as before (F7). No core changes.
+  - Until 2026-12-29 it used `adaptive`, like the core. A task's first solve has no warm start, so the fallback then repeated the same solve and failed again.
+  - Failures: `EngineError`, `ProvenUnbounded` ("diverging iterates"), and at nodes `EngineIterationLimit`. Strong branching uses the same path; its 25-iteration limit is not a failure.
+  - **Not covered:** the core reports "restoration failed" as locally infeasible and prunes the node (as in `mbnb`); only a log line shows it (393 times on fo7_ar3_1). In the fallback solve itself, it counts as failed.
+- **Results** (Release, 7 workers, 1 h; all objectives right):
+
+  | Instance | Fallback | Failed solves (node + strong br.) | Rescued | Status | Pilot (3 runs) |
+  |---|---|---|---|---|---|
+  | slay10m, 3 runs | monotone | 0 + 4, 2 + 4, 2 + 4 | all | OPTIMAL (3 of 3) | 3 of 3 ERROR |
+  | fo7_ar3_1 | monotone | 51 + 0 | all | OPTIMAL | 3 of 3 ERROR (rerun after the crash fix) |
+  | slay10m | adaptive | 2 + 5 | 5 | ERROR, gap 7.67% | |
+  | fo7_ar3_1 | adaptive | 47 + 4 | 46 | ERROR, gap 1.52% | |
+  | stockcycle | monotone | 4 + 34 | all | OPTIMAL | 1 of 3 ERROR |
+  | clay0205m | monotone | 0 + 1 | all | OPTIMAL | 1 of 3 ERROR |
+  | stockcycle | adaptive | 10 + 19 | all | OPTIMAL | |
+  | clay0205m | adaptive | 3 + 0 | all | OPTIMAL | |
+
+- **Failures without a warm start:** monotone rescued 12 of 12, adaptive 0 of 10 (two traced slay10m runs). With a warm start, monotone rescued 94 of 94.
+- The pilot used the old ramp-up, so it is not a clean comparison. Failures vary between runs.
+- **Regression:** 98 of 99 small convex instances unchanged at np 2 (13 of them compared under a node limit). jit1 changed from 10 to 12 nodes: a rescued strong-branching solve.
+- Tests: `scripts/mpi_tests/fallback.sh` (90 cases, about 1 min) fakes Ipopt failures. All F tests pass.
 
 ## Roadmap after E1
 - **E2:** pseudocost delta exchange through the master, sent with every task and donation (count-weighted sums).

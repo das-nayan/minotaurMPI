@@ -7,3 +7,6 @@
 [7/11] squfl025-025 e3_w7 OPTIMAL 11.0 s nodes 1247 MATCH pinned 0 2 4 6 8 10 12 14 other 1.01 
 [8/11] batchs201210m e3_w7 OPTIMAL 118.0 s nodes 3235 MATCH pinned 0 2 4 6 8 10 12 14 other 0.57 
 [9/11] slay10m e3_w7 ERROR 95.8 s nodes 27265 ENGINE_ERROR pinned 0 2 4 6 8 10 12 14 other 0.50 mpi: Error in solving, 1 failed twice (first: task 1000296)
+[10/11] netmod_dol2 e3_w7 TIME_LIMIT 3600.7 s nodes 51520 INCONCLUSIVE pinned 0 2 4 6 8 10 12 14 other 0.24 
+[11/11] netmod_dol2 e3_w1x14 TIME_LIMIT 3600.6 s nodes 13737 INCONCLUSIVE pinned 0 2 other 0.05 
+finished
